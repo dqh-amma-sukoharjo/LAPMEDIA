@@ -25,7 +25,6 @@
     --danger: #EF4444;
     --info: #3B82F6;
     --purple: #8B5CF6;
-    --pink: #EC4899;
     --orange: #F97316;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
     --shadow: 0 4px 12px rgba(0,0,0,0.08);
@@ -56,7 +55,6 @@
   .icon { width: 22px; height: 22px; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke: currentColor; flex-shrink: 0; }
   .icon-sm { width: 18px; height: 18px; }
   .icon-lg { width: 26px; height: 26px; }
-  .icon-xl { width: 32px; height: 32px; }
   
   .app { display:flex; min-height:100vh; min-height:100dvh; }
   
@@ -119,7 +117,26 @@
   .btn-hero-ghost { background:rgba(255,255,255,0.15); color:#fff; backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); }
   .btn-hero-ghost:hover { background:rgba(255,255,255,0.25); }
 
-  /* ===== UNIFIED STATS CARD (seperti Target & Realisasi) ===== */
+  /* ===== LAPORAN KINERJA BULANAN - HEADER HIJAU ===== */
+  .laporan-header {
+    background:linear-gradient(135deg,#0F5132 0%,#1B7A4E 40%,#22C55E 100%);
+    border-radius:var(--radius-xl);
+    padding:28px;
+    color:#fff;
+    margin-bottom:22px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 40px rgba(15,81,50,0.3);
+  }
+  .laporan-header::before { content:''; position:absolute; top:-80px; right:-80px; width:220px; height:220px; background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%); border-radius:50%; }
+  .laporan-header::after { content:''; position:absolute; bottom:-100px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,rgba(255,255,255,0.1),transparent 70%); border-radius:50%; }
+  .laporan-header-inner { position:relative; z-index:2; }
+  .laporan-header-label { font-size:10px; font-weight:700; opacity:.9; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .laporan-header-title { font-size:28px; font-weight:800; letter-spacing:-0.5px; margin-bottom:8px; line-height:1.2; }
+  .laporan-header-sub { font-size:13px; opacity:.9; max-width:500px; line-height:1.6; font-weight:400; }
+  .laporan-header-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+
+  /* UNIFIED CARD */
   .unified-card {
     background:var(--card);
     border-radius:var(--radius-lg);
@@ -144,11 +161,7 @@
   .unified-header-sub { font-size:10px; color:var(--text-light); margin-top:2px; }
   .unified-body { padding:8px; }
   
-  .stats-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:8px;
-  }
+  .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
   .stat-item {
     display:flex;
     align-items:center;
@@ -159,16 +172,8 @@
     background:var(--bg-alt);
     border:1px solid transparent;
   }
-  .stat-item:hover {
-    background:var(--bg);
-    border-color:var(--border);
-    transform:translateY(-2px);
-  }
-  .stat-item-icon {
-    width:40px; height:40px; border-radius:10px;
-    display:flex; align-items:center; justify-content:center;
-    flex-shrink:0;
-  }
+  .stat-item:hover { background:var(--bg); border-color:var(--border); transform:translateY(-2px); }
+  .stat-item-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .stat-item-icon.green { background:linear-gradient(135deg,#E8F5E9,#C8E6C9); color:#059669; }
   .stat-item-icon.red { background:linear-gradient(135deg,#FEE2E2,#FECACA); color:#DC2626; }
   .stat-item-icon.blue { background:linear-gradient(135deg,#DBEAFE,#BFDBFE); color:#2563EB; }
@@ -295,32 +300,11 @@
   .target-edit-btn { position:absolute; top:12px; right:12px; background:var(--bg); border:1px solid var(--border); width:28px; height:28px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-sec); transition:all .2s; flex-shrink:0; }
   .target-edit-btn:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
 
-  /* ===== UNIFIED EVAL KPI (seperti Target & Realisasi) ===== */
-  .eval-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:8px;
-  }
-  .eval-item {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:14px 12px;
-    border-radius:12px;
-    transition:all .2s;
-    background:var(--bg-alt);
-    border:1px solid transparent;
-  }
-  .eval-item:hover {
-    background:var(--bg);
-    border-color:var(--border);
-    transform:translateY(-2px);
-  }
-  .eval-item-icon {
-    width:40px; height:40px; border-radius:10px;
-    display:flex; align-items:center; justify-content:center;
-    flex-shrink:0;
-  }
+  /* EVAL KPI */
+  .eval-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .eval-item { display:flex; align-items:center; gap:12px; padding:14px 12px; border-radius:12px; transition:all .2s; background:var(--bg-alt); border:1px solid transparent; }
+  .eval-item:hover { background:var(--bg); border-color:var(--border); transform:translateY(-2px); }
+  .eval-item-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .eval-item-icon.green { background:linear-gradient(135deg,#E8F5E9,#C8E6C9); color:#059669; }
   .eval-item-icon.purple { background:linear-gradient(135deg,#EDE9FE,#DDD6FE); color:#7C3AED; }
   .eval-item-icon.yellow { background:linear-gradient(135deg,#FEF3C7,#FDE68A); color:#D97706; }
@@ -381,29 +365,8 @@
     z-index: 90;
     border: 1px solid var(--border);
   }
-  .bottom-nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    height: 100%;
-    padding: 0 8px;
-  }
-  .bottom-nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 8px 4px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all .2s;
-    text-decoration: none;
-    color: var(--text-light);
-    position: relative;
-    min-height: 44px;
-  }
+  .bottom-nav-inner { display: flex; align-items: center; justify-content: space-around; height: 100%; padding: 0 8px; }
+  .bottom-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-radius: 12px; cursor: pointer; transition: all .2s; text-decoration: none; color: var(--text-light); position: relative; min-height: 44px; }
   .bottom-nav-item .bn-icon { transition: all .2s; color: var(--text-light); }
   .bottom-nav-item .bn-label { font-size: 9px; font-weight: 600; letter-spacing: 0.2px; }
   .bottom-nav-item.active { color: var(--primary); background: linear-gradient(135deg, rgba(27,122,78,0.1), rgba(34,197,94,0.1)); }
@@ -411,26 +374,44 @@
   .bottom-nav-item.active .bn-label { color: var(--primary); font-weight: 700; }
   .bottom-nav-item:active { transform: scale(0.95); }
 
-  .more-menu {
-    display: none;
-    position: fixed;
-    bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 20px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--card);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border);
-    padding: 8px;
-    z-index: 95;
-    min-width: 220px;
-    max-width: calc(100% - 32px);
-  }
+  .more-menu { display: none; position: fixed; bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 20px); left: 50%; transform: translateX(-50%); background: var(--card); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border); padding: 8px; z-index: 95; min-width: 220px; max-width: calc(100% - 32px); }
   .more-menu.show { display: block; animation: slideUp .2s; }
   @keyframes slideUp { from{opacity:0;transform:translate(-50%,10px);} to{opacity:1;transform:translate(-50%,0);} }
   .more-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text); transition: background .2s; min-height: 44px; }
   .more-menu-item:hover { background: var(--bg); }
   .more-menu-item .mm-icon { color: var(--text-sec); }
+
+  /* ===== MUDIR PAGE (LAPORAN KINERJA BULANAN) ===== */
+  .mudir-view .sidebar,
+  .mudir-view .bottom-nav,
+  .mudir-view .topbar { display: none !important; }
+  .mudir-view .main { margin-left: 0; padding-bottom: 40px; }
+  .mudir-view .content { padding: 24px; }
+  .mudir-view .content.active { display: block; }
+  .mudir-view .content:not(.active) { display: none; }
+  .mudir-view #page-dashboard,
+  .mudir-view #page-input,
+  .mudir-view #page-checklist,
+  .mudir-view #page-kalender,
+  .mudir-view #page-target,
+  .mudir-view #page-evaluasi,
+  .mudir-view #page-profil { display: none !important; }
+
+  .mudir-info-bar {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-sec);
+  }
+  .mudir-info-bar strong { color: var(--primary); }
 
   /* RESPONSIVE */
   @media (max-width:1400px) {
@@ -447,10 +428,10 @@
     .bottom-nav { display: block; }
     .content { padding: 16px; }
     .topbar { padding: 12px 16px; }
-    .hero-card { padding: 20px; }
-    .hero-title { font-size: 22px; }
-    .hero-sub { max-width: 100%; }
-    .hero-actions { width: 100%; }
+    .hero-card, .laporan-header { padding: 20px; }
+    .hero-title, .laporan-header-title { font-size: 22px; }
+    .hero-sub, .laporan-header-sub { max-width: 100%; }
+    .hero-actions, .laporan-header-actions { width: 100%; }
     .charts-grid { grid-template-columns: 1fr; }
   }
   @media (max-width:768px) {
@@ -460,7 +441,7 @@
     .stat-item-icon { width: 36px; height: 36px; }
     .eval-item-value { font-size: 18px; }
     .eval-item-icon { width: 36px; height: 36px; }
-    .hero-title { font-size: 20px; }
+    .hero-title, .laporan-header-title { font-size: 20px; }
     .form-row { grid-template-columns: 1fr; }
     .filter-bar { gap: 6px; }
     .search-box { min-width: 120px; }
@@ -469,9 +450,9 @@
   }
   @media (max-width:480px) {
     .stats-grid, .eval-grid, .target-row { grid-template-columns: 1fr; }
-    .hero-card { padding: 18px; border-radius: var(--radius-lg); }
-    .hero-title { font-size: 18px; }
-    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-card, .laporan-header { padding: 18px; border-radius: var(--radius-lg); }
+    .hero-title, .laporan-header-title { font-size: 18px; }
+    .hero-actions, .laporan-header-actions { flex-direction: column; width: 100%; }
     .hero-select, .btn-hero { width: 100%; justify-content: center; }
     .modal { padding: 18px; margin: 10px; border-radius: var(--radius-lg); }
     .card { padding: 16px; border-radius: var(--radius); }
@@ -480,13 +461,30 @@
     .topbar { padding: 10px 12px; }
     .page-title { font-size: 14px; }
   }
-  @media print { .sidebar, .topbar, .btn, .filter-bar, .bottom-nav { display:none !important; } .main { margin-left:0; padding-bottom:0; } .content { display:block !important; } }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    .sidebar, .topbar, .btn, .filter-bar, .bottom-nav, .more-menu,
+    .action-cell, .btn-icon, .hero-actions, .laporan-header-actions,
+    .mudir-info-bar button { display:none !important; }
+    .main { margin-left:0 !important; padding-bottom:0 !important; }
+    .content { display:none !important; padding: 0 !important; }
+    .content.print-active { display:block !important; }
+    .hero-card, .laporan-header { box-shadow: none !important; break-inside: avoid; }
+    .card, .unified-card { box-shadow: none !important; border: 1px solid #ddd; break-inside: avoid; }
+    body { background: #fff; }
+    .data-table { min-width: auto; font-size: 11px; }
+    .data-table th { background: var(--primary) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .stat-item, .eval-item { break-inside: avoid; }
+    @page { margin: 15mm; size: A4; }
+  }
 </style>
 </head>
 <body>
 
-<div class="app">
-  <aside class="sidebar">
+<div class="app" id="appRoot">
+  <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="sidebar-logo">
         <svg class="icon icon-lg" style="color:#fff" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -547,8 +545,8 @@
     </div>
   </aside>
 
-  <div class="main">
-    <div class="topbar">
+  <div class="main" id="mainContent">
+    <div class="topbar" id="topbar">
       <div class="page-title" id="pageTitle">Dashboard <span>Media DQH 'Amma</span></div>
       <div class="topbar-actions">
         <button class="btn-icon-top" onclick="refreshData()" title="Segarkan">
@@ -579,6 +577,10 @@
             <button class="btn-hero btn-hero-white" onclick="showPage('input', document.querySelectorAll('.nav-item')[1])">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Isi Laporan
+            </button>
+            <button class="btn-hero btn-hero-ghost" onclick="shareDashboardLink()">
+              <svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share
             </button>
             <button class="btn-hero btn-hero-ghost" onclick="refreshData()">
               <svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -756,12 +758,24 @@
         </div>
         <div class="filter-bar">
           <input type="text" class="search-box" id="searchBox" placeholder="Cari..." oninput="renderLaporan()">
+          <select class="filter-select" id="filterBulan" onchange="renderLaporan()">
+            <option value="">Semua Bulan</option>
+            <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+            <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+            <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+          </select>
+          <select class="filter-select" id="filterTahun" onchange="renderLaporan()">
+            <option value="">Semua Tahun</option>
+            <option>2024</option><option>2025</option><option selected>2026</option>
+          </select>
           <select class="filter-select" id="filterJenis" onchange="renderLaporan()"><option value="">Semua Jenis</option><option>Reels</option><option>Feed</option><option>Story</option><option>Laporan</option></select>
           <select class="filter-select" id="filterStatus" onchange="renderLaporan()"><option value="">Semua Status</option><option>Sudah Dipublikasikan</option><option>Dalam Proses</option><option>Draft</option></select>
           <select class="filter-select" id="filterPlat" onchange="renderLaporan()"><option value="">Semua Platform</option><option>WA</option><option>FB</option><option>IG</option><option>YT</option><option>TikTok</option><option>Lainnya</option></select>
-          <input type="date" class="filter-select" id="filterTanggal" onchange="renderLaporan()">
+          <button class="btn btn-primary btn-sm" onclick="printLaporanBulan()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print Bulan Ini
+          </button>
           <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Export</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.print()">Print</button>
         </div>
         <div class="summary-box">
           <div class="summary-item"><div class="label">Total</div><div class="value" id="sumTotal">0</div></div>
@@ -769,7 +783,7 @@
           <div class="summary-item"><div class="label">Dalam Proses</div><div class="value" id="sumProcess">0</div></div>
           <div class="summary-item"><div class="label">Draft</div><div class="value" id="sumDraft">0</div></div>
         </div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Kegiatan & Judul</th><th>Platform</th><th>Status</th><th>PJ</th><th>Aksi</th></tr></thead><tbody id="laporanBody"></tbody></table></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Kegiatan & Judul</th><th>Platform</th><th>Status</th><th>PJ</th><th class="no-print">Aksi</th></tr></thead><tbody id="laporanBody"></tbody></table></div>
       </div>
     </div>
 
@@ -857,7 +871,6 @@
         </div>
       </div>
 
-      <!-- UNIFIED EVAL KPI CARD -->
       <div class="unified-card">
         <div class="unified-header">
           <div class="unified-header-icon">
@@ -944,6 +957,96 @@
           <button class="btn btn-secondary" onclick="resetProfil()">Reset</button>
           <button class="btn btn-primary" onclick="saveProfil()">Simpan Profil</button>
         </div>
+      </div>
+    </div>
+
+    <!-- ===== HALAMAN MUDIR: LAPORAN KINERJA BULANAN ===== -->
+    <div class="content" id="page-mudir">
+      <div class="laporan-header">
+        <div class="laporan-header-inner">
+          <div class="laporan-header-label">
+            <svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Media DQH 'Amma Sukoharjo
+          </div>
+          <div class="laporan-header-title">Laporan Kinerja Bulanan</div>
+          <div class="laporan-header-sub">Rekap publikasi, target, dan kepatuhan SOP tim media Ma'had DQH 'Amma Sukoharjo untuk periode <strong id="mudirPeriode">-</strong>.</div>
+          <div class="laporan-header-actions">
+            <select class="hero-select" id="mudirMonth" onchange="renderMudirPage()">
+              <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+              <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+              <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+            </select>
+            <select class="hero-select" id="mudirYear" onchange="renderMudirPage()">
+              <option>2024</option><option>2025</option><option>2026</option>
+            </select>
+            <button class="btn-hero btn-hero-white" onclick="printMudirPage()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak Laporan
+            </button>
+            <button class="btn-hero btn-hero-ghost" onclick="window.location.href=window.location.pathname">
+              <svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Kembali ke Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mudir-info-bar">
+        <div>📅 Periode: <strong id="mudirInfoPeriode">-</strong></div>
+        <div>👤 Disusun oleh: <strong id="mudirInfoPJ">Ust. Ahmad Fauzi</strong></div>
+        <div>🕐 Dicetak: <strong id="mudirInfoTanggal">-</strong></div>
+      </div>
+
+      <div class="unified-card">
+        <div class="unified-header">
+          <div class="unified-header-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div>
+            <div class="unified-header-title">Ringkasan Kinerja</div>
+            <div class="unified-header-sub">Statistik publikasi bulan ini</div>
+          </div>
+        </div>
+        <div class="unified-body">
+          <div class="stats-grid" id="mudirStatsGrid">
+            <!-- diisi via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="unified-card">
+        <div class="unified-header">
+          <div class="unified-header-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="unified-header-title">Daftar Laporan & Konten</div>
+            <div class="unified-header-sub">Seluruh konten yang dipublikasikan bulan ini</div>
+          </div>
+        </div>
+        <div class="unified-body">
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Judul</th><th>Platform</th><th>Status</th><th>PJ</th></tr></thead><tbody id="mudirTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="unified-card">
+        <div class="unified-header">
+          <div class="unified-header-icon">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div>
+            <div class="unified-header-title">Pencapaian Target</div>
+            <div class="unified-header-sub">Persentase realisasi terhadap target</div>
+          </div>
+        </div>
+        <div class="unified-body">
+          <div class="eval-grid" id="mudirEvalGrid"></div>
+        </div>
+      </div>
+
+      <div class="footer-card">
+        <h3>Daarul Qur'an Wal Hadits 'Amma Sukoharjo</h3>
+        <p>"Mencetak Generasi Qurrota A'yun Imamul Muttaqin"<br>Desa Jati, Langenharjo, Grogol, Sukoharjo</p>
       </div>
     </div>
   </div>
@@ -1041,12 +1144,14 @@
 
 <script>
 const SOP_ITEMS = ['Memeriksa agenda kegiatan pondok','Memastikan jadwal dokumentasi','Mengambil foto/video kegiatan','Memilih dan memilah dokumentasi','Mengedit foto/video','Membuat desain atau konten','Membuat caption','Memeriksa kembali hasil konten','Mengunggah konten ke media sosial','Menyimpan file ke Google Drive/arsip','Mengisi laporan harian'];
+const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MONTH_IDX = {'Januari':0,'Februari':1,'Maret':2,'April':3,'Mei':4,'Juni':5,'Juli':6,'Agustus':7,'September':8,'Oktober':9,'November':10,'Desember':11};
 
 let laporanData = [], checklistData = {}, targetData = { reels:8, feed:8, story:30, laporan:30 };
 let profilData = { nama:'Ust. Ahmad Fauzi', inisial:'AF', email:'', wa:'', role:'Koordinator Media', divisi:'Media & Publikasi', lembaga:"DQH 'Amma Sukoharjo", bio:'' };
 let editingTargetKey = null;
 
-const KEY_LAPORAN='dqh_amma_laporan_v12', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
+const KEY_LAPORAN='dqh_amma_laporan_v13', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
 
 function loadData() {
   laporanData = JSON.parse(localStorage.getItem(KEY_LAPORAN) || '[]');
@@ -1130,6 +1235,157 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// ===== SHARE LINK =====
+function shareDashboardLink() {
+  const month = document.getElementById('selectMonth').value;
+  const year = document.getElementById('selectYear').value;
+  const baseUrl = window.location.origin + window.location.pathname;
+  const shareUrl = `${baseUrl}?view=mudir&month=${encodeURIComponent(month)}&year=${encodeURIComponent(year)}`;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'Laporan Kinerja Bulanan - Media DQH \'Amma',
+      text: `Laporan kinerja media bulan ${month} ${year}`,
+      url: shareUrl
+    }).catch(() => copyLinkToClipboard(shareUrl));
+  } else {
+    copyLinkToClipboard(shareUrl);
+  }
+}
+
+function copyLinkToClipboard(url) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast('✅ Link berhasil disalin! Mudir dapat mengaksesnya.');
+    }).catch(() => {
+      fallbackCopy(url);
+    });
+  } else {
+    fallbackCopy(url);
+  }
+}
+
+function fallbackCopy(url) {
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('✅ Link berhasil disalin!'); }
+  catch(e) { showToast('Gagal menyalin link','warning'); }
+  document.body.removeChild(ta);
+}
+
+// ===== MUDIR PAGE (LAPORAN KINERJA BULANAN) =====
+function checkMudirView() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'mudir') {
+    document.getElementById('appRoot').classList.add('mudir-view');
+    const month = params.get('month') || 'November';
+    const year = params.get('year') || '2026';
+    document.getElementById('mudirMonth').value = month;
+    document.getElementById('mudirYear').value = year;
+    document.getElementById('page-mudir').classList.add('active');
+    document.getElementById('page-mudir').classList.add('print-active');
+    renderMudirPage();
+    return true;
+  }
+  return false;
+}
+
+function renderMudirPage() {
+  const month = document.getElementById('mudirMonth').value;
+  const year = document.getElementById('mudirYear').value;
+  const mIdx = MONTH_IDX[month];
+  const y = parseInt(year);
+  
+  document.getElementById('mudirPeriode').textContent = `${month} ${year}`;
+  document.getElementById('mudirInfoPeriode').textContent = `${month} ${year}`;
+  document.getElementById('mudirInfoPJ').textContent = profilData.nama;
+  document.getElementById('mudirInfoTanggal').textContent = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  
+  const f = laporanData.filter(d => { const dt = new Date(d.tanggal); return dt.getMonth() === mIdx && dt.getFullYear() === y; });
+  const pub = f.filter(d => d.status === 'Sudah Dipublikasikan');
+  const countJenis = (jenis) => pub.filter(d => { const j = Array.isArray(d.jenis)?d.jenis:[d.jenis]; return j.includes(jenis); }).length;
+  const reels = countJenis('Reels'), feed = countJenis('Feed'), story = countJenis('Story'), lap = countJenis('Laporan');
+  const draft = f.filter(d=>d.status==='Draft').length;
+  const sopPct = calcSopPercent(mIdx, y);
+  
+  // Stats grid
+  document.getElementById('mudirStatsGrid').innerHTML = `
+    <div class="stat-item"><div class="stat-item-icon green"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Total Konten</div><div class="stat-item-value">${f.length}</div><div class="stat-item-desc">Konten bulan ${month}</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon red"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Reels</div><div class="stat-item-value">${reels} <span class="stat-target">/ ${targetData.reels}</span></div><div class="stat-item-desc">Video pendek terbit</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon blue"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Feed</div><div class="stat-item-value">${feed} <span class="stat-target">/ ${targetData.feed}</span></div><div class="stat-item-desc">Desain/foto terbit</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon teal"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Story</div><div class="stat-item-value">${story} <span class="stat-target">/ ${targetData.story}</span></div><div class="stat-item-desc">Update harian terbit</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon yellow"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Laporan</div><div class="stat-item-value">${lap} <span class="stat-target">/ ${targetData.laporan}</span></div><div class="stat-item-desc">Laporan tersimpan</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon purple"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Kepatuhan SOP</div><div class="stat-item-value">${sopPct}%</div><div class="stat-item-desc">Rata-rata poin harian</div></div></div>
+  `;
+  
+  // Table
+  const sorted = [...f].sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+  const tbody = document.getElementById('mudirTableBody');
+  if (sorted.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty"><div class="empty-icon">📭</div><p>Tidak ada laporan untuk periode ini.</p></td></tr>';
+  } else {
+    tbody.innerHTML = sorted.map((d,i) => `<tr>
+      <td>${i+1}</td>
+      <td>${formatDate(d.tanggal)}</td>
+      <td>${formatJenis(d.jenis)}</td>
+      <td><strong>${d.judul}</strong>${d.kegiatan?`<br><small style="color:var(--text-sec);">${d.kegiatan}</small>`:''}</td>
+      <td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td>
+      <td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td>
+      <td>${d.penanggung}</td>
+    </tr>`).join('');
+  }
+  
+  // Eval grid
+  const kpis = [
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', iconBg:'green', value:f.length, label:'Total Konten', pct:100 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', iconBg:'purple', value:pub.length, label:'Dipublikasikan', pct: f.length?Math.round(pub.length/f.length*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>', iconBg:'red', value:`${reels}/${targetData.reels}`, label:'Reels', pct: targetData.reels?Math.round(reels/targetData.reels*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>', iconBg:'blue', value:`${feed}/${targetData.feed}`, label:'Feed', pct: targetData.feed?Math.round(feed/targetData.feed*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>', iconBg:'teal', value:`${story}/${targetData.story}`, label:'Story', pct: targetData.story?Math.round(story/targetData.story*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', iconBg:'orange', value:`${lap}/${targetData.laporan}`, label:'Laporan', pct: targetData.laporan?Math.round(lap/targetData.laporan*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', iconBg:'purple', value:sopPct+'%', label:'Kepatuhan SOP', pct: sopPct },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', iconBg:'yellow', value:draft, label:'Draft', pct: f.length?Math.round(draft/f.length*100):0 }
+  ];
+  document.getElementById('mudirEvalGrid').innerHTML = kpis.map(k=>`
+    <div class="eval-item">
+      <div class="eval-item-icon ${k.iconBg}">${k.icon}</div>
+      <div class="eval-item-content">
+        <div class="eval-item-label">${k.label}</div>
+        <div class="eval-item-value">${k.value}</div>
+        <div class="eval-item-bar"><div class="eval-item-bar-fill" style="width:${Math.min(k.pct,100)}%"></div></div>
+      </div>
+    </div>`).join('');
+}
+
+function printMudirPage() {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('print-active'));
+  document.getElementById('page-mudir').classList.add('print-active');
+  window.print();
+}
+
+function printLaporanBulan() {
+  const bulan = document.getElementById('filterBulan').value;
+  const tahun = document.getElementById('filterTahun').value;
+  if (!bulan) {
+    showToast('Pilih bulan terlebih dahulu!','warning');
+    return;
+  }
+  // Set filter bulan aktif
+  document.getElementById('filterBulan').value = bulan;
+  document.getElementById('filterTahun').value = tahun || '2026';
+  renderLaporan();
+  
+  // Print
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('print-active'));
+  document.getElementById('page-laporan').classList.add('print-active');
+  setTimeout(() => window.print(), 300);
+}
+
+// ===== DATA FUNCTIONS =====
 function getSelectedPlats() { return [...document.querySelectorAll('#platRow input:checked')].map(c=>c.value); }
 function setPlatCheckboxes(arr) { document.querySelectorAll('#platRow input').forEach(c=>c.checked=arr.includes(c.value)); }
 function getSelectedJenis() { return [...document.querySelectorAll('#jenisRow input:checked')].map(c=>c.value); }
@@ -1168,10 +1424,15 @@ function formatJenis(j) { return (Array.isArray(j)?j:[j]).map(x=>`<span class="b
 
 function renderLaporan() {
   const q=document.getElementById('searchBox').value.toLowerCase();
+  const fb=document.getElementById('filterBulan').value;
+  const ft2=document.getElementById('filterTahun').value;
   const fj=document.getElementById('filterJenis').value, fs=document.getElementById('filterStatus').value, fp=document.getElementById('filterPlat').value, ft=document.getElementById('filterTanggal').value;
   let f = laporanData.filter(d => {
     const jenisArr = Array.isArray(d.jenis)?d.jenis:[d.jenis];
+    const dt = new Date(d.tanggal);
     if (q && !(d.judul+' '+(d.kegiatan||'')).toLowerCase().includes(q)) return false;
+    if (fb && MONTHS[dt.getMonth()] !== fb) return false;
+    if (ft2 && dt.getFullYear() !== parseInt(ft2)) return false;
     if (fj && !jenisArr.includes(fj)) return false;
     if (fs && d.status!==fs) return false;
     if (fp && !(d.platforms||[]).includes(fp)) return false;
@@ -1180,7 +1441,7 @@ function renderLaporan() {
   });
   f.sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
   const tb=document.getElementById('laporanBody');
-  tb.innerHTML = f.length===0 ? '<tr><td colspan="8" class="empty"><div class="empty-icon">📭</div><p>Tidak ada data.</p></td></tr>' : f.map((d,i)=>`<tr><td>${i+1}</td><td>${formatJenis(d.jenis)}</td><td>${formatDate(d.tanggal)}</td><td>${d.kegiatan?`<div style="font-size:11px;color:var(--text-sec);margin-bottom:3px;">${d.kegiatan}</div>`:''}<strong>${d.judul}</strong>${d.catatan?`<br><small style="color:var(--text-light);">${d.catatan}</small>`:''}</td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td><td><div class="action-cell"><button class="btn-icon edit" onclick="editData(${d.id})"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon delete" onclick="deleteData(${d.id})"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td></tr>`).join('');
+  tb.innerHTML = f.length===0 ? '<tr><td colspan="8" class="empty"><div class="empty-icon">📭</div><p>Tidak ada data.</p></td></tr>' : f.map((d,i)=>`<tr><td>${i+1}</td><td>${formatDate(d.tanggal)}</td><td>${formatJenis(d.jenis)}</td><td>${d.kegiatan?`<div style="font-size:11px;color:var(--text-sec);margin-bottom:3px;">${d.kegiatan}</div>`:''}<strong>${d.judul}</strong>${d.catatan?`<br><small style="color:var(--text-light);">${d.catatan}</small>`:''}</td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td><td class="no-print"><div class="action-cell"><button class="btn-icon edit" onclick="editData(${d.id})"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon delete" onclick="deleteData(${d.id})"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td></tr>`).join('');
   document.getElementById('sumTotal').textContent=f.length; document.getElementById('sumPublished').textContent=f.filter(d=>d.status==='Sudah Dipublikasikan').length; document.getElementById('sumProcess').textContent=f.filter(d=>d.status==='Dalam Proses').length; document.getElementById('sumDraft').textContent=f.filter(d=>d.status==='Draft').length;
 }
 
@@ -1200,8 +1461,7 @@ function renderSopHistory() { const tb=document.getElementById('sopHistoryBody')
 function updateDashboard() {
   const month=document.getElementById('selectMonth').value, year=document.getElementById('selectYear').value;
   document.getElementById('heroMonth').textContent=month; document.getElementById('heroYear').textContent=year;
-  const mm={'Januari':0,'Februari':1,'Maret':2,'April':3,'Mei':4,'Juni':5,'Juli':6,'Agustus':7,'September':8,'Oktober':9,'November':10,'Desember':11};
-  const f=laporanData.filter(d=>{const dt=new Date(d.tanggal);return dt.getMonth()===mm[month]&&dt.getFullYear()===parseInt(year);});
+  const f=laporanData.filter(d=>{const dt=new Date(d.tanggal);return dt.getMonth()===MONTH_IDX[month]&&dt.getFullYear()===parseInt(year);});
   const pub=f.filter(d=>d.status==='Sudah Dipublikasikan');
   const countJenis = (jenis) => pub.filter(d => { const j = Array.isArray(d.jenis)?d.jenis:[d.jenis]; return j.includes(jenis); }).length;
   document.getElementById('statTotal').textContent=f.length;
@@ -1209,8 +1469,8 @@ function updateDashboard() {
   document.getElementById('statFeed').textContent=countJenis('Feed'); document.getElementById('statFeedTarget').textContent='/ '+targetData.feed;
   document.getElementById('statStory').textContent=countJenis('Story'); document.getElementById('statStoryTarget').textContent='/ '+targetData.story;
   document.getElementById('statLaporan').textContent=countJenis('Laporan'); document.getElementById('statLaporanTarget').textContent='/ '+targetData.laporan;
-  document.getElementById('statChecklist').textContent=calcSopPercent(mm[month],parseInt(year))+'%';
-  updateCharts(f,mm[month],parseInt(year));
+  document.getElementById('statChecklist').textContent=calcSopPercent(MONTH_IDX[month],parseInt(year))+'%';
+  updateCharts(f,MONTH_IDX[month],parseInt(year));
 }
 function calcSopPercent(mIdx,year) { const entries=Object.entries(checklistData).filter(([d])=>{const dt=new Date(d);return dt.getMonth()===mIdx&&dt.getFullYear()===year;}); if(!entries.length) return 0; const totalPts=entries.reduce((s,[,c])=>s+(c.items?c.items.filter(Boolean).length:0),0); return Math.round(totalPts/(entries.length*SOP_ITEMS.length)*100); }
 
@@ -1227,15 +1487,14 @@ function updateCharts(data,month,year) {
 
 function generateCalendar() {
   const month=document.getElementById('calMonth').value, year=parseInt(document.getElementById('calYear').value);
-  const mm={'Januari':0,'Februari':1,'Maret':2,'April':3,'Mei':4,'Juni':5,'Juli':6,'Agustus':7,'September':8,'Oktober':9,'November':10,'Desember':11};
-  const firstDay=new Date(year,mm[month],1).getDay(), dim=new Date(year,mm[month]+1,0).getDate(), today=new Date();
+  const firstDay=new Date(year,MONTH_IDX[month],1).getDay(), dim=new Date(year,MONTH_IDX[month]+1,0).getDate(), today=new Date();
   const g=document.getElementById('calendarGrid'); g.innerHTML='';
   ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(d=>{const e=document.createElement('div');e.className='cal-head';e.textContent=d;g.appendChild(e);});
   for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-day empty';g.appendChild(e);}
   for(let i=1;i<=dim;i++){
-    const ds=`${year}-${String(mm[month]+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
+    const ds=`${year}-${String(MONTH_IDX[month]+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
     const c=laporanData.filter(d=>d.tanggal===ds).length;
-    const e=document.createElement('div'); e.className='cal-day '+(c>0?'has':'empty')+((i===today.getDate()&&today.getMonth()===mm[month]&&today.getFullYear()===year)?' today':'');
+    const e=document.createElement('div'); e.className='cal-day '+(c>0?'has':'empty')+((i===today.getDate()&&today.getMonth()===MONTH_IDX[month]&&today.getFullYear()===year)?' today':'');
     e.innerHTML=`<strong>${i}</strong>${c>0?`<small>${c} konten</small>`:''}`; e.onclick=()=>openKalenderModal(ds,i,month,year); g.appendChild(e);
   }
 }
@@ -1271,8 +1530,7 @@ function saveTarget(){ const v=parseInt(document.getElementById('modalTargetInpu
 let evalCharts = {};
 function generateEvaluasi() {
   const month=document.getElementById('evalMonth').value, year=parseInt(document.getElementById('evalYear').value);
-  const mm={'Januari':0,'Februari':1,'Maret':2,'April':3,'Mei':4,'Juni':5,'Juli':6,'Agustus':7,'September':8,'Oktober':9,'November':10,'Desember':11};
-  const mIdx = mm[month];
+  const mIdx = MONTH_IDX[month];
   const f=laporanData.filter(d=>{const dt=new Date(d.tanggal);return dt.getMonth()===mIdx&&dt.getFullYear()===year;});
   const pub=f.filter(d=>d.status==='Sudah Dipublikasikan');
   const countJenis = (jenis) => pub.filter(d => { const j = Array.isArray(d.jenis)?d.jenis:[d.jenis]; return j.includes(jenis); }).length;
@@ -1340,7 +1598,18 @@ function refreshData(){ updateDashboard(); showToast('Data disegarkan!'); }
 function closeModal(id){ document.getElementById(id).classList.remove('show'); }
 function showToast(m,t='success'){ const x=document.getElementById('toast'); x.textContent=m; x.className='toast show '+(t==='warning'?'warning':''); setTimeout(()=>x.classList.remove('show'),3000); }
 
-document.addEventListener('DOMContentLoaded',()=>{ loadData(); setDefaultDate(); document.getElementById('sopTanggal').value=new Date().toISOString().split('T')[0]; updateDashboard(); updateDeadlineCount(); renderRecentData(); });
+document.addEventListener('DOMContentLoaded',()=>{ 
+  loadData(); 
+  setDefaultDate(); 
+  document.getElementById('sopTanggal').value=new Date().toISOString().split('T')[0];
+  
+  // Cek apakah ini view mudir
+  if (!checkMudirView()) {
+    updateDashboard(); 
+    updateDeadlineCount(); 
+    renderRecentData();
+  }
+});
 </script>
 </body>
 </html>
