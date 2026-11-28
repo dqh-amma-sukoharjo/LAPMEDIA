@@ -2,637 +2,417 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Media Management - DQH 'Amma Sukoharjo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    --primary-dark: #0F5132; --primary: #1B7A4E; --primary-light: #22C55E;
-    --accent: #10B981; --bg: #F0F9F4; --bg-alt: #F8FAF9; --card: #FFFFFF;
-    --text: #1A1A2E; --text-sec: #6B7280; --text-light: #9CA3AF;
-    --border: #E5E7EB; --success: #10B981; --warning: #F59E0B; --danger: #EF4444;
-    --info: #3B82F6; --purple: #8B5CF6; --pink: #EC4899; --orange: #F97316;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04); --shadow: 0 2px 8px rgba(0,0,0,0.06);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.08); --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
-    --radius-sm: 10px; --radius: 14px; --radius-lg: 20px; --radius-xl: 24px; --radius-full: 999px;
+    --primary-dark:#0F5132; --primary:#1B7A4E; --primary-light:#22C55E;
+    --accent:#10B981; --bg:#F0F9F4; --bg-alt:#F8FAF9; --card:#FFFFFF;
+    --text:#1A1A2E; --text-sec:#6B7280; --text-light:#9CA3AF;
+    --border:#E5E7EB; --success:#10B981; --warning:#F59E0B; --danger:#EF4444;
+    --info:#3B82F6; --purple:#8B5CF6; --pink:#EC4899; --orange:#F97316;
+    --shadow:0 2px 8px rgba(0,0,0,0.06); --shadow-md:0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg:0 8px 32px rgba(0,0,0,0.1);
+    --radius-lg:20px; --radius-xl:24px; --radius-full:999px;
+    --nav-h:68px;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { max-width:100%; overflow-x:hidden; }
   body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
-  .app { display:flex; min-height:100vh; }
 
-  /* SIDEBAR */
-  .sidebar { width:260px; background:var(--card); border-right:1px solid var(--border); position:fixed; left:0; top:0; bottom:0; display:flex; flex-direction:column; z-index:100; transition:width .3s; }
-  .sidebar-header { padding:24px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
-  .sidebar-logo { width:40px; height:40px; background:linear-gradient(135deg,var(--primary),var(--primary-light)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
-  .sidebar-brand h2 { font-size:15px; font-weight:800; color:var(--primary-dark); letter-spacing:-0.3px; }
-  .sidebar-brand p { font-size:11px; color:var(--text-sec); font-weight:500; }
-  .sidebar-nav { padding:16px 12px; flex:1; overflow-y:auto; }
-  .nav-section { margin-bottom:20px; }
-  .nav-label { font-size:10px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:1.2px; padding:0 12px 8px; }
-  .nav-item { display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:12px; color:var(--text-sec); text-decoration:none; font-size:13px; font-weight:500; transition:all .2s; margin-bottom:2px; cursor:pointer; }
-  .nav-item:hover { background:var(--bg); color:var(--primary); }
-  .nav-item.active { background:var(--primary); color:#fff; font-weight:600; box-shadow:0 4px 12px rgba(27,122,78,0.3); }
-  .nav-item .nav-icon { width:20px; text-align:center; font-size:16px; flex-shrink:0; }
-  .sidebar-footer { padding:16px; border-top:1px solid var(--border); }
-  .user-chip { display:flex; align-items:center; gap:10px; padding:10px; background:var(--bg); border-radius:12px; cursor:pointer; transition:all .2s; }
-  .user-chip:hover { background:var(--border); }
-  .user-avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-light)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:14px; flex-shrink:0; }
-  .user-info h4 { font-size:12px; font-weight:700; color:var(--text); }
-  .user-info p { font-size:10px; color:var(--text-sec); }
+  /* ===== MAIN FULL WIDTH ===== */
+  .main { width:100%; max-width:100%; min-height:100vh; }
+  .topbar { background:var(--card); padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+  .page-title { font-size:17px; font-weight:700; color:var(--text); min-width:0; }
+  .page-title span { color:var(--text-sec); font-weight:400; font-size:12px; margin-left:6px; }
+  .topbar-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  .btn-icon-top { width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--card); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px; position:relative; }
+  .notif-dot { position:absolute; top:5px; right:5px; width:8px; height:8px; background:var(--danger); border-radius:50%; border:2px solid var(--card); }
 
-  /* MAIN */
-  .main { margin-left:260px; flex:1; min-height:100vh; transition:margin-left .3s; }
-  .topbar { background:var(--card); padding:16px 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
-  .page-title { font-size:18px; font-weight:700; color:var(--text); }
-  .page-title span { color:var(--text-sec); font-weight:400; font-size:13px; margin-left:6px; }
-  .topbar-actions { display:flex; align-items:center; gap:10px; }
-  .btn-icon-top { width:38px; height:38px; border-radius:12px; border:1px solid var(--border); background:var(--card); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; transition:all .2s; position:relative; }
-  .btn-icon-top:hover { background:var(--bg); }
-  .notif-dot { position:absolute; top:6px; right:6px; width:8px; height:8px; background:var(--danger); border-radius:50%; border:2px solid var(--card); }
-
-  .content { padding:24px 28px; display:none; }
+  .content { padding:18px 18px calc(var(--nav-h) + 24px); display:none; max-width:100%; overflow-x:hidden; }
   .content.active { display:block; animation:fadeIn .3s; }
   @keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:none;} }
 
-  /* HERO */
-  .hero-card { background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,var(--primary-light) 100%); border-radius:var(--radius-xl); padding:28px; color:#fff; margin-bottom:24px; position:relative; overflow:hidden; box-shadow:0 10px 40px rgba(15,81,50,0.25); }
-  .hero-card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%); border-radius:50%; }
-  .hero-card::after { content:''; position:absolute; bottom:-80px; left:-40px; width:240px; height:240px; background:radial-gradient(circle,rgba(255,255,255,0.1),transparent 70%); border-radius:50%; }
-  .hero-top { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; }
-  .hero-label { font-size:11px; font-weight:600; opacity:.85; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
-  .hero-title { font-size:28px; font-weight:800; letter-spacing:-0.5px; margin-bottom:8px; }
-  .hero-sub { font-size:13px; opacity:.85; max-width:420px; line-height:1.6; }
-  .hero-actions { display:flex; gap:8px; flex-wrap:wrap; position:relative; z-index:2; }
-  .hero-select { padding:10px 16px; border-radius:var(--radius-full); border:none; font-size:12px; font-weight:600; cursor:pointer; background:rgba(255,255,255,0.2); color:#fff; font-family:'Inter'; backdrop-filter:blur(10px); }
-  .hero-select option { color:var(--text); }
-  .btn-hero { padding:10px 20px; border-radius:var(--radius-full); border:none; font-size:12px; font-weight:600; cursor:pointer; font-family:'Inter'; transition:all .2s; display:flex; align-items:center; gap:6px; }
-  .btn-hero-white { background:#fff; color:var(--primary-dark); }
-  .btn-hero-white:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,0.15); }
-  .btn-hero-ghost { background:rgba(255,255,255,0.15); color:#fff; backdrop-filter:blur(10px); }
-  .btn-hero-ghost:hover { background:rgba(255,255,255,0.25); }
+  /* ===== BOTTOM NAVIGATION ===== */
+  .bottom-nav { position:fixed; bottom:0; left:0; right:0; height:var(--nav-h); background:var(--card);
+    border-top:1px solid var(--border); display:flex; align-items:stretch; z-index:150;
+    box-shadow:0 -4px 20px rgba(0,0,0,0.05); padding-bottom:env(safe-area-inset-bottom); }
+  .bottom-nav .nav-item { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    padding:6px 2px; color:var(--text-sec); font-size:9.5px; font-weight:600; cursor:pointer; text-decoration:none;
+    transition:color .2s; position:relative; -webkit-tap-highlight-color:transparent; }
+  .bottom-nav .nav-item .nav-icon { font-size:19px; line-height:1; }
+  .bottom-nav .nav-item .nav-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .bottom-nav .nav-item.active { color:var(--primary); }
+  .bottom-nav .nav-item.active::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:26px; height:3px; background:var(--primary); border-radius:0 0 4px 4px; }
+  .bottom-nav .nav-item.active .nav-icon { transform:scale(1.08); }
 
-  /* STATS - ADAPTIVE GRID */
-  .stats-row { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:24px; }
-  .stat-card { background:var(--card); border-radius:var(--radius-lg); padding:18px; border:1px solid var(--border); transition:all .25s; }
-  .stat-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
-  .stat-icon-box { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px; }
-  .stat-icon-box.green { background:#E8F5E9; }
-  .stat-icon-box.red { background:#FEE2E2; }
-  .stat-icon-box.blue { background:#DBEAFE; }
-  .stat-icon-box.teal { background:#CCFBF1; }
-  .stat-icon-box.yellow { background:#FEF3C7; }
-  .stat-icon-box.purple { background:#EDE9FE; }
-  .stat-label { font-size:10px; font-weight:700; color:var(--text-sec); text-transform:uppercase; letter-spacing:.8px; margin-bottom:4px; }
-  .stat-value { font-size:26px; font-weight:800; color:var(--text); letter-spacing:-0.5px; line-height:1; margin-bottom:4px; }
+  /* ===== HERO ===== */
+  .hero-card { background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,var(--primary-light) 100%);
+    border-radius:var(--radius-xl); padding:22px; color:#fff; margin-bottom:18px; position:relative; overflow:hidden; box-shadow:0 10px 40px rgba(15,81,50,0.25); }
+  .hero-card::before { content:''; position:absolute; top:-60px; right:-60px; width:180px; height:180px; background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%); border-radius:50%; }
+  .hero-label { font-size:10px; font-weight:600; opacity:.85; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+  .hero-title { font-size:20px; font-weight:800; letter-spacing:-0.4px; margin-bottom:6px; }
+  .hero-sub { font-size:12px; opacity:.85; line-height:1.55; margin-bottom:14px; }
+  .hero-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .hero-select { padding:9px 14px; border-radius:var(--radius-full); border:none; font-size:12px; font-weight:600; cursor:pointer; background:rgba(255,255,255,0.2); color:#fff; font-family:'Inter'; backdrop-filter:blur(10px); }
+  .hero-select option { color:var(--text); }
+  .btn-hero { padding:9px 16px; border-radius:var(--radius-full); border:none; font-size:12px; font-weight:600; cursor:pointer; font-family:'Inter'; }
+  .btn-hero-white { background:#fff; color:var(--primary-dark); }
+  .btn-hero-ghost { background:rgba(255,255,255,0.15); color:#fff; }
+
+  /* ===== STATS GRID — anti overflow ===== */
+  .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:18px; }
+  .stat-card { background:var(--card); border-radius:var(--radius-lg); padding:16px; border:1px solid var(--border); min-width:0; }
+  .stat-icon-box { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:10px; }
+  .stat-icon-box.green{background:#E8F5E9}.stat-icon-box.red{background:#FEE2E2}.stat-icon-box.blue{background:#DBEAFE}
+  .stat-icon-box.teal{background:#CCFBF1}.stat-icon-box.yellow{background:#FEF3C7}.stat-icon-box.purple{background:#EDE9FE}.stat-icon-box.orange{background:#FFEDD5}
+  .stat-label { font-size:10px; font-weight:700; color:var(--text-sec); text-transform:uppercase; letter-spacing:.6px; margin-bottom:4px; }
+  .stat-value { font-size:24px; font-weight:800; color:var(--text); letter-spacing:-0.5px; line-height:1; margin-bottom:4px; }
   .stat-value .stat-target { font-size:13px; color:var(--text-light); font-weight:500; }
   .stat-desc { font-size:11px; color:var(--text-light); }
 
-  /* CHART CARDS */
-  .charts-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
-  .chart-card { background:var(--card); border-radius:var(--radius-lg); padding:22px; border:1px solid var(--border); }
-  .chart-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-  .chart-head-left { display:flex; align-items:center; gap:10px; }
-  .chart-icon-circle { width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; background:var(--bg); }
-  .chart-title { font-size:14px; font-weight:700; color:var(--text); }
+  /* ===== CHARTS ===== */
+  .charts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:18px; }
+  .chart-card { background:var(--card); border-radius:var(--radius-lg); padding:18px; border:1px solid var(--border); min-width:0; }
+  .chart-head { display:flex; align-items:center; gap:10px; margin-bottom:16px; min-width:0; }
+  .chart-icon-circle { width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:16px; background:var(--bg); flex-shrink:0; }
+  .chart-title { font-size:13px; font-weight:700; color:var(--text); }
   .chart-subtitle { font-size:11px; color:var(--text-light); margin-top:2px; }
-  .chart-body { position:relative; height:240px; }
+  .chart-body { position:relative; height:230px; min-width:0; }
 
-  /* CARDS */
-  .card { background:var(--card); border-radius:var(--radius-lg); padding:22px; border:1px solid var(--border); margin-bottom:16px; }
-  .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
-  .card-title { font-size:16px; font-weight:700; color:var(--text); }
+  /* ===== CARDS & FORM ===== */
+  .card { background:var(--card); border-radius:var(--radius-lg); padding:18px; border:1px solid var(--border); margin-bottom:14px; min-width:0; }
+  .card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .card-title { font-size:15px; font-weight:700; color:var(--text); }
+  .eyebrow { font-size:10px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px; }
+  .page-head { margin-bottom:16px; }
+  .page-head h1 { font-size:20px; font-weight:800; color:var(--text); }
+  .page-head p { font-size:12.5px; color:var(--text-sec); margin-top:3px; }
 
-  /* FORM */
-  .form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:14px; }
-  .form-group { margin-bottom:14px; }
+  .form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:12px; }
+  .form-group { margin-bottom:12px; min-width:0; }
   .form-label { display:block; font-size:12px; font-weight:600; color:var(--text); margin-bottom:6px; }
   .form-label .req { color:var(--danger); }
-  .form-input, .form-select, .form-textarea { width:100%; padding:11px 14px; border:1.5px solid var(--border); border-radius:12px; font-size:13px; font-family:'Inter'; background:var(--card); color:var(--text); transition:all .2s; }
+  .form-input, .form-select, .form-textarea { width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:12px; font-size:13px; font-family:'Inter'; background:var(--card); color:var(--text); }
   .form-input:focus, .form-select:focus, .form-textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(27,122,78,0.1); }
-  .form-textarea { resize:vertical; min-height:80px; }
+  .form-textarea { resize:vertical; min-height:76px; }
   .form-hint { font-size:11px; color:var(--text-light); margin-top:4px; }
 
-  /* Pills */
   .pill-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
   .pill-item { position:relative; }
   .pill-item input { display:none; }
-  .pill-item span { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:var(--radius-full); border:1.5px solid var(--border); background:var(--card); font-size:12px; font-weight:600; color:var(--text-sec); cursor:pointer; transition:all .2s; }
-  .pill-item input:checked + span { border-color:var(--primary); background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(27,122,78,0.25); }
+  .pill-item span { display:inline-flex; align-items:center; padding:8px 14px; border-radius:var(--radius-full); border:1.5px solid var(--border); background:var(--card); font-size:12px; font-weight:600; color:var(--text-sec); cursor:pointer; }
+  .pill-item input:checked + span { border-color:var(--primary); background:var(--primary); color:#fff; }
 
-  /* Buttons */
-  .btn { padding:11px 22px; border-radius:var(--radius-full); font-size:13px; cursor:pointer; border:none; font-weight:600; transition:all .2s; display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; }
+  .btn { padding:11px 20px; border-radius:var(--radius-full); font-size:13px; cursor:pointer; border:none; font-weight:600; display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; }
   .btn-primary { background:var(--primary); color:#fff; }
-  .btn-primary:hover { background:var(--primary-dark); transform:translateY(-1px); box-shadow:0 6px 16px rgba(27,122,78,0.3); }
   .btn-secondary { background:var(--bg); color:var(--text-sec); border:1px solid var(--border); }
-  .btn-secondary:hover { background:var(--border); }
   .btn-sm { padding:8px 14px; font-size:12px; }
   .btn-block { width:100%; justify-content:center; padding:14px; font-size:14px; }
 
-  /* TABLE */
-  .table-wrap { overflow-x:auto; border-radius:var(--radius); }
-  .data-table { width:100%; border-collapse:collapse; }
-  .data-table th { background:var(--bg); color:var(--text-sec); padding:11px 14px; text-align:left; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; border-bottom:1px solid var(--border); }
-  .data-table td { padding:12px 14px; border-bottom:1px solid var(--border); font-size:13px; }
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x:auto; border-radius:14px; -webkit-overflow-scrolling:touch; }
+  .data-table { width:100%; border-collapse:collapse; min-width:640px; }
+  .data-table th { background:var(--bg); color:var(--text-sec); padding:10px 12px; text-align:left; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  .data-table td { padding:11px 12px; border-bottom:1px solid var(--border); font-size:13px; }
   .data-table tr:last-child td { border-bottom:none; }
-  .data-table tr:hover td { background:var(--bg-alt); }
 
-  .badge { display:inline-flex; align-items:center; padding:4px 10px; border-radius:var(--radius-full); font-size:11px; font-weight:600; }
-  .badge-reels { background:#FEE2E2; color:var(--danger); }
-  .badge-feed { background:#DBEAFE; color:var(--info); }
-  .badge-story { background:#E8F5E9; color:var(--success); }
-  .badge-laporan { background:#FEF3C7; color:#B45309; }
-  .badge-published { background:#E8F5E9; color:var(--success); }
-  .badge-draft { background:#FEF3C7; color:#B45309; }
-  .badge-process { background:#DBEAFE; color:var(--info); }
-  .badge-plat { margin:2px; font-size:10px; padding:3px 8px; }
-  .badge-plat.WA { background:#E8F5E9; color:#059669; }
-  .badge-plat.FB { background:#DBEAFE; color:#2563EB; }
-  .badge-plat.IG { background:#FCE7F3; color:#DB2777; }
-  .badge-plat.YT { background:#FEE2E2; color:var(--red); }
-  .badge-plat.TikTok { background:#F3F4F6; color:#374151; }
-  .badge-plat.Lainnya { background:#F3F4F6; color:#6B7280; }
+  .badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:var(--radius-full); font-size:11px; font-weight:600; white-space:nowrap; }
+  .badge-reels{background:#FEE2E2;color:var(--danger)}.badge-feed{background:#DBEAFE;color:var(--info)}
+  .badge-story{background:#E8F5E9;color:var(--success)}.badge-laporan{background:#FEF3C7;color:#B45309}
+  .badge-published{background:#E8F5E9;color:var(--success)}.badge-draft{background:#FEF3C7;color:#B45309}.badge-process{background:#DBEAFE;color:var(--info)}
+  .badge-plat{margin:2px;font-size:10px;padding:3px 8px}
+  .badge-plat.WA{background:#E8F5E9;color:#059669}.badge-plat.FB{background:#DBEAFE;color:#2563EB}.badge-plat.IG{background:#FCE7F3;color:#DB2777}
+  .badge-plat.YT{background:#FEE2E2;color:var(--danger)}.badge-plat.TikTok{background:#F3F4F6;color:#374151}.badge-plat.Lainnya{background:#F3F4F6;color:#6B7280}
 
   .action-cell { display:flex; gap:6px; }
-  .btn-icon { width:30px; height:30px; border-radius:10px; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; transition:all .2s; background:var(--bg); }
-  .btn-icon:hover { transform:scale(1.1); }
-  .btn-icon.edit:hover { background:#DBEAFE; }
-  .btn-icon.delete:hover { background:#FEE2E2; }
+  .btn-icon { width:30px; height:30px; border-radius:10px; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; background:var(--bg); flex-shrink:0; }
+  .empty { text-align:center; padding:34px 16px; color:var(--text-light); }
+  .empty-icon { font-size:38px; margin-bottom:8px; opacity:.5; }
 
-  .empty { text-align:center; padding:40px 20px; color:var(--text-light); }
-  .empty-icon { font-size:40px; margin-bottom:8px; opacity:.5; }
+  .summary-box { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-bottom:16px; }
+  .summary-item { background:var(--bg); border-radius:12px; padding:12px; border-left:3px solid var(--primary); min-width:0; }
+  .summary-item .label { font-size:10px; color:var(--text-light); text-transform:uppercase; letter-spacing:.4px; font-weight:600; }
+  .summary-item .value { font-size:20px; font-weight:800; color:var(--text); margin-top:2px; }
 
-  .summary-box { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:18px; }
-  .summary-item { background:var(--bg); border-radius:12px; padding:12px; border-left:3px solid var(--primary); }
-  .summary-item .label { font-size:10px; color:var(--text-light); text-transform:uppercase; letter-spacing:.5px; font-weight:600; }
-  .summary-item .value { font-size:22px; font-weight:800; color:var(--text); margin-top:2px; }
-
-  /* SOP */
-  .sop-item { display:flex; align-items:center; gap:14px; padding:14px 18px; border:1.5px solid var(--border); border-radius:14px; margin-bottom:8px; background:var(--card); cursor:pointer; transition:all .2s; }
-  .sop-item:hover { border-color:var(--primary-light); background:var(--bg-alt); }
+  /* ===== SOP ===== */
+  .sop-item { display:flex; align-items:center; gap:12px; padding:13px 15px; border:1.5px solid var(--border); border-radius:14px; margin-bottom:8px; background:var(--card); cursor:pointer; min-width:0; }
   .sop-item input { display:none; }
-  .sop-box { width:22px; height:22px; min-width:22px; border:2px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; transition:all .2s; background:var(--card); }
-  .sop-num { color:var(--text-light); font-weight:600; font-size:12px; min-width:24px; }
-  .sop-text { flex:1; font-size:13px; color:var(--text); font-weight:500; }
-  .sop-point { background:var(--bg); color:var(--text-sec); font-size:10px; font-weight:700; padding:4px 10px; border-radius:var(--radius-full); }
+  .sop-box { width:22px; height:22px; min-width:22px; border:2px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; background:var(--card); }
+  .sop-num { color:var(--text-light); font-weight:600; font-size:12px; min-width:24px; flex-shrink:0; }
+  .sop-text { flex:1; min-width:0; font-size:13px; color:var(--text); font-weight:500; word-break:break-word; }
+  .sop-point { background:var(--bg); color:var(--text-sec); font-size:10px; font-weight:700; padding:4px 10px; border-radius:var(--radius-full); flex-shrink:0; }
   .sop-item:has(input:checked) { border-color:var(--primary); background:#F0FDF4; }
   .sop-item:has(input:checked) .sop-box { background:var(--primary); border-color:var(--primary); }
   .sop-item:has(input:checked) .sop-box::after { content:'✓'; }
   .sop-item:has(input:checked) .sop-text { color:var(--primary-dark); font-weight:600; }
   .sop-item:has(input:checked) .sop-point { background:var(--primary); color:#fff; }
 
-  .progress-wrap { margin:16px 0; }
+  .progress-wrap { margin:14px 0; }
   .progress-label { display:flex; justify-content:space-between; font-size:12px; font-weight:600; color:var(--text); margin-bottom:6px; }
   .progress-bar { height:8px; background:var(--bg); border-radius:var(--radius-full); overflow:hidden; }
   .progress-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--primary-light)); border-radius:var(--radius-full); transition:width .4s; }
 
-  /* CALENDAR */
-  #calendarGrid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-  .cal-head { text-align:center; font-weight:700; font-size:11px; color:var(--text-light); padding:8px; text-transform:uppercase; }
-  .cal-day { text-align:center; padding:10px 4px; border-radius:12px; font-size:13px; cursor:pointer; transition:all .2s; min-height:60px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid transparent; font-weight:500; }
+  /* ===== CALENDAR ===== */
+  #calendarGrid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+  .cal-head { text-align:center; font-weight:700; font-size:10px; color:var(--text-light); padding:6px 0; text-transform:uppercase; }
+  .cal-day { text-align:center; padding:8px 2px; border-radius:10px; font-size:12px; cursor:pointer; min-height:52px; display:flex; flex-direction:column; justify-content:center; align-items:center; border:1px solid transparent; font-weight:500; }
   .cal-day.has { background:#F0FDF4; color:var(--primary); font-weight:700; border-color:#BBF7D0; }
   .cal-day.empty { background:var(--bg); color:var(--text-light); }
-  .cal-day.today { border:2px solid var(--primary); font-weight:700; }
-  .cal-day:hover { transform:scale(1.05); box-shadow:var(--shadow); }
-  .cal-day small { display:block; font-size:9px; color:var(--text-light); font-weight:600; margin-top:2px; }
+  .cal-day.today { border:2px solid var(--primary); }
+  .cal-day small { display:block; font-size:8px; color:var(--text-light); font-weight:600; margin-top:1px; }
 
-  /* TARGET - 4 IN 1 ROW */
-  .target-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+  /* ===== TARGET ===== */
+  .target-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:18px; }
   .target-card { position:relative; }
-  .target-edit-btn { position:absolute; top:12px; right:12px; background:var(--bg); border:1px solid var(--border); width:28px; height:28px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; transition:all .2s; }
+  .target-edit-btn { position:absolute; top:12px; right:12px; background:var(--bg); border:1px solid var(--border); width:28px; height:28px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px; }
   .target-edit-btn:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
 
-  /* EVALUASI KPI - RAPID DESIGN */
-  .eval-kpi-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:24px; }
-  .eval-kpi-card { background:var(--card); border-radius:var(--radius-lg); padding:22px 18px; border:1px solid var(--border); text-align:center; transition:all .25s; display:flex; flex-direction:column; align-items:center; }
-  .eval-kpi-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
-  .eval-kpi-icon { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:12px; }
-  .eval-kpi-icon.green { background:#E8F5E9; }
-  .eval-kpi-icon.purple { background:#EDE9FE; }
-  .eval-kpi-icon.yellow { background:#FEF3C7; }
-  .eval-kpi-icon.red { background:#FEE2E2; }
-  .eval-kpi-icon.blue { background:#DBEAFE; }
-  .eval-kpi-icon.teal { background:#CCFBF1; }
-  .eval-kpi-icon.orange { background:#FFEDD5; }
-  .eval-kpi-value { font-size:28px; font-weight:800; color:var(--text); letter-spacing:-0.5px; line-height:1; margin-bottom:6px; }
-  .eval-kpi-label { font-size:10px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.8px; margin-bottom:12px; }
+  /* ===== EVALUASI ===== */
+  .eval-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:18px; }
+  .eval-kpi-card { background:var(--card); border-radius:var(--radius-lg); padding:18px 14px; border:1px solid var(--border); text-align:center; display:flex; flex-direction:column; align-items:center; min-width:0; }
+  .eval-kpi-icon { width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:10px; }
+  .eval-kpi-value { font-size:24px; font-weight:800; color:var(--text); letter-spacing:-0.5px; line-height:1; margin-bottom:5px; }
+  .eval-kpi-label { font-size:9.5px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.6px; margin-bottom:10px; }
   .eval-kpi-bar { width:100%; height:5px; background:var(--bg); border-radius:var(--radius-full); overflow:hidden; }
   .eval-kpi-bar-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--primary-light)); border-radius:var(--radius-full); }
 
-  /* PROFIL */
-  .profil-header { display:flex; align-items:center; gap:20px; margin-bottom:24px; }
-  .profil-avatar-lg { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-light)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:28px; }
-  .profil-info h2 { font-size:22px; font-weight:800; color:var(--text); }
-  .profil-info p { font-size:13px; color:var(--text-sec); margin-top:2px; }
-  .profil-section { margin-bottom:20px; }
-  .profil-section h3 { font-size:14px; font-weight:700; color:var(--text); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  /* ===== PROFIL ===== */
+  .profil-header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .profil-avatar-lg { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-light)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:26px; flex-shrink:0; }
+  .profil-info h2 { font-size:19px; font-weight:800; color:var(--text); word-break:break-word; }
+  .profil-info p { font-size:12px; color:var(--text-sec); margin-top:2px; }
+  .profil-section { margin-bottom:18px; }
+  .profil-section h3 { font-size:13px; font-weight:700; color:var(--text); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
 
-  /* MODAL */
-  .modal-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:200; align-items:center; justify-content:center; padding:20px; backdrop-filter:blur(4px); }
+  /* ===== MODAL ===== */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:200; align-items:center; justify-content:center; padding:14px; }
   .modal-overlay.show { display:flex; }
-  .modal { background:var(--card); border-radius:var(--radius-xl); padding:26px; max-width:520px; width:100%; max-height:85vh; overflow-y:auto; box-shadow:var(--shadow-lg); }
-  .modal h2 { font-size:18px; font-weight:700; color:var(--text); margin-bottom:6px; }
-  .modal-sub { font-size:12px; color:var(--text-sec); margin-bottom:18px; }
-  .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:18px; padding-top:16px; border-top:1px solid var(--border); }
+  .modal { background:var(--card); border-radius:var(--radius-xl); padding:22px; max-width:500px; width:100%; max-height:85vh; overflow-y:auto; box-shadow:var(--shadow-lg); }
+  .modal h2 { font-size:17px; font-weight:700; color:var(--text); margin-bottom:5px; }
+  .modal-sub { font-size:12px; color:var(--text-sec); margin-bottom:16px; }
+  .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
 
-  /* TOAST */
-  .toast { position:fixed; bottom:24px; right:24px; background:var(--primary-dark); color:#fff; padding:12px 20px; border-radius:var(--radius-full); font-size:13px; font-weight:600; z-index:300; transform:translateY(100px); opacity:0; transition:all .3s; box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:8px; }
-  .toast.show { transform:translateY(0); opacity:1; }
+  .toast { position:fixed; bottom:calc(var(--nav-h) + 16px); left:50%; transform:translateX(-50%) translateY(120px); background:var(--primary-dark); color:#fff; padding:12px 20px; border-radius:var(--radius-full); font-size:13px; font-weight:600; z-index:300; opacity:0; transition:all .3s; box-shadow:var(--shadow-lg); max-width:90%; text-align:center; }
+  .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
   .toast.warning { background:var(--warning); color:var(--text); }
 
-  /* FILTER */
-  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
-  .search-box { padding:9px 14px; border:1.5px solid var(--border); border-radius:var(--radius-full); font-size:12px; min-width:200px; font-family:'Inter'; background:var(--card); }
-  .search-box:focus { outline:none; border-color:var(--primary); }
-  .filter-select { padding:9px 14px; border:1.5px solid var(--border); border-radius:var(--radius-full); font-size:12px; background:var(--card); cursor:pointer; font-family:'Inter'; font-weight:500; color:var(--text); }
-  .filter-select:focus { outline:none; border-color:var(--primary); }
-
-  /* FOOTER */
-  .footer-card { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; padding:24px; border-radius:var(--radius-xl); text-align:center; margin-top:20px; }
-  .footer-card h3 { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .footer-card { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; padding:22px; border-radius:var(--radius-xl); text-align:center; margin-top:18px; }
+  .footer-card h3 { font-size:15px; font-weight:700; margin-bottom:4px; }
   .footer-card p { font-size:12px; opacity:.85; }
 
-  /* ===== RESPONSIVE & ADAPTIVE ===== */
-  @media (max-width:1400px) {
-    .stats-row { grid-template-columns:repeat(3,1fr); }
-    .eval-kpi-grid { grid-template-columns:repeat(4,1fr); }
+  @media (min-width:768px) {
+    .content { padding:24px 28px calc(var(--nav-h) + 28px); max-width:1100px; margin:0 auto; }
+    .hero-title { font-size:26px; }
+    .bottom-nav .nav-item { font-size:11px; }
+    .bottom-nav .nav-item .nav-icon { font-size:21px; }
   }
-  @media (max-width:1100px) {
-    .eval-kpi-grid { grid-template-columns:repeat(3,1fr); }
-    .target-row { grid-template-columns:repeat(2,1fr); }
-  }
-  @media (max-width:900px) {
-    .sidebar { width:70px; }
-    .sidebar-brand, .nav-label, .nav-item span:last-child, .user-info { display:none; }
-    .sidebar-header { padding:16px 10px; justify-content:center; }
-    .sidebar-nav { padding:12px 8px; }
-    .nav-item { justify-content:center; padding:12px; }
-    .sidebar-footer { padding:10px; }
-    .user-chip { justify-content:center; padding:8px; }
-    .main { margin-left:70px; }
-    .charts-grid { grid-template-columns:1fr; }
-    .stats-row { grid-template-columns:repeat(2,1fr); }
-    .eval-kpi-grid { grid-template-columns:repeat(2,1fr); }
-    .hero-title { font-size:22px; }
-    .form-row { grid-template-columns:1fr; }
-    .content { padding:16px; }
-    .topbar { padding:12px 16px; }
-  }
-  @media (max-width:600px) {
-    .stats-row, .eval-kpi-grid, .target-row { grid-template-columns:1fr; }
-    .hero-card { padding:20px; }
-    .hero-title { font-size:20px; }
-    .hero-actions { width:100%; }
-    .hero-actions-row { width:100%; }
-    .modal { padding:20px; margin:10px; }
-  }
-  @media print { .sidebar, .topbar, .btn, .filter-bar { display:none !important; } .main { margin-left:0; } .content { display:block !important; } }
+  @media print { .bottom-nav, .topbar, .btn, .filter-bar { display:none !important; } .content { padding-bottom:20px; } }
 </style>
 </head>
 <body>
 
-<div class="app">
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-logo">🌙</div>
-      <div class="sidebar-brand"><h2>Media DQH</h2><p>'Amma Sukoharjo</p></div>
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Dashboard <span>Media DQH 'Amma</span></div>
+    <div class="topbar-actions">
+      <button class="btn-icon-top" onclick="refreshData()" title="Segarkan">🔄</button>
+      <button class="btn-icon-top" title="Notifikasi">🔔<span class="notif-dot" id="notifDot" style="display:none;"></span></button>
     </div>
-    <nav class="sidebar-nav">
-      <div class="nav-section">
-        <div class="nav-label">Menu Utama</div>
-        <a class="nav-item active" onclick="showPage('dashboard', this)"><span class="nav-icon">🏠</span><span>Dashboard</span></a>
-        <a class="nav-item" onclick="showPage('input', this)"><span class="nav-icon">📝</span><span>Input Laporan</span></a>
-        <a class="nav-item" onclick="showPage('laporan', this)"><span class="nav-icon">📋</span><span>Daftar Laporan</span></a>
-      </div>
-      <div class="nav-section">
-        <div class="nav-label">Monitoring</div>
-        <a class="nav-item" onclick="showPage('checklist', this)"><span class="nav-icon">☑️</span><span>Checklist Harian</span></a>
-        <a class="nav-item" onclick="showPage('kalender', this)"><span class="nav-icon">📅</span><span>Kalender Konten</span></a>
-        <a class="nav-item" onclick="showPage('target', this)"><span class="nav-icon">🎯</span><span>Target & Realisasi</span></a>
-        <a class="nav-item" onclick="showPage('evaluasi', this)"><span class="nav-icon">📈</span><span>Evaluasi Bulanan</span></a>
-      </div>
-      <div class="nav-section">
-        <div class="nav-label">Akun</div>
-        <a class="nav-item" onclick="showPage('profil', this)"><span class="nav-icon">👤</span><span>Profil</span></a>
-      </div>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="user-chip" onclick="showPage('profil', document.querySelectorAll('.nav-item')[7])">
-        <div class="user-avatar" id="sidebarAvatar">AF</div>
-        <div class="user-info">
-          <h4 id="sidebarName">Ust. Ahmad Fauzi</h4>
-          <p id="sidebarRole">Koordinator Media</p>
-        </div>
-      </div>
-    </div>
-  </aside>
+  </div>
 
-  <div class="main">
-    <div class="topbar">
-      <div class="page-title" id="pageTitle">Dashboard <span>Media DQH 'Amma</span></div>
-      <div class="topbar-actions">
-        <button class="btn-icon-top" onclick="refreshData()" title="Segarkan">🔄</button>
-        <button class="btn-icon-top" title="Notifikasi">🔔<span class="notif-dot" id="notifDot" style="display:none;"></span></button>
+  <!-- DASHBOARD -->
+  <div class="content active" id="page-dashboard">
+    <div class="hero-card">
+      <div class="hero-label">Ringkasan Tim Media Ma'had</div>
+      <div class="hero-title">Dashboard Media — <span id="heroMonth">November</span> <span id="heroYear">2026</span></div>
+      <div class="hero-sub">Statistik publikasi, target bulanan, laporan harian, dan kepatuhan SOP dari basis data aktual.</div>
+      <div class="hero-actions">
+        <select class="hero-select" id="selectMonth" onchange="updateDashboard()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select>
+        <select class="hero-select" id="selectYear" onchange="updateDashboard()"><option>2024</option><option>2025</option><option selected>2026</option></select>
+        <button class="btn-hero btn-hero-white" onclick="showPage('input', document.querySelectorAll('.bottom-nav .nav-item')[1])">+ Isi Laporan</button>
+        <button class="btn-hero btn-hero-ghost" onclick="refreshData()">Segarkan</button>
       </div>
     </div>
 
-    <!-- DASHBOARD -->
-    <div class="content active" id="page-dashboard">
-      <div class="hero-card">
-        <div class="hero-top">
-          <div>
-            <div class="hero-label">Ringkasan Tim Media Ma'had</div>
-            <div class="hero-title">Dashboard Media — <span id="heroMonth">November</span> <span id="heroYear">2026</span></div>
-            <div class="hero-sub">Seluruh statistik publikasi, target bulanan, laporan harian, dan kepatuhan SOP diambil langsung dari basis data aktual.</div>
-          </div>
-          <div class="hero-actions">
-            <select class="hero-select" id="selectMonth" onchange="updateDashboard()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select>
-            <select class="hero-select" id="selectYear" onchange="updateDashboard()"><option>2024</option><option>2025</option><option selected>2026</option></select>
-            <button class="btn-hero btn-hero-white" onclick="showPage('input', document.querySelectorAll('.nav-item')[1])">+ Isi Laporan</button>
-            <button class="btn-hero btn-hero-ghost" onclick="refreshData()">Segarkan</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-card"><div class="stat-icon-box green">📚</div><div class="stat-label">Total Publikasi</div><div class="stat-value" id="statTotal">0</div><div class="stat-desc">Konten bulan ini</div></div>
-        <div class="stat-card"><div class="stat-icon-box red">🎬</div><div class="stat-label">Reels</div><div class="stat-value"><span id="statReels">0</span> <span class="stat-target" id="statReelsTarget">/ 8</span></div><div class="stat-desc">Video pendek terbit</div></div>
-        <div class="stat-card"><div class="stat-icon-box blue">🖼️</div><div class="stat-label">Feed</div><div class="stat-value"><span id="statFeed">0</span> <span class="stat-target" id="statFeedTarget">/ 8</span></div><div class="stat-desc">Desain / foto terbit</div></div>
-        <div class="stat-card"><div class="stat-icon-box teal">📱</div><div class="stat-label">Story</div><div class="stat-value"><span id="statStory">0</span> <span class="stat-target" id="statStoryTarget">/ 30</span></div><div class="stat-desc">Update harian terbit</div></div>
-        <div class="stat-card"><div class="stat-icon-box yellow">📄</div><div class="stat-label">Laporan</div><div class="stat-value"><span id="statLaporan">0</span> <span class="stat-target" id="statLaporanTarget">/ 30</span></div><div class="stat-desc">Laporan tersimpan</div></div>
-        <div class="stat-card"><div class="stat-icon-box purple">✅</div><div class="stat-label">Checklist SOP</div><div class="stat-value" id="statChecklist">0%</div><div class="stat-desc">Rata-rata poin harian</div></div>
-      </div>
-
-      <div class="charts-grid">
-        <div class="chart-card">
-          <div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">🎯</div><div><div class="chart-title">Target & Realisasi</div><div class="chart-subtitle">Konten berstatus Sudah Dipublikasikan</div></div></div></div>
-          <div class="chart-body"><canvas id="chartTarget"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">📊</div><div><div class="chart-title">Distribusi Platform</div><div class="chart-subtitle">Sebaran konten per platform</div></div></div></div>
-          <div class="chart-body"><canvas id="chartPlatform"></canvas></div>
-        </div>
-      </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon-box green">📚</div><div class="stat-label">Total Publikasi</div><div class="stat-value" id="statTotal">0</div><div class="stat-desc">Konten bulan ini</div></div>
+      <div class="stat-card"><div class="stat-icon-box red">🎬</div><div class="stat-label">Reels</div><div class="stat-value"><span id="statReels">0</span> <span class="stat-target" id="statReelsTarget">/ 8</span></div><div class="stat-desc">Video pendek terbit</div></div>
+      <div class="stat-card"><div class="stat-icon-box blue">🖼️</div><div class="stat-label">Feed</div><div class="stat-value"><span id="statFeed">0</span> <span class="stat-target" id="statFeedTarget">/ 8</span></div><div class="stat-desc">Desain / foto terbit</div></div>
+      <div class="stat-card"><div class="stat-icon-box teal">📱</div><div class="stat-label">Story</div><div class="stat-value"><span id="statStory">0</span> <span class="stat-target" id="statStoryTarget">/ 30</span></div><div class="stat-desc">Update harian terbit</div></div>
+      <div class="stat-card"><div class="stat-icon-box yellow">📄</div><div class="stat-label">Laporan</div><div class="stat-value"><span id="statLaporan">0</span> <span class="stat-target" id="statLaporanTarget">/ 30</span></div><div class="stat-desc">Laporan tersimpan</div></div>
+      <div class="stat-card"><div class="stat-icon-box purple">✅</div><div class="stat-label">Checklist SOP</div><div class="stat-value" id="statChecklist">0%</div><div class="stat-desc">Rata-rata poin harian</div></div>
     </div>
 
-    <!-- INPUT -->
-    <div class="content" id="page-input">
-      <div style="margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Formulir</div>
-        <div class="page-title" style="font-size:22px;">Input Laporan / Konten Baru</div>
-        <div style="font-size:13px;color:var(--text-sec);margin-top:4px;">Tulis kegiatan hari ini, lalu detail konten. Bisa pilih lebih dari satu jenis konten.</div>
-      </div>
-      <div class="card">
-        <form id="formInput" onsubmit="return saveData(event)">
-          <input type="hidden" id="editId" value="">
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Tanggal <span class="req">*</span></label><input type="date" class="form-input" id="inputTanggal" required></div>
-            <div class="form-group"><label class="form-label">Status <span class="req">*</span></label>
-              <select class="form-select" id="inputStatus" required><option value="Sudah Dipublikasikan">Sudah Dipublikasikan</option><option value="Dalam Proses">Dalam Proses</option><option value="Draft">Draft</option></select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Jenis Konten <span class="req">*</span></label>
-            <div class="form-hint">Centang satu atau lebih jenis konten yang dibuat hari ini.</div>
-            <div class="pill-row" id="jenisRow">
-              <label class="pill-item"><input type="checkbox" value="Reels"><span>Reels</span></label>
-              <label class="pill-item"><input type="checkbox" value="Feed"><span>Feed</span></label>
-              <label class="pill-item"><input type="checkbox" value="Story"><span>Story</span></label>
-              <label class="pill-item"><input type="checkbox" value="Laporan"><span>Laporan Harian</span></label>
-            </div>
-          </div>
-          <div class="form-group"><label class="form-label">Kegiatan Hari Ini <span class="req">*</span></label><textarea class="form-textarea" id="inputKegiatan" placeholder="Tulis kegiatan hari ini..." required></textarea></div>
-          <div class="form-group"><label class="form-label">Judul / Deskripsi Konten <span class="req">*</span></label><input type="text" class="form-input" id="inputJudul" placeholder="Contoh: Reels kegiatan santri pagi hari" required></div>
-          <div class="form-group">
-            <label class="form-label">Platform Tayang <span class="req">*</span></label>
-            <div class="form-hint">Centang platform yang sudah ditayangkan.</div>
-            <div class="pill-row" id="platRow">
-              <label class="pill-item"><input type="checkbox" value="WA"><span>WhatsApp</span></label>
-              <label class="pill-item"><input type="checkbox" value="FB"><span>Facebook</span></label>
-              <label class="pill-item"><input type="checkbox" value="IG"><span>Instagram</span></label>
-              <label class="pill-item"><input type="checkbox" value="YT"><span>YouTube</span></label>
-              <label class="pill-item"><input type="checkbox" value="TikTok"><span>TikTok</span></label>
-              <label class="pill-item"><input type="checkbox" value="Lainnya"><span>Lainnya</span></label>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Penanggung Jawab</label><input type="text" class="form-input" id="inputPenanggung" list="pjList" placeholder="Pilih atau ketik nama baru..." value="Ust. Ahmad Fauzi"><datalist id="pjList"><option value="Ust. Ahmad Fauzi"><option value="Ust. Muhammad Ridwan"><option value="Ust. Abdullah"><option value="Santri Ahmad"><option value="Santri Bilal"><option value="Santri Zaki"><option value="Santri Ilyas"></datalist></div>
-          </div>
-          <div class="form-group"><label class="form-label">Catatan</label><textarea class="form-textarea" id="inputCatatan" placeholder="Catatan tambahan (opsional)..."></textarea></div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--border);">
-            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
-            <button type="submit" class="btn btn-primary" id="btnSubmit">Simpan Laporan</button>
-          </div>
-        </form>
-      </div>
-      <div class="card">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Preview</div>
-        <div class="card-title" style="margin-bottom:14px;">Data Terakhir Dimasukkan</div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kegiatan</th><th>Judul</th><th>Platform</th><th>Status</th></tr></thead><tbody id="recentDataBody"></tbody></table></div>
-      </div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">🎯</div><div><div class="chart-title">Target & Realisasi</div><div class="chart-subtitle">Konten Sudah Dipublikasikan</div></div></div><div class="chart-body"><canvas id="chartTarget"></canvas></div></div>
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">📊</div><div><div class="chart-title">Distribusi Platform</div><div class="chart-subtitle">Sebaran konten per platform</div></div></div><div class="chart-body"><canvas id="chartPlatform"></canvas></div></div>
     </div>
+  </div>
 
-    <!-- DAFTAR LAPORAN -->
-    <div class="content" id="page-laporan">
-      <div class="card">
-        <div class="card-header">
-          <div><div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:2px;">Rekap</div><div class="card-title">Daftar Laporan & Konten</div></div>
-          <div class="filter-bar" style="margin:0;">
-            <input type="text" class="search-box" id="searchBox" placeholder="Cari..." oninput="renderLaporan()">
-            <select class="filter-select" id="filterJenis" onchange="renderLaporan()"><option value="">Semua Jenis</option><option>Reels</option><option>Feed</option><option>Story</option><option>Laporan</option></select>
-            <select class="filter-select" id="filterStatus" onchange="renderLaporan()"><option value="">Semua Status</option><option>Sudah Dipublikasikan</option><option>Dalam Proses</option><option>Draft</option></select>
-            <select class="filter-select" id="filterPlat" onchange="renderLaporan()"><option value="">Semua Platform</option><option>WA</option><option>FB</option><option>IG</option><option>YT</option><option>TikTok</option><option>Lainnya</option></select>
-            <input type="date" class="filter-select" id="filterTanggal" onchange="renderLaporan()">
-            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Export</button>
-            <button class="btn btn-secondary btn-sm" onclick="window.print()">Print</button>
-          </div>
+  <!-- INPUT -->
+  <div class="content" id="page-input">
+    <div class="page-head"><div class="eyebrow">Formulir</div><h1>Input Laporan / Konten Baru</h1><p>Tulis kegiatan hari ini, lalu detail konten.</p></div>
+    <div class="card">
+      <form id="formInput" onsubmit="return saveData(event)">
+        <input type="hidden" id="editId" value="">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Tanggal <span class="req">*</span></label><input type="date" class="form-input" id="inputTanggal" required></div>
+          <div class="form-group"><label class="form-label">Status <span class="req">*</span></label><select class="form-select" id="inputStatus" required><option value="Sudah Dipublikasikan">Sudah Dipublikasikan</option><option value="Dalam Proses">Dalam Proses</option><option value="Draft">Draft</option></select></div>
         </div>
-        <div class="summary-box">
-          <div class="summary-item"><div class="label">Total</div><div class="value" id="sumTotal">0</div></div>
-          <div class="summary-item"><div class="label">Dipublikasikan</div><div class="value" id="sumPublished">0</div></div>
-          <div class="summary-item"><div class="label">Dalam Proses</div><div class="value" id="sumProcess">0</div></div>
-          <div class="summary-item"><div class="label">Draft</div><div class="value" id="sumDraft">0</div></div>
+        <div class="form-group"><label class="form-label">Jenis Konten <span class="req">*</span></label><div class="form-hint">Centang satu atau lebih jenis konten.</div>
+          <div class="pill-row" id="jenisRow"><label class="pill-item"><input type="checkbox" value="Reels"><span>Reels</span></label><label class="pill-item"><input type="checkbox" value="Feed"><span>Feed</span></label><label class="pill-item"><input type="checkbox" value="Story"><span>Story</span></label><label class="pill-item"><input type="checkbox" value="Laporan"><span>Laporan Harian</span></label></div>
         </div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Kegiatan & Judul</th><th>Platform</th><th>Status</th><th>PJ</th><th>Aksi</th></tr></thead><tbody id="laporanBody"></tbody></table></div>
-      </div>
+        <div class="form-group"><label class="form-label">Kegiatan Hari Ini <span class="req">*</span></label><textarea class="form-textarea" id="inputKegiatan" placeholder="Tulis kegiatan hari ini..." required></textarea></div>
+        <div class="form-group"><label class="form-label">Judul / Deskripsi Konten <span class="req">*</span></label><input type="text" class="form-input" id="inputJudul" placeholder="Contoh: Reels kegiatan santri pagi hari" required></div>
+        <div class="form-group"><label class="form-label">Platform Tayang <span class="req">*</span></label><div class="form-hint">Centang platform yang sudah ditayangkan.</div>
+          <div class="pill-row" id="platRow"><label class="pill-item"><input type="checkbox" value="WA"><span>WhatsApp</span></label><label class="pill-item"><input type="checkbox" value="FB"><span>Facebook</span></label><label class="pill-item"><input type="checkbox" value="IG"><span>Instagram</span></label><label class="pill-item"><input type="checkbox" value="YT"><span>YouTube</span></label><label class="pill-item"><input type="checkbox" value="TikTok"><span>TikTok</span></label><label class="pill-item"><input type="checkbox" value="Lainnya"><span>Lainnya</span></label></div>
+        </div>
+        <div class="form-group"><label class="form-label">Penanggung Jawab</label><input type="text" class="form-input" id="inputPenanggung" list="pjList" value="Ust. Ahmad Fauzi"><datalist id="pjList"><option value="Ust. Ahmad Fauzi"><option value="Ust. Muhammad Ridwan"><option value="Ust. Abdullah"><option value="Santri Ahmad"><option value="Santri Bilal"><option value="Santri Zaki"><option value="Santri Ilyas"></datalist></div>
+        <div class="form-group"><label class="form-label">Catatan</label><textarea class="form-textarea" id="inputCatatan" placeholder="Catatan tambahan (opsional)..."></textarea></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit">Simpan Laporan</button>
+        </div>
+      </form>
     </div>
-
-    <!-- CHECKLIST -->
-    <div class="content" id="page-checklist">
-      <div style="margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">SOP Media</div>
-        <div class="page-title" style="font-size:22px;">Checklist Harian</div>
-        <div style="font-size:13px;color:var(--text-sec);margin-top:4px;">Centang setiap langkah SOP yang sudah dikerjakan hari ini.</div>
-      </div>
-      <div class="card">
-        <div class="form-row" style="margin-bottom:16px;"><div class="form-group" style="margin:0;"><label class="form-label">Pilih Tanggal</label><input type="date" class="form-input" id="sopTanggal" onchange="loadSop()"></div></div>
-        <div id="sopList"></div>
-        <div class="progress-wrap"><div class="progress-label"><span>Poin Tercapai</span><span id="sopPointText">0 / 11 poin</span></div><div class="progress-bar"><div class="progress-fill" id="sopProgress"></div></div></div>
-        <div class="form-group" style="margin-top:16px;"><label class="form-label">Catatan Checklist (Opsional)</label><textarea class="form-textarea" id="sopCatatan" placeholder="Contoh: Arsip video mentah menyusul besok pagi..."></textarea></div>
-        <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-secondary btn-sm" onclick="resetSop()">Reset Hari Ini</button></div>
-        <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="saveSop()">Simpan Checklist Harian</button>
-      </div>
-      <div class="card">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Riwayat</div>
-        <div class="card-title" style="margin-bottom:14px;">Riwayat Checklist Bulan Ini</div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Poin</th><th>Progress</th><th>Catatan</th><th>Status</th></tr></thead><tbody id="sopHistoryBody"></tbody></table></div>
-      </div>
+    <div class="card"><div class="eyebrow">Preview</div><div class="card-title" style="margin-bottom:12px;">Data Terakhir Dimasukkan</div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kegiatan</th><th>Judul</th><th>Platform</th><th>Status</th></tr></thead><tbody id="recentDataBody"></tbody></table></div>
     </div>
+  </div>
 
-    <!-- KALENDER -->
-    <div class="content" id="page-kalender">
-      <div style="margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div>
-        <div class="page-title" style="font-size:22px;">Kalender Konten</div>
+  <!-- DAFTAR LAPORAN -->
+  <div class="content" id="page-laporan">
+    <div class="card">
+      <div class="card-header"><div><div class="eyebrow">Rekap</div><div class="card-title">Daftar Laporan & Konten</div></div></div>
+      <div class="filter-bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <input type="text" class="form-input" id="searchBox" placeholder="Cari..." style="border-radius:var(--radius-full);min-width:140px;" oninput="renderLaporan()">
+        <select class="form-select" id="filterJenis" style="border-radius:var(--radius-full);width:auto;" onchange="renderLaporan()"><option value="">Semua Jenis</option><option>Reels</option><option>Feed</option><option>Story</option><option>Laporan</option></select>
+        <select class="form-select" id="filterStatus" style="border-radius:var(--radius-full);width:auto;" onchange="renderLaporan()"><option value="">Semua Status</option><option>Sudah Dipublikasikan</option><option>Dalam Proses</option><option>Draft</option></select>
+        <select class="form-select" id="filterPlat" style="border-radius:var(--radius-full);width:auto;" onchange="renderLaporan()"><option value="">Semua Platform</option><option>WA</option><option>FB</option><option>IG</option><option>YT</option><option>TikTok</option><option>Lainnya</option></select>
+        <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Export</button>
+        <button class="btn btn-secondary btn-sm" onclick="window.print()">Print</button>
       </div>
-      <div class="card">
-        <div class="form-row" style="margin-bottom:0;">
-          <div class="form-group" style="margin:0;"><label class="form-label">Bulan</label><select class="form-select" id="calMonth" style="width:100%;" onchange="generateCalendar()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div>
-          <div class="form-group" style="margin:0;"><label class="form-label">Tahun</label><select class="form-select" id="calYear" style="width:100%;" onchange="generateCalendar()"><option>2024</option><option>2025</option><option selected>2026</option></select></div>
-        </div>
-        <div class="form-hint" style="margin-top:10px;">Klik tanggal untuk menambah/edit konten.</div>
+      <div class="summary-box">
+        <div class="summary-item"><div class="label">Total</div><div class="value" id="sumTotal">0</div></div>
+        <div class="summary-item"><div class="label">Dipublikasikan</div><div class="value" id="sumPublished">0</div></div>
+        <div class="summary-item"><div class="label">Dalam Proses</div><div class="value" id="sumProcess">0</div></div>
+        <div class="summary-item"><div class="label">Draft</div><div class="value" id="sumDraft">0</div></div>
       </div>
-      <div class="card"><div id="calendarGrid"></div></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Kegiatan & Judul</th><th>Platform</th><th>Status</th><th>PJ</th><th>Aksi</th></tr></thead><tbody id="laporanBody"></tbody></table></div>
     </div>
+  </div>
 
-    <!-- TARGET - 4 IN 1 ROW -->
-    <div class="content" id="page-target">
-      <div style="margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div>
-        <div class="page-title" style="font-size:22px;">Target & Realisasi</div>
-        <div style="font-size:13px;color:var(--text-sec);margin-top:4px;">Klik tombol edit untuk mengubah target bulanan.</div>
-      </div>
-      <div class="target-row">
-        <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('reels')" title="Edit">✏️</button><div class="stat-icon-box red">🎬</div><div class="stat-label">Target Reels</div><div class="stat-value" id="targetReels">8</div><div class="stat-desc">video pendek per bulan</div></div>
-        <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('feed')" title="Edit">✏️</button><div class="stat-icon-box blue">🖼️</div><div class="stat-label">Target Feed</div><div class="stat-value" id="targetFeed">8</div><div class="stat-desc">desain/foto per bulan</div></div>
-        <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('story')" title="Edit">✏️</button><div class="stat-icon-box teal">📱</div><div class="stat-label">Target Story</div><div class="stat-value" id="targetStory">30</div><div class="stat-desc">update harian</div></div>
-        <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('laporan')" title="Edit">✏️</button><div class="stat-icon-box yellow">📄</div><div class="stat-label">Target Laporan</div><div class="stat-value" id="targetLaporan">30</div><div class="stat-desc">laporan harian</div></div>
-      </div>
-      <div class="chart-card"><div class="chart-body"><canvas id="chartTarget2"></canvas></div></div>
+  <!-- CHECKLIST -->
+  <div class="content" id="page-checklist">
+    <div class="page-head"><div class="eyebrow">SOP Media</div><h1>Checklist Harian</h1><p>Centang setiap langkah SOP yang sudah dikerjakan hari ini.</p></div>
+    <div class="card">
+      <div class="form-group" style="margin-bottom:16px;"><label class="form-label">Pilih Tanggal</label><input type="date" class="form-input" id="sopTanggal" onchange="loadSop()"></div>
+      <div id="sopList"></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Poin Tercapai</span><span id="sopPointText">0 / 11 poin</span></div><div class="progress-bar"><div class="progress-fill" id="sopProgress"></div></div></div>
+      <div class="form-group"><label class="form-label">Catatan Checklist (Opsional)</label><textarea class="form-textarea" id="sopCatatan" placeholder="Contoh: Arsip video mentah menyusul besok pagi..."></textarea></div>
+      <div style="display:flex;gap:8px;"><button class="btn btn-secondary btn-sm" onclick="resetSop()">Reset Hari Ini</button></div>
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveSop()">Simpan Checklist Harian</button>
     </div>
-
-    <!-- EVALUASI - RAPID DESIGN -->
-    <div class="content" id="page-evaluasi">
-      <div style="margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div>
-        <div class="page-title" style="font-size:22px;">Evaluasi Bulanan</div>
-        <div style="font-size:13px;color:var(--text-sec);margin-top:4px;">Analisis visual kinerja tim media bulan ini.</div>
-      </div>
-      <div class="card">
-        <div class="form-row" style="margin-bottom:0;">
-          <div class="form-group" style="margin:0;"><label class="form-label">Bulan</label><select class="form-select" id="evalMonth" style="width:100%;" onchange="generateEvaluasi()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div>
-          <div class="form-group" style="margin:0;"><label class="form-label">Tahun</label><select class="form-select" id="evalYear" style="width:100%;" onchange="generateEvaluasi()"><option>2024</option><option>2025</option><option selected>2026</option></select></div>
-        </div>
-      </div>
-
-      <!-- KPI Cards seperti referensi -->
-      <div class="eval-kpi-grid" id="evalKpiGrid"></div>
-
-      <div class="charts-grid">
-        <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">🎯</div><div><div class="chart-title">Pencapaian Target</div><div class="chart-subtitle">Realisasi vs Target (%)</div></div></div></div><div class="chart-body"><canvas id="evalChart1"></canvas></div></div>
-        <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">📊</div><div><div class="chart-title">Distribusi Platform</div><div class="chart-subtitle">Sebaran konten per platform</div></div></div></div><div class="chart-body"><canvas id="evalChart2"></canvas></div></div>
-      </div>
-      <div class="charts-grid">
-        <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">📈</div><div><div class="chart-title">Tren Publikasi Harian</div><div class="chart-subtitle">Jumlah konten per tanggal</div></div></div></div><div class="chart-body"><canvas id="evalChart3"></canvas></div></div>
-        <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">🍩</div><div><div class="chart-title">Komposisi Jenis Konten</div><div class="chart-subtitle">Proporsi Reels / Feed / Story / Laporan</div></div></div></div><div class="chart-body"><canvas id="evalChart4"></canvas></div></div>
-      </div>
-      <div class="charts-grid">
-        <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">✅</div><div><div class="chart-title">Kepatuhan SOP Harian</div><div class="chart-subtitle">Poin checklist per hari</div></div></div></div><div class="chart-body"><canvas id="evalChart5"></canvas></div></div>
-        <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle">📋</div><div><div class="chart-title">Status Publikasi</div><div class="chart-subtitle">Dipublikasikan / Proses / Draft</div></div></div></div><div class="chart-body"><canvas id="evalChart6"></canvas></div></div>
-      </div>
-      <div class="footer-card"><h3>Daarul Qur'an Wal Hadits 'Amma</h3><p>"Mencetak Generasi Qurrota A'yun Imamul Muttaqin"</p></div>
+    <div class="card"><div class="eyebrow">Riwayat</div><div class="card-title" style="margin-bottom:12px;">Riwayat Checklist Bulan Ini</div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Poin</th><th>Progress</th><th>Catatan</th><th>Status</th></tr></thead><tbody id="sopHistoryBody"></tbody></table></div>
     </div>
+  </div>
 
-    <!-- PROFIL -->
-    <div class="content" id="page-profil">
-      <div style="margin-bottom:20px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Akun</div>
-        <div class="page-title" style="font-size:22px;">Profil Penanggung Jawab</div>
-        <div style="font-size:13px;color:var(--text-sec);margin-top:4px;">Edit informasi profil Anda.</div>
+  <!-- KALENDER -->
+  <div class="content" id="page-kalender">
+    <div class="page-head"><div class="eyebrow">Monitoring</div><h1>Kalender Konten</h1></div>
+    <div class="card">
+      <div class="form-row"><div class="form-group"><label class="form-label">Bulan</label><select class="form-select" id="calMonth" onchange="generateCalendar()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div><div class="form-group"><label class="form-label">Tahun</label><select class="form-select" id="calYear" onchange="generateCalendar()"><option>2024</option><option>2025</option><option selected>2026</option></select></div></div>
+      <div class="form-hint">Klik tanggal untuk menambah/edit konten.</div>
+    </div>
+    <div class="card"><div id="calendarGrid"></div></div>
+  </div>
+
+  <!-- TARGET -->
+  <div class="content" id="page-target">
+    <div class="page-head"><div class="eyebrow">Monitoring</div><h1>Target & Realisasi</h1><p>Klik tombol edit untuk mengubah target bulanan.</p></div>
+    <div class="target-row">
+      <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('reels')">✏️</button><div class="stat-icon-box red">🎬</div><div class="stat-label">Target Reels</div><div class="stat-value" id="targetReels">8</div><div class="stat-desc">video pendek per bulan</div></div>
+      <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('feed')">✏️</button><div class="stat-icon-box blue">🖼️</div><div class="stat-label">Target Feed</div><div class="stat-value" id="targetFeed">8</div><div class="stat-desc">desain/foto per bulan</div></div>
+      <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('story')">✏️</button><div class="stat-icon-box teal">📱</div><div class="stat-label">Target Story</div><div class="stat-value" id="targetStory">30</div><div class="stat-desc">update harian</div></div>
+      <div class="stat-card target-card"><button class="target-edit-btn" onclick="editTarget('laporan')">✏️</button><div class="stat-icon-box yellow">📄</div><div class="stat-label">Target Laporan</div><div class="stat-value" id="targetLaporan">30</div><div class="stat-desc">laporan harian</div></div>
+    </div>
+    <div class="chart-card"><div class="chart-body"><canvas id="chartTarget2"></canvas></div></div>
+  </div>
+
+  <!-- EVALUASI -->
+  <div class="content" id="page-evaluasi">
+    <div class="page-head"><div class="eyebrow">Monitoring</div><h1>Evaluasi Bulanan</h1><p>Analisis visual kinerja tim media bulan ini.</p></div>
+    <div class="card"><div class="form-row"><div class="form-group"><label class="form-label">Bulan</label><select class="form-select" id="evalMonth" onchange="generateEvaluasi()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div><div class="form-group"><label class="form-label">Tahun</label><select class="form-select" id="evalYear" onchange="generateEvaluasi()"><option>2024</option><option>2025</option><option selected>2026</option></select></div></div></div>
+    <div class="eval-kpi-grid" id="evalKpiGrid"></div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">🎯</div><div><div class="chart-title">Pencapaian Target</div><div class="chart-subtitle">Realisasi vs Target (%)</div></div></div><div class="chart-body"><canvas id="evalChart1"></canvas></div></div>
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">📊</div><div><div class="chart-title">Distribusi Platform</div><div class="chart-subtitle">Sebaran konten per platform</div></div></div><div class="chart-body"><canvas id="evalChart2"></canvas></div></div>
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">📈</div><div><div class="chart-title">Tren Publikasi Harian</div><div class="chart-subtitle">Jumlah konten per tanggal</div></div></div><div class="chart-body"><canvas id="evalChart3"></canvas></div></div>
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">🍩</div><div><div class="chart-title">Komposisi Jenis Konten</div><div class="chart-subtitle">Proporsi per jenis</div></div></div><div class="chart-body"><canvas id="evalChart4"></canvas></div></div>
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">✅</div><div><div class="chart-title">Kepatuhan SOP Harian</div><div class="chart-subtitle">Poin checklist per hari</div></div></div><div class="chart-body"><canvas id="evalChart5"></canvas></div></div>
+      <div class="chart-card"><div class="chart-head"><div class="chart-icon-circle">📋</div><div><div class="chart-title">Status Publikasi</div><div class="chart-subtitle">Dipublikasikan / Proses / Draft</div></div></div><div class="chart-body"><canvas id="evalChart6"></canvas></div></div>
+    </div>
+    <div class="footer-card"><h3>Daarul Qur'an Wal Hadits 'Amma</h3><p>"Mencetak Generasi Qurrota A'yun Imamul Muttaqin"</p></div>
+  </div>
+
+  <!-- PROFIL -->
+  <div class="content" id="page-profil">
+    <div class="page-head"><div class="eyebrow">Akun</div><h1>Profil Penanggung Jawab</h1><p>Edit informasi profil Anda.</p></div>
+    <div class="card"><div class="profil-header"><div class="profil-avatar-lg" id="profilAvatarLg">AF</div><div class="profil-info"><h2 id="profilNamaDisplay">Ust. Ahmad Fauzi</h2><p id="profilRoleDisplay">Koordinator Media · DQH 'Amma Sukoharjo</p></div></div></div>
+    <div class="card">
+      <div class="profil-section"><h3>Informasi Pribadi</h3>
+        <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-input" id="profilNama"></div><div class="form-group"><label class="form-label">Inisial (avatar)</label><input type="text" class="form-input" id="profilInisial" maxlength="3" style="text-transform:uppercase;"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="profilEmail"></div><div class="form-group"><label class="form-label">No. WhatsApp</label><input type="text" class="form-input" id="profilWA"></div></div>
       </div>
-      <div class="card">
-        <div class="profil-header">
-          <div class="profil-avatar-lg" id="profilAvatarLg">AF</div>
-          <div class="profil-info"><h2 id="profilNamaDisplay">Ust. Ahmad Fauzi</h2><p id="profilRoleDisplay">Koordinator Media · DQH 'Amma Sukoharjo</p></div>
-        </div>
+      <div class="profil-section"><h3>Informasi Jabatan</h3>
+        <div class="form-row"><div class="form-group"><label class="form-label">Jabatan / Role</label><input type="text" class="form-input" id="profilRole"></div><div class="form-group"><label class="form-label">Divisi</label><input type="text" class="form-input" id="profilDivisi"></div></div>
+        <div class="form-group"><label class="form-label">Lembaga</label><input type="text" class="form-input" id="profilLembaga"></div>
       </div>
-      <div class="card">
-        <div class="profil-section">
-          <h3>Informasi Pribadi</h3>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-input" id="profilNama" value="Ust. Ahmad Fauzi"></div>
-            <div class="form-group"><label class="form-label">Inisial (untuk avatar)</label><input type="text" class="form-input" id="profilInisial" value="AF" maxlength="3" style="text-transform:uppercase;"></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="profilEmail" placeholder="email@contoh.com"></div>
-            <div class="form-group"><label class="form-label">No. WhatsApp</label><input type="text" class="form-input" id="profilWA" placeholder="08xxxxxxxxxx"></div>
-          </div>
-        </div>
-        <div class="profil-section">
-          <h3>Informasi Jabatan</h3>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Jabatan / Role</label><input type="text" class="form-input" id="profilRole" value="Koordinator Media"></div>
-            <div class="form-group"><label class="form-label">Divisi</label><input type="text" class="form-input" id="profilDivisi" value="Media & Publikasi"></div>
-          </div>
-          <div class="form-group"><label class="form-label">Lembaga</label><input type="text" class="form-input" id="profilLembaga" value="DQH 'Amma Sukoharjo"></div>
-        </div>
-        <div class="profil-section">
-          <h3>Tentang Saya</h3>
-          <div class="form-group"><label class="form-label">Bio / Deskripsi Singkat</label><textarea class="form-textarea" id="profilBio" placeholder="Ceritakan sedikit tentang diri Anda..."></textarea></div>
-        </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--border);">
-          <button class="btn btn-secondary" onclick="resetProfil()">Reset</button>
-          <button class="btn btn-primary" onclick="saveProfil()">Simpan Profil</button>
-        </div>
-      </div>
+      <div class="profil-section"><h3>Tentang Saya</h3><div class="form-group"><textarea class="form-textarea" id="profilBio" placeholder="Ceritakan sedikit tentang diri Anda..."></textarea></div></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--border);"><button class="btn btn-secondary" onclick="resetProfil()">Reset</button><button class="btn btn-primary" onclick="saveProfil()">Simpan Profil</button></div>
     </div>
   </div>
 </div>
 
-<!-- MODAL KALENDER - dengan checklist jenis konten -->
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <a class="nav-item active" onclick="showPage('dashboard', this)"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+  <a class="nav-item" onclick="showPage('input', this)"><span class="nav-icon">📝</span><span class="nav-label">Input</span></a>
+  <a class="nav-item" onclick="showPage('laporan', this)"><span class="nav-icon">📋</span><span class="nav-label">Laporan</span></a>
+  <a class="nav-item" onclick="showPage('checklist', this)"><span class="nav-icon">☑️</span><span class="nav-label">Checklist</span></a>
+  <a class="nav-item" onclick="showPage('kalender', this)"><span class="nav-icon">📅</span><span class="nav-label">Kalender</span></a>
+  <a class="nav-item" onclick="showPage('target', this)"><span class="nav-icon">🎯</span><span class="nav-label">Target</span></a>
+  <a class="nav-item" onclick="showPage('evaluasi', this)"><span class="nav-icon">📈</span><span class="nav-label">Evaluasi</span></a>
+  <a class="nav-item" onclick="showPage('profil', this)"><span class="nav-icon">👤</span><span class="nav-label">Profil</span></a>
+</nav>
+
+<!-- MODAL KALENDER -->
 <div class="modal-overlay" id="modalKalender">
   <div class="modal">
     <h2 id="modalKalenderTitle">Konten Tanggal</h2>
     <p class="modal-sub" id="modalKalenderSubtitle"></p>
     <form onsubmit="return saveKalenderItem(event)">
       <input type="hidden" id="kalTanggal">
-
-      <div class="form-group">
-        <label class="form-label">Jenis Konten <span class="req">*</span></label>
-        <div class="form-hint">Centang satu atau lebih jenis konten.</div>
-        <div class="pill-row" id="kalJenisRow">
-          <label class="pill-item"><input type="checkbox" value="Reels"><span>Reels</span></label>
-          <label class="pill-item"><input type="checkbox" value="Feed"><span>Feed</span></label>
-          <label class="pill-item"><input type="checkbox" value="Story"><span>Story</span></label>
-          <label class="pill-item"><input type="checkbox" value="Laporan"><span>Laporan</span></label>
-        </div>
+      <div class="form-group"><label class="form-label">Jenis Konten <span class="req">*</span></label><div class="form-hint">Centang satu atau lebih jenis konten.</div>
+        <div class="pill-row" id="kalJenisRow"><label class="pill-item"><input type="checkbox" value="Reels"><span>Reels</span></label><label class="pill-item"><input type="checkbox" value="Feed"><span>Feed</span></label><label class="pill-item"><input type="checkbox" value="Story"><span>Story</span></label><label class="pill-item"><input type="checkbox" value="Laporan"><span>Laporan</span></label></div>
       </div>
-
       <div class="form-group"><label class="form-label">Judul <span class="req">*</span></label><input type="text" class="form-input" id="kalJudul" required placeholder="Judul konten..."></div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="kalStatus"><option>Sudah Dipublikasikan</option><option>Dalam Proses</option><option>Draft</option></select></div>
-        <div class="form-group"><label class="form-label">Penanggung Jawab</label><input type="text" class="form-input" id="kalPJ" value="Ust. Ahmad Fauzi"></div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modalKalender')">Batal</button>
-        <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
-      </div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Status</label><select class="form-select" id="kalStatus"><option>Sudah Dipublikasikan</option><option>Dalam Proses</option><option>Draft</option></select></div><div class="form-group"><label class="form-label">Penanggung Jawab</label><input type="text" class="form-input" id="kalPJ"></div></div>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('modalKalender')">Batal</button><button type="submit" class="btn btn-primary btn-sm">Tambah</button></div>
     </form>
-    <div style="margin-top:20px;"><div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;">Konten di Tanggal Ini:</div><div id="kalenderItemList"></div></div>
+    <div style="margin-top:18px;"><div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;">Konten di Tanggal Ini:</div><div id="kalenderItemList"></div></div>
   </div>
 </div>
 
 <!-- MODAL EDIT TARGET -->
 <div class="modal-overlay" id="modalTarget">
-  <div class="modal">
-    <h2 id="modalTargetTitle">Edit Target</h2>
-    <div class="form-group"><label class="form-label">Masukkan target baru:</label><input type="number" class="form-input" id="modalTargetInput" min="0" max="999" style="font-size:24px;font-weight:700;text-align:center;"></div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary btn-sm" onclick="closeModal('modalTarget')">Batal</button>
-      <button class="btn btn-primary btn-sm" onclick="saveTarget()">Simpan</button>
-    </div>
-  </div>
+  <div class="modal"><h2 id="modalTargetTitle">Edit Target</h2><div class="form-group"><label class="form-label">Masukkan target baru:</label><input type="number" class="form-input" id="modalTargetInput" min="0" max="999" style="font-size:24px;font-weight:700;text-align:center;"></div><div class="modal-actions"><button class="btn btn-secondary btn-sm" onclick="closeModal('modalTarget')">Batal</button><button class="btn btn-primary btn-sm" onclick="saveTarget()">Simpan</button></div></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -644,7 +424,7 @@ let laporanData = [], checklistData = {}, targetData = { reels:8, feed:8, story:
 let profilData = { nama:'Ust. Ahmad Fauzi', inisial:'AF', email:'', wa:'', role:'Koordinator Media', divisi:'Media & Publikasi', lembaga:"DQH 'Amma Sukoharjo", bio:'' };
 let editingTargetKey = null;
 
-const KEY_LAPORAN='dqh_amma_laporan_v9', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
+const KEY_LAPORAN='dqh_amma_laporan_v10', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
 
 function loadData() {
   laporanData = JSON.parse(localStorage.getItem(KEY_LAPORAN) || '[]');
@@ -659,9 +439,6 @@ function saveTargetData(){ localStorage.setItem(KEY_TARGET, JSON.stringify(targe
 function saveProfilData(){ localStorage.setItem(KEY_PROFIL, JSON.stringify(profilData)); }
 
 function applyProfil() {
-  document.getElementById('sidebarName').textContent = profilData.nama;
-  document.getElementById('sidebarRole').textContent = profilData.role;
-  document.getElementById('sidebarAvatar').textContent = profilData.inisial;
   document.getElementById('profilNama').value = profilData.nama;
   document.getElementById('profilInisial').value = profilData.inisial;
   document.getElementById('profilEmail').value = profilData.email || '';
@@ -679,11 +456,12 @@ function applyProfil() {
 
 function showPage(page, el) {
   document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav .nav-item').forEach(a=>a.classList.remove('active'));
   if (el) el.classList.add('active');
   const p = document.getElementById('page-'+page); if (p) p.classList.add('active');
   const titles = { dashboard:'Dashboard <span>Media DQH \'Amma</span>', input:'Input Laporan <span>Formulir baru</span>', laporan:'Daftar Laporan <span>Semua data</span>', checklist:'Checklist Harian <span>SOP Media</span>', kalender:'Kalender Konten <span>Visual bulanan</span>', target:'Target & Realisasi <span>Monitoring</span>', evaluasi:'Evaluasi Bulanan <span>Analisis kinerja</span>', profil:'Profil <span>Penanggung Jawab</span>' };
   document.getElementById('pageTitle').innerHTML = titles[page] || 'Dashboard';
+  window.scrollTo(0,0);
   if (page==='dashboard') updateDashboard();
   if (page==='laporan') renderLaporan();
   if (page==='checklist') { buildSop(); loadSop(); renderSopHistory(); }
@@ -701,12 +479,11 @@ function setJenisCheckboxes(arr, rowId='#jenisRow') { document.querySelectorAll(
 
 function saveData(e) {
   e.preventDefault();
-  const plats = getSelectedPlats();
-  const jenis = getSelectedJenis();
+  const plats = getSelectedPlats(), jenis = getSelectedJenis();
   if (plats.length===0) { showToast('Centang minimal 1 platform!','warning'); return false; }
   if (jenis.length===0) { showToast('Centang minimal 1 jenis konten!','warning'); return false; }
   const editId = document.getElementById('editId').value;
-  const data = { id: editId ? parseInt(editId) : Date.now(), tanggal: document.getElementById('inputTanggal').value, jenis: jenis, status: document.getElementById('inputStatus').value, kegiatan: document.getElementById('inputKegiatan').value, judul: document.getElementById('inputJudul').value, platforms: plats, penanggung: document.getElementById('inputPenanggung').value || profilData.nama, catatan: document.getElementById('inputCatatan').value };
+  const data = { id: editId ? parseInt(editId) : Date.now(), tanggal: document.getElementById('inputTanggal').value, jenis, status: document.getElementById('inputStatus').value, kegiatan: document.getElementById('inputKegiatan').value, judul: document.getElementById('inputJudul').value, platforms: plats, penanggung: document.getElementById('inputPenanggung').value || profilData.nama, catatan: document.getElementById('inputCatatan').value };
   if (editId) { const i = laporanData.findIndex(d=>d.id===parseInt(editId)); if(i!==-1) laporanData[i]=data; showToast('Data diperbarui!'); }
   else { laporanData.push(data); showToast('Laporan disimpan!'); }
   saveLaporan(); resetForm(); renderRecentData(); updateDeadlineCount();
@@ -722,7 +499,7 @@ function editData(id) {
   document.getElementById('inputCatatan').value=d.catatan||'';
   setPlatCheckboxes(d.platforms||[]); setJenisCheckboxes(Array.isArray(d.jenis)?d.jenis:[d.jenis]);
   document.getElementById('btnSubmit').textContent='Update Laporan';
-  showPage('input', document.querySelectorAll('.nav-item')[1]); showToast('Mode edit aktif');
+  showPage('input', document.querySelectorAll('.bottom-nav .nav-item')[1]); showToast('Mode edit aktif');
 }
 function deleteData(id) { if(!confirm('Hapus data ini?')) return; laporanData=laporanData.filter(d=>d.id!==id); saveLaporan(); renderLaporan(); renderRecentData(); updateDeadlineCount(); showToast('Data dihapus','warning'); }
 
@@ -732,26 +509,25 @@ function formatJenis(j) { return (Array.isArray(j)?j:[j]).map(x=>`<span class="b
 
 function renderLaporan() {
   const q=document.getElementById('searchBox').value.toLowerCase();
-  const fj=document.getElementById('filterJenis').value, fs=document.getElementById('filterStatus').value, fp=document.getElementById('filterPlat').value, ft=document.getElementById('filterTanggal').value;
+  const fj=document.getElementById('filterJenis').value, fs=document.getElementById('filterStatus').value, fp=document.getElementById('filterPlat').value;
   let f = laporanData.filter(d => {
     const jenisArr = Array.isArray(d.jenis)?d.jenis:[d.jenis];
     if (q && !(d.judul+' '+(d.kegiatan||'')).toLowerCase().includes(q)) return false;
     if (fj && !jenisArr.includes(fj)) return false;
     if (fs && d.status!==fs) return false;
     if (fp && !(d.platforms||[]).includes(fp)) return false;
-    if (ft && d.tanggal!==ft) return false;
     return true;
   });
   f.sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
   const tb=document.getElementById('laporanBody');
-  tb.innerHTML = f.length===0 ? '<tr><td colspan="8" class="empty"><div class="empty-icon">📭</div><p>Tidak ada data.</p></td></tr>' : f.map((d,i)=>`<tr><td>${i+1}</td><td>${formatJenis(d.jenis)}</td><td>${formatDate(d.tanggal)}</td><td>${d.kegiatan?`<div style="font-size:11px;color:var(--text-sec);margin-bottom:3px;">${d.kegiatan}</div>`:''}<strong>${d.judul}</strong>${d.catatan?`<br><small style="color:var(--text-light);">${d.catatan}</small>`:''}</td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td><td><div class="action-cell"><button class="btn-icon edit" onclick="editData(${d.id})">✏️</button><button class="btn-icon delete" onclick="deleteData(${d.id})">🗑️</button></div></td></tr>`).join('');
+  tb.innerHTML = f.length===0 ? '<tr><td colspan="8" class="empty"><div class="empty-icon">📭</div><p>Tidak ada data.</p></td></tr>' : f.map((d,i)=>`<tr><td>${i+1}</td><td>${formatJenis(d.jenis)}</td><td>${formatDate(d.tanggal)}</td><td>${d.kegiatan?`<div style="font-size:11px;color:var(--text-sec);margin-bottom:3px;">${d.kegiatan}</div>`:''}<strong>${d.judul}</strong>${d.catatan?`<br><small style="color:var(--text-light);">${d.catatan}</small>`:''}</td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td><td><div class="action-cell"><button class="btn-icon" onclick="editData(${d.id})">✏️</button><button class="btn-icon" onclick="deleteData(${d.id})">🗑️</button></div></td></tr>`).join('');
   document.getElementById('sumTotal').textContent=f.length; document.getElementById('sumPublished').textContent=f.filter(d=>d.status==='Sudah Dipublikasikan').length; document.getElementById('sumProcess').textContent=f.filter(d=>d.status==='Dalam Proses').length; document.getElementById('sumDraft').textContent=f.filter(d=>d.status==='Draft').length;
 }
 
 function renderRecentData() {
   const tb=document.getElementById('recentDataBody');
   const r=[...laporanData].sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal)).slice(0,5);
-  tb.innerHTML = r.length===0 ? '<tr><td colspan="6" class="empty"><div class="empty-icon">📭</div><p>Belum ada data.</p></td></tr>' : r.map(d=>`<tr><td>${formatDate(d.tanggal)}</td><td>${formatJenis(d.jenis)}</td><td style="max-width:160px;">${d.kegiatan?`<div style="font-size:10px;color:var(--text-sec);">${d.kegiatan}</div>`:''}<strong>${d.judul}</strong></td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td></tr>`).join('');
+  tb.innerHTML = r.length===0 ? '<tr><td colspan="6" class="empty"><div class="empty-icon">📭</div><p>Belum ada data.</p></td></tr>' : r.map(d=>`<tr><td>${formatDate(d.tanggal)}</td><td>${formatJenis(d.jenis)}</td><td>${d.kegiatan?`<div style="font-size:10px;color:var(--text-sec);">${d.kegiatan}</div>`:''}<strong>${d.judul}</strong></td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td></tr>`).join('');
 }
 
 function buildSop() { const box=document.getElementById('sopList'); if (box.dataset.built) return; box.innerHTML = SOP_ITEMS.map((t,i)=>`<label class="sop-item"><input type="checkbox" data-idx="${i}" onchange="updateSopProgress()"><span class="sop-box"></span><span class="sop-num">${String(i+1).padStart(2,'0')}.</span><span class="sop-text">${t}</span><span class="sop-point">1 poin</span></label>`).join(''); box.dataset.built='1'; }
@@ -759,7 +535,7 @@ function loadSop() { const t = document.getElementById('sopTanggal').value || ne
 function updateSopProgress() { const cbs=[...document.querySelectorAll('#sopList input[type=checkbox]')]; const done=cbs.filter(c=>c.checked).length; document.getElementById('sopPointText').textContent=`${done} / ${SOP_ITEMS.length} poin`; document.getElementById('sopProgress').style.width=(done/SOP_ITEMS.length*100)+'%'; }
 function saveSop() { const t=document.getElementById('sopTanggal').value; if(!t){ showToast('Pilih tanggal dulu!','warning'); return; } const items=[...document.querySelectorAll('#sopList input[type=checkbox]')].map(c=>c.checked); checklistData[t]={ items, catatan: document.getElementById('sopCatatan').value }; saveChecklist(); renderSopHistory(); showToast('Checklist tersimpan!'); }
 function resetSop() { if(!confirm('Kosongkan checklist tanggal ini?')) return; delete checklistData[document.getElementById('sopTanggal').value]; saveChecklist(); loadSop(); renderSopHistory(); showToast('Checklist direset','warning'); }
-function renderSopHistory() { const tb=document.getElementById('sopHistoryBody'); const rows=Object.entries(checklistData).sort((a,b)=>b[0].localeCompare(a[0])); tb.innerHTML = rows.length===0 ? '<tr><td colspan="5" class="empty"><div class="empty-icon">📭</div><p>Belum ada checklist tersimpan.</p></td></tr>' : rows.map(([d,c])=>{ const pts=(c.items||[]).filter(Boolean).length; const pct=Math.round(pts/SOP_ITEMS.length*100); return `<tr><td><strong>${formatDate(d)}</strong></td><td>${pts} / ${SOP_ITEMS.length}</td><td><div class="progress-bar" style="height:6px;min-width:100px;"><div class="progress-fill" style="width:${pct}%"></div></div></td><td style="color:var(--text-light);font-size:12px;">${c.catatan||'—'}</td><td style="font-weight:600;color:${pct===100?'var(--success)':pct>=70?'var(--warning)':'var(--danger)'};">${pct===100?'Sempurna':pct>=70?'Baik':'Kurang'}</td></tr>`; }).join(''); }
+function renderSopHistory() { const tb=document.getElementById('sopHistoryBody'); const rows=Object.entries(checklistData).sort((a,b)=>b[0].localeCompare(a[0])); tb.innerHTML = rows.length===0 ? '<tr><td colspan="5" class="empty"><div class="empty-icon">📭</div><p>Belum ada checklist tersimpan.</p></td></tr>' : rows.map(([d,c])=>{ const pts=(c.items||[]).filter(Boolean).length; const pct=Math.round(pts/SOP_ITEMS.length*100); return `<tr><td><strong>${formatDate(d)}</strong></td><td>${pts} / ${SOP_ITEMS.length}</td><td><div class="progress-bar" style="height:6px;min-width:90px;"><div class="progress-fill" style="width:${pct}%"></div></div></td><td style="color:var(--text-light);font-size:12px;">${c.catatan||'—'}</td><td style="font-weight:600;color:${pct===100?'var(--success)':pct>=70?'var(--warning)':'var(--danger)'};">${pct===100?'Sempurna':pct>=70?'Baik':'Kurang'}</td></tr>`; }).join(''); }
 
 function updateDashboard() {
   const month=document.getElementById('selectMonth').value, year=document.getElementById('selectYear').value;
@@ -800,7 +576,7 @@ function generateCalendar() {
     const ds=`${year}-${String(mm[month]+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
     const c=laporanData.filter(d=>d.tanggal===ds).length;
     const e=document.createElement('div'); e.className='cal-day '+(c>0?'has':'empty')+((i===today.getDate()&&today.getMonth()===mm[month]&&today.getFullYear()===year)?' today':'');
-    e.innerHTML=`<strong>${i}</strong>${c>0?`<small>${c} konten</small>`:''}`; e.onclick=()=>openKalenderModal(ds,i,month,year); g.appendChild(e);
+    e.innerHTML=`<strong>${i}</strong>${c>0?`<small>${c}</small>`:''}`; e.onclick=()=>openKalenderModal(ds,i,month,year); g.appendChild(e);
   }
 }
 function openKalenderModal(ds,day,month,year) {
@@ -814,12 +590,12 @@ function openKalenderModal(ds,day,month,year) {
   document.getElementById('modalKalender').classList.add('show');
 }
 function getKalJenis() { return [...document.querySelectorAll('#kalJenisRow input:checked')].map(c=>c.value); }
-function renderKalenderItems(ds) { const items=laporanData.filter(d=>d.tanggal===ds); const box=document.getElementById('kalenderItemList'); if(!items.length){box.innerHTML='<p style="color:var(--text-light);font-size:12px;text-align:center;padding:12px;">Belum ada konten di tanggal ini.</p>';return;} box.innerHTML=items.map(d=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border-radius:12px;margin-bottom:6px;border-left:3px solid var(--primary);"><div style="flex:1;"><div style="font-size:13px;font-weight:600;color:var(--text);">${d.judul}</div><div style="font-size:11px;color:var(--text-sec);margin-top:2px;">${formatJenis(d.jenis)} ${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}" style="margin-right:3px;">${p}</span>`).join('')} · <span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></div></div><button class="btn-icon delete" onclick="deleteFromKalender(${d.id},'${ds}')">🗑️</button></div>`).join(''); }
+function renderKalenderItems(ds) { const items=laporanData.filter(d=>d.tanggal===ds); const box=document.getElementById('kalenderItemList'); if(!items.length){box.innerHTML='<p style="color:var(--text-light);font-size:12px;text-align:center;padding:12px;">Belum ada konten di tanggal ini.</p>';return;} box.innerHTML=items.map(d=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg);border-radius:12px;margin-bottom:6px;border-left:3px solid var(--primary);"><div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:600;color:var(--text);word-break:break-word;">${d.judul}</div><div style="font-size:11px;color:var(--text-sec);margin-top:2px;">${formatJenis(d.jenis)} <span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></div></div><button class="btn-icon" onclick="deleteFromKalender(${d.id},'${ds}')">🗑️</button></div>`).join(''); }
 function saveKalenderItem(e) {
   e.preventDefault();
   const jenis = getKalJenis();
   if (jenis.length===0) { showToast('Centang minimal 1 jenis konten!','warning'); return false; }
-  const data={id:Date.now(),tanggal:document.getElementById('kalTanggal').value,jenis:jenis,kegiatan:'',judul:document.getElementById('kalJudul').value,status:document.getElementById('kalStatus').value,platforms:[],penanggung:document.getElementById('kalPJ').value||profilData.nama,catatan:''};
+  const data={id:Date.now(),tanggal:document.getElementById('kalTanggal').value,jenis,kegiatan:'',judul:document.getElementById('kalJudul').value,status:document.getElementById('kalStatus').value,platforms:[],penanggung:document.getElementById('kalPJ').value||profilData.nama,catatan:''};
   laporanData.push(data); saveLaporan(); renderKalenderItems(data.tanggal); generateCalendar(); updateDeadlineCount();
   showToast('Konten ditambahkan!'); setJenisCheckboxes([], '#kalJenisRow'); document.getElementById('kalJudul').value='';
   return false;
@@ -843,7 +619,6 @@ function generateEvaluasi() {
   const reels=countJenis('Reels'), feed=countJenis('Feed'), story=countJenis('Story'), lap=countJenis('Laporan'), draft=laporanData.filter(d=>d.status==='Draft').length;
   const sopPct=calcSopPercent(mIdx,year);
 
-  // KPI Cards - design seperti referensi
   const kpis = [
     { icon:'📚', iconBg:'green', value:f.length, label:'Total Konten', pct:100 },
     { icon:'✅', iconBg:'purple', value:pub.length, label:'Dipublikasikan', pct: f.length?Math.round(pub.length/f.length*100):0 },
@@ -854,13 +629,7 @@ function generateEvaluasi() {
     { icon:'📄', iconBg:'orange', value:`${lap}/${targetData.laporan}`, label:'Laporan', pct: targetData.laporan?Math.round(lap/targetData.laporan*100):0 },
     { icon:'☑️', iconBg:'purple', value:sopPct+'%', label:'Kepatuhan SOP', pct: sopPct }
   ];
-  document.getElementById('evalKpiGrid').innerHTML = kpis.map(k=>`
-    <div class="eval-kpi-card">
-      <div class="eval-kpi-icon ${k.iconBg}">${k.icon}</div>
-      <div class="eval-kpi-value">${k.value}</div>
-      <div class="eval-kpi-label">${k.label}</div>
-      <div class="eval-kpi-bar"><div class="eval-kpi-bar-fill" style="width:${Math.min(k.pct,100)}%"></div></div>
-    </div>`).join('');
+  document.getElementById('evalKpiGrid').innerHTML = kpis.map(k=>`<div class="eval-kpi-card"><div class="eval-kpi-icon ${k.iconBg}">${k.icon}</div><div class="eval-kpi-value">${k.value}</div><div class="eval-kpi-label">${k.label}</div><div class="eval-kpi-bar"><div class="eval-kpi-bar-fill" style="width:${Math.min(k.pct,100)}%"></div></div></div>`).join('');
 
   const pctData = [targetData.reels?Math.round(reels/targetData.reels*100):0, targetData.feed?Math.round(feed/targetData.feed*100):0, targetData.story?Math.round(story/targetData.story*100):0, targetData.laporan?Math.round(lap/targetData.laporan*100):0];
   if(evalCharts.c1) evalCharts.c1.destroy();
@@ -884,7 +653,7 @@ function generateEvaluasi() {
   const sopLabels=sopEntries.map(([d])=>parseInt(d.split('-')[2]));
   const sopData=sopEntries.map(([,c])=>(c.items||[]).filter(Boolean).length);
   if(evalCharts.c5) evalCharts.c5.destroy();
-  evalCharts.c5 = new Chart(document.getElementById('evalChart5'),{type:'bar',data:{labels:sopLabels.map(d=>d+' '+month.substring(0,3)),datasets:[{label:'Poin SOP',data:sopData,backgroundColor:sopData.map(v=>v===11?'#1B7A4E':v>=8?'#F59E0B':'#EF4444'),borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:11,ticks:{stepSize:1},grid:{color:'#F3F4F6'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  evalCharts.c5 = new Chart(document.getElementById('evalChart5'),{type:'bar',data:{labels:sopLabels,datasets:[{label:'Poin SOP',data:sopData,backgroundColor:sopData.map(v=>v===11?'#1B7A4E':v>=8?'#F59E0B':'#EF4444'),borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:11,ticks:{stepSize:1},grid:{color:'#F3F4F6'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
 
   const statusCount = { 'Dipublikasikan': pub.length, 'Dalam Proses': f.filter(d=>d.status==='Dalam Proses').length, 'Draft': draft };
   if(evalCharts.c6) evalCharts.c6.destroy();
