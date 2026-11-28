@@ -14,7 +14,7 @@
     --bg: #F0F9F4; --bg-alt: #F8FAF9; --card: #FFFFFF;
     --text: #1A1A2E; --text-sec: #6B7280; --text-light: #9CA3AF;
     --border: #E5E7EB; --success: #10B981; --warning: #F59E0B; --danger: #EF4444;
-    --info: #3B82F6; --purple: #8B5CF6; --orange: #F97316;
+    --info: #3B82F6; --purple: #8B5CF6; --orange: #F97316; --pink: #EC4899;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow: 0 4px 12px rgba(0,0,0,0.08);
     --shadow-md: 0 8px 24px rgba(0,0,0,0.12); --shadow-lg: 0 12px 40px rgba(0,0,0,0.15);
     --radius-sm: 10px; --radius: 14px; --radius-lg: 20px; --radius-xl: 24px; --radius-full: 999px;
@@ -34,6 +34,7 @@
   .icon { width: 22px; height: 22px; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke: currentColor; flex-shrink: 0; }
   .icon-sm { width: 18px; height: 18px; }
   .icon-lg { width: 26px; height: 26px; }
+  .icon-xl { width: 32px; height: 32px; }
   
   .app { display:flex; min-height:100vh; min-height:100dvh; }
   
@@ -299,7 +300,7 @@
   .more-menu-item:hover { background: var(--bg); }
   .more-menu-item .mm-icon { color: var(--text-sec); }
 
-  /* ===== MUDIR VIEW (LAPORAN KINERJA BULANAN) ===== */
+  /* ===== MUDIR VIEW ===== */
   .laporan-header {
     background:linear-gradient(135deg,#0F5132 0%,#1B7A4E 40%,#22C55E 100%);
     border-radius:var(--radius-xl); padding:28px; color:#fff; margin-bottom:22px;
@@ -321,18 +322,12 @@
   }
   .mudir-info-bar strong { color: var(--primary); }
 
-  /* ===== MUDIR MODE RULES ===== */
+  /* ===== MUDIR MODE ===== */
   body.mudir-mode .sidebar,
   body.mudir-mode .bottom-nav,
   body.mudir-mode .topbar,
   body.mudir-mode .more-menu { display: none !important; }
-  
-  body.mudir-mode .main { 
-    margin-left: 0 !important; 
-    padding-bottom: 40px !important;
-  }
-  
-  /* Sembunyikan semua halaman admin saat mudir mode */
+  body.mudir-mode .main { margin-left: 0 !important; padding-bottom: 40px !important; }
   body.mudir-mode #page-dashboard,
   body.mudir-mode #page-input,
   body.mudir-mode #page-laporan,
@@ -341,19 +336,441 @@
   body.mudir-mode #page-target,
   body.mudir-mode #page-evaluasi,
   body.mudir-mode #page-profil { display: none !important; }
-  
-  /* Tampilkan hanya halaman mudir */
   body.mudir-mode #page-mudir { display: block !important; }
-  
-  /* Sembunyikan kolom aksi di tabel mudir */
-  body.mudir-mode .col-aksi { display: none !important; }
-  body.mudir-mode .td-aksi { display: none !important; }
-  
-  /* Sembunyikan tombol edit/delete di semua tabel saat mudir */
+  body.mudir-mode .col-aksi,
+  body.mudir-mode .td-aksi,
   body.mudir-mode .action-cell,
   body.mudir-mode .btn-icon.edit,
   body.mudir-mode .btn-icon.delete { display: none !important; }
 
+  /* =========================================================
+     ===== NEW: MODERN INPUT FORM DESIGN =====
+     ========================================================= */
+  
+  /* Step Indicator */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 0 4px;
+    position: relative;
+  }
+  .step-indicator::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 30px;
+    right: 30px;
+    height: 3px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .step-indicator::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 30px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    z-index: 1;
+    transition: width .4s ease;
+    width: 0%;
+  }
+  .step-indicator[data-progress="25"]::after { width: calc((100% - 60px) * 0.25); }
+  .step-indicator[data-progress="50"]::after { width: calc((100% - 60px) * 0.50); }
+  .step-indicator[data-progress="75"]::after { width: calc((100% - 60px) * 0.75); }
+  .step-indicator[data-progress="100"]::after { width: calc(100% - 60px); }
+  
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    cursor: pointer;
+  }
+  .step-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-light);
+    transition: all .3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-item.active .step-circle {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-color: var(--primary);
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(27,122,78,0.3);
+  }
+  .step-item.done .step-circle {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .step-item.done .step-circle::after { content: '✓'; }
+  .step-item.done .step-num { display: none; }
+  .step-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: center;
+    transition: color .3s;
+  }
+  .step-item.active .step-label { color: var(--primary); font-weight: 700; }
+  .step-item.done .step-label { color: var(--success); }
+  
+  /* Form Section Card */
+  .form-section {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all .3s;
+    display: none;
+  }
+  .form-section.active { display: block; animation: slideIn .3s; }
+  @keyframes slideIn { from{opacity:0;transform:translateX(20px);} to{opacity:1;transform:none;} }
+  
+  .form-section-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, var(--bg-alt), transparent);
+  }
+  .form-section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .form-section-icon.blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #2563EB; }
+  .form-section-icon.green { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); color: #059669; }
+  .form-section-icon.purple { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #7C3AED; }
+  .form-section-icon.orange { background: linear-gradient(135deg, #FFEDD5, #FED7AA); color: #EA580C; }
+  .form-section-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .form-section-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .form-section-body { padding: 20px; }
+  
+  /* Selectable Type Cards */
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .type-card {
+    position: relative;
+    cursor: pointer;
+  }
+  .type-card input { display: none; }
+  .type-card-inner {
+    padding: 16px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    transition: all .25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    min-height: 90px;
+    justify-content: center;
+  }
+  .type-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: all .25s;
+  }
+  .type-card-icon.reels { background: linear-gradient(135deg, #FEE2E2, #FECACA); }
+  .type-card-icon.feed { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+  .type-card-icon.story { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+  .type-card-icon.laporan { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+  .type-card-label { font-size: 12px; font-weight: 700; color: var(--text); }
+  .type-card-desc { font-size: 10px; color: var(--text-light); }
+  .type-card-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #fff;
+    transition: all .25s;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  .type-card input:checked + .type-card-inner {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    box-shadow: 0 4px 12px rgba(27,122,78,0.15);
+    transform: translateY(-2px);
+  }
+  .type-card input:checked + .type-card-inner .type-card-check {
+    opacity: 1;
+    transform: scale(1);
+    background: var(--primary);
+  }
+  .type-card input:checked + .type-card-inner .type-card-icon { transform: scale(1.1); }
+  
+  /* Platform Grid */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .platform-card {
+    position: relative;
+    cursor: pointer;
+  }
+  .platform-card input { display: none; }
+  .platform-card-inner {
+    padding: 14px 10px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    transition: all .25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .platform-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all .25s;
+  }
+  .platform-icon.wa { background: linear-gradient(135deg, #DCFCE7, #BBF7D0); }
+  .platform-icon.fb { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+  .platform-icon.ig { background: linear-gradient(135deg, #FCE7F3, #FBCFE8); }
+  .platform-icon.yt { background: linear-gradient(135deg, #FEE2E2, #FECACA); }
+  .platform-icon.tt { background: linear-gradient(135deg, #F3F4F6, #E5E7EB); }
+  .platform-icon.other { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+  .platform-label { font-size: 11px; font-weight: 700; color: var(--text); }
+  .platform-card input:checked + .platform-card-inner {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    box-shadow: 0 4px 12px rgba(27,122,78,0.15);
+    transform: translateY(-2px);
+  }
+  .platform-card input:checked + .platform-card-inner .platform-icon { transform: scale(1.15); }
+  .platform-card input:checked + .platform-card-inner .platform-label { color: var(--primary); }
+  
+  /* PJ Quick Select */
+  .pj-quick {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+  .pj-chip {
+    padding: 8px 14px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sec);
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pj-chip:hover { border-color: var(--primary); color: var(--primary); }
+  .pj-chip.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(27,122,78,0.3);
+  }
+  .pj-chip-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  
+  /* Textarea with counter */
+  .textarea-wrap { position: relative; }
+  .textarea-wrap textarea { padding-bottom: 28px; }
+  .char-counter {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 10px;
+    color: var(--text-light);
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .char-counter.warn { color: var(--warning); }
+  .char-counter.over { color: var(--danger); }
+  
+  /* Form Navigation */
+  .form-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .form-nav .btn { flex: 1; justify-content: center; }
+  
+  /* Status Pills (bigger) */
+  .status-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .status-pill {
+    position: relative;
+    flex: 1;
+    min-width: 120px;
+  }
+  .status-pill input { display: none; }
+  .status-pill-inner {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    transition: all .25s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .status-pill-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .status-pill-dot.green { background: var(--success); }
+  .status-pill-dot.orange { background: var(--warning); }
+  .status-pill-dot.gray { background: var(--text-light); }
+  .status-pill-text { font-size: 12px; font-weight: 600; color: var(--text); }
+  .status-pill input:checked + .status-pill-inner {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    box-shadow: 0 4px 12px rgba(27,122,78,0.15);
+  }
+  .status-pill input:checked + .status-pill-inner .status-pill-text { color: var(--primary); font-weight: 700; }
+  
+  /* Success Modal */
+  .success-modal {
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 40px;
+    color: #fff;
+    animation: successPop .5s;
+    box-shadow: 0 8px 24px rgba(27,122,78,0.3);
+  }
+  @keyframes successPop {
+    0% { transform: scale(0) rotate(-180deg); }
+    60% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .success-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .success-sub { font-size: 13px; color: var(--text-sec); margin-bottom: 24px; }
+  
+  /* Auto-save indicator */
+  .autosave-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 6px 12px;
+    background: var(--bg);
+    border-radius: var(--radius-full);
+    margin-bottom: 16px;
+  }
+  .autosave-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  
+  /* Floating submit (mobile) */
+  .floating-submit {
+    position: fixed;
+    bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 16px);
+    left: 16px;
+    right: 16px;
+    z-index: 80;
+    display: none;
+  }
+  .floating-submit .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 16px;
+    font-size: 15px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 24px rgba(27,122,78,0.4);
+  }
+  
   /* ===== RESPONSIVE ===== */
   @media (max-width:1400px) {
     .stats-grid { grid-template-columns:repeat(3,1fr); }
@@ -374,6 +791,7 @@
     .hero-sub, .laporan-header-sub { max-width: 100%; }
     .hero-actions, .laporan-header-actions { width: 100%; }
     .charts-grid { grid-template-columns: 1fr; }
+    .floating-submit { display: block; }
   }
   @media (max-width:768px) {
     .stats-grid { grid-template-columns:repeat(2,1fr); }
@@ -389,6 +807,9 @@
     .page-title { font-size: 15px; max-width: calc(100% - 90px); }
     .bottom-nav { left: 8px; right: 8px; bottom: calc(8px + var(--safe-bottom)); }
     .mudir-info-bar { flex-direction:column; align-items:flex-start; }
+    .type-grid { grid-template-columns: repeat(2, 1fr); }
+    .platform-grid { grid-template-columns: repeat(3, 1fr); }
+    .step-label { font-size: 9px; }
   }
   @media (max-width:480px) {
     .stats-grid, .eval-grid, .target-row { grid-template-columns: 1fr; }
@@ -402,6 +823,10 @@
     .content { padding: 12px; }
     .topbar { padding: 10px 12px; }
     .page-title { font-size: 14px; }
+    .platform-grid { grid-template-columns: repeat(2, 1fr); }
+    .type-grid { grid-template-columns: 1fr 1fr; }
+    .step-circle { width: 32px; height: 32px; font-size: 12px; }
+    .step-label { font-size: 8px; }
   }
 
   /* ===== PRINT ===== */
@@ -424,7 +849,6 @@
 <body>
 
 <div class="app" id="appRoot">
-  <!-- SIDEBAR (ADMIN ONLY) -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="sidebar-logo">
@@ -487,7 +911,6 @@
   </aside>
 
   <div class="main" id="mainContent">
-    <!-- TOPBAR (ADMIN ONLY) -->
     <div class="topbar" id="topbar">
       <div class="page-title" id="pageTitle">Dashboard <span>Media DQH 'Amma</span></div>
       <div class="topbar-actions">
@@ -501,7 +924,7 @@
       </div>
     </div>
 
-    <!-- DASHBOARD (ADMIN) -->
+    <!-- DASHBOARD -->
     <div class="content active" id="page-dashboard">
       <div class="hero-card">
         <div class="hero-top">
@@ -566,62 +989,329 @@
       </div>
     </div>
 
-    <!-- INPUT (ADMIN) -->
+    <!-- ===== INPUT LAPORAN - REDESIGN MODERN ===== -->
     <div class="content" id="page-input">
       <div style="margin-bottom:18px;">
-        <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Formulir</div>
-        <div class="page-title" style="font-size:20px;">Input Laporan / Konten Baru</div>
-        <div style="font-size:12px;color:var(--text-sec);margin-top:4px;">Tulis kegiatan hari ini, lalu detail konten. Bisa pilih lebih dari satu jenis konten.</div>
+        <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Formulir Baru</div>
+        <div class="page-title" style="font-size:22px;">Input Laporan / Konten</div>
+        <div style="font-size:12px;color:var(--text-sec);margin-top:4px;">Isi data kegiatan dan publikasi konten hari ini.</div>
       </div>
-      <div class="card">
-        <form id="formInput" onsubmit="return saveData(event)">
-          <input type="hidden" id="editId" value="">
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Tanggal <span class="req">*</span></label><input type="date" class="form-input" id="inputTanggal" required></div>
-            <div class="form-group"><label class="form-label">Status <span class="req">*</span></label><select class="form-select" id="inputStatus" required><option value="Sudah Dipublikasikan">Sudah Dipublikasikan</option><option value="Dalam Proses">Dalam Proses</option><option value="Draft">Draft</option></select></div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Jenis Konten <span class="req">*</span></label>
-            <div class="form-hint">Centang satu atau lebih jenis konten yang dibuat hari ini.</div>
-            <div class="pill-row" id="jenisRow">
-              <label class="pill-item"><input type="checkbox" value="Reels"><span>Reels</span></label>
-              <label class="pill-item"><input type="checkbox" value="Feed"><span>Feed</span></label>
-              <label class="pill-item"><input type="checkbox" value="Story"><span>Story</span></label>
-              <label class="pill-item"><input type="checkbox" value="Laporan"><span>Laporan Harian</span></label>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" id="stepIndicator" data-progress="25">
+        <div class="step-item active" data-step="1" onclick="goToStep(1)">
+          <div class="step-circle"><span class="step-num">1</span></div>
+          <div class="step-label">Info Dasar</div>
+        </div>
+        <div class="step-item" data-step="2" onclick="goToStep(2)">
+          <div class="step-circle"><span class="step-num">2</span></div>
+          <div class="step-label">Detail</div>
+        </div>
+        <div class="step-item" data-step="3" onclick="goToStep(3)">
+          <div class="step-circle"><span class="step-num">3</span></div>
+          <div class="step-label">Publikasi</div>
+        </div>
+        <div class="step-item" data-step="4" onclick="goToStep(4)">
+          <div class="step-circle"><span class="step-num">4</span></div>
+          <div class="step-label">Selesai</div>
+        </div>
+      </div>
+
+      <!-- Auto-save indicator -->
+      <div class="autosave-indicator" id="autosaveIndicator" style="display:none;">
+        <div class="autosave-dot"></div>
+        <span>Draft tersimpan otomatis</span>
+      </div>
+
+      <form id="formInput" onsubmit="return saveData(event)">
+        <input type="hidden" id="editId" value="">
+
+        <!-- STEP 1: Info Dasar -->
+        <div class="form-section active" id="step1">
+          <div class="form-section-header">
+            <div class="form-section-icon blue">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="form-section-title">Informasi Dasar</div>
+              <div class="form-section-sub">Tanggal, status, dan jenis konten</div>
             </div>
           </div>
-          <div class="form-group"><label class="form-label">Kegiatan Hari Ini <span class="req">*</span></label><textarea class="form-textarea" id="inputKegiatan" placeholder="Tulis kegiatan hari ini..." required></textarea></div>
-          <div class="form-group"><label class="form-label">Judul / Deskripsi Konten <span class="req">*</span></label><input type="text" class="form-input" id="inputJudul" placeholder="Contoh: Reels kegiatan santri pagi hari" required></div>
-          <div class="form-group">
-            <label class="form-label">Platform Tayang <span class="req">*</span></label>
-            <div class="form-hint">Centang platform yang sudah ditayangkan.</div>
-            <div class="pill-row" id="platRow">
-              <label class="pill-item"><input type="checkbox" value="WA"><span>WhatsApp</span></label>
-              <label class="pill-item"><input type="checkbox" value="FB"><span>Facebook</span></label>
-              <label class="pill-item"><input type="checkbox" value="IG"><span>Instagram</span></label>
-              <label class="pill-item"><input type="checkbox" value="YT"><span>YouTube</span></label>
-              <label class="pill-item"><input type="checkbox" value="TikTok"><span>TikTok</span></label>
-              <label class="pill-item"><input type="checkbox" value="Lainnya"><span>Lainnya</span></label>
+          <div class="form-section-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Tanggal <span class="req">*</span></label>
+                <input type="date" class="form-input" id="inputTanggal" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status Publikasi <span class="req">*</span></label>
+                <div class="status-pills">
+                  <label class="status-pill">
+                    <input type="radio" name="inputStatusRadio" value="Sudah Dipublikasikan" checked>
+                    <div class="status-pill-inner">
+                      <div class="status-pill-dot green"></div>
+                      <div class="status-pill-text">Sudah Tayang</div>
+                    </div>
+                  </label>
+                  <label class="status-pill">
+                    <input type="radio" name="inputStatusRadio" value="Dalam Proses">
+                    <div class="status-pill-inner">
+                      <div class="status-pill-dot orange"></div>
+                      <div class="status-pill-text">Proses</div>
+                    </div>
+                  </label>
+                  <label class="status-pill">
+                    <input type="radio" name="inputStatusRadio" value="Draft">
+                    <div class="status-pill-inner">
+                      <div class="status-pill-dot gray"></div>
+                      <div class="status-pill-text">Draft</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:16px;">
+              <label class="form-label">Jenis Konten <span class="req">*</span></label>
+              <div class="form-hint">Pilih satu atau lebih jenis konten yang dibuat.</div>
+              <div class="type-grid" id="jenisRow">
+                <label class="type-card">
+                  <input type="checkbox" value="Reels">
+                  <div class="type-card-inner">
+                    <div class="type-card-check">✓</div>
+                    <div class="type-card-icon reels">🎬</div>
+                    <div class="type-card-label">Reels</div>
+                    <div class="type-card-desc">Video pendek</div>
+                  </div>
+                </label>
+                <label class="type-card">
+                  <input type="checkbox" value="Feed">
+                  <div class="type-card-inner">
+                    <div class="type-card-check">✓</div>
+                    <div class="type-card-icon feed">🖼️</div>
+                    <div class="type-card-label">Feed</div>
+                    <div class="type-card-desc">Foto / desain</div>
+                  </div>
+                </label>
+                <label class="type-card">
+                  <input type="checkbox" value="Story">
+                  <div class="type-card-inner">
+                    <div class="type-card-check">✓</div>
+                    <div class="type-card-icon story">📱</div>
+                    <div class="type-card-label">Story</div>
+                    <div class="type-card-desc">Update harian</div>
+                  </div>
+                </label>
+                <label class="type-card">
+                  <input type="checkbox" value="Laporan">
+                  <div class="type-card-inner">
+                    <div class="type-card-check">✓</div>
+                    <div class="type-card-icon laporan">📄</div>
+                    <div class="type-card-label">Laporan</div>
+                    <div class="type-card-desc">Laporan harian</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <div></div>
+              <button type="button" class="btn btn-primary" onclick="goToStep(2)">
+                Lanjutkan
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">Penanggung Jawab</label><input type="text" class="form-input" id="inputPenanggung" list="pjList" placeholder="Pilih atau ketik nama baru..." value="Ust. Ahmad Fauzi"><datalist id="pjList"><option value="Ust. Ahmad Fauzi"><option value="Ust. Muhammad Ridwan"><option value="Ust. Abdullah"><option value="Santri Ahmad"><option value="Santri Bilal"><option value="Santri Zaki"><option value="Santri Ilyas"></datalist></div>
+        </div>
+
+        <!-- STEP 2: Detail Konten -->
+        <div class="form-section" id="step2">
+          <div class="form-section-header">
+            <div class="form-section-icon green">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div>
+              <div class="form-section-title">Detail Konten</div>
+              <div class="form-section-sub">Kegiatan dan judul konten</div>
+            </div>
           </div>
-          <div class="form-group"><label class="form-label">Catatan</label><textarea class="form-textarea" id="inputCatatan" placeholder="Catatan tambahan (opsional)..."></textarea></div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
-            <button type="submit" class="btn btn-primary" id="btnSubmit">Simpan Laporan</button>
+          <div class="form-section-body">
+            <div class="form-group">
+              <label class="form-label">Kegiatan Hari Ini <span class="req">*</span></label>
+              <div class="textarea-wrap">
+                <textarea class="form-textarea" id="inputKegiatan" placeholder="Contoh: Dokumentasi kegiatan tahfidz pagi, liputan khutbah Jumat, foto kegiatan olahraga santri..." required maxlength="500"></textarea>
+                <div class="char-counter" id="kegiatanCounter">0 / 500</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Judul / Deskripsi Konten <span class="req">*</span></label>
+              <div class="textarea-wrap">
+                <input type="text" class="form-input" id="inputJudul" placeholder="Contoh: Reels kegiatan santri pagi hari" required maxlength="200" style="padding-bottom:28px;">
+                <div class="char-counter" id="judulCounter">0 / 200</div>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(1)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+              </button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(3)">
+                Lanjutkan
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
           </div>
-        </form>
-      </div>
-      <div class="card">
+        </div>
+
+        <!-- STEP 3: Publikasi -->
+        <div class="form-section" id="step3">
+          <div class="form-section-header">
+            <div class="form-section-icon purple">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <div>
+              <div class="form-section-title">Publikasi & Penanggung Jawab</div>
+              <div class="form-section-sub">Platform tayang dan PJ</div>
+            </div>
+          </div>
+          <div class="form-section-body">
+            <div class="form-group">
+              <label class="form-label">Platform Tayang <span class="req">*</span></label>
+              <div class="form-hint">Pilih platform tempat konten ditayangkan.</div>
+              <div class="platform-grid" id="platRow">
+                <label class="platform-card">
+                  <input type="checkbox" value="WA">
+                  <div class="platform-card-inner">
+                    <div class="platform-icon wa">💬</div>
+                    <div class="platform-label">WhatsApp</div>
+                  </div>
+                </label>
+                <label class="platform-card">
+                  <input type="checkbox" value="FB">
+                  <div class="platform-card-inner">
+                    <div class="platform-icon fb">📘</div>
+                    <div class="platform-label">Facebook</div>
+                  </div>
+                </label>
+                <label class="platform-card">
+                  <input type="checkbox" value="IG">
+                  <div class="platform-card-inner">
+                    <div class="platform-icon ig">📸</div>
+                    <div class="platform-label">Instagram</div>
+                  </div>
+                </label>
+                <label class="platform-card">
+                  <input type="checkbox" value="YT">
+                  <div class="platform-card-inner">
+                    <div class="platform-icon yt">▶️</div>
+                    <div class="platform-label">YouTube</div>
+                  </div>
+                </label>
+                <label class="platform-card">
+                  <input type="checkbox" value="TikTok">
+                  <div class="platform-card-inner">
+                    <div class="platform-icon tt">🎵</div>
+                    <div class="platform-label">TikTok</div>
+                  </div>
+                </label>
+                <label class="platform-card">
+                  <input type="checkbox" value="Lainnya">
+                  <div class="platform-card-inner">
+                    <div class="platform-icon other">🌐</div>
+                    <div class="platform-label">Lainnya</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:16px;">
+              <label class="form-label">Penanggung Jawab</label>
+              <div class="form-hint">Pilih dari daftar atau ketik nama baru.</div>
+              <div class="pj-quick" id="pjQuick">
+                <div class="pj-chip active" data-name="Ust. Ahmad Fauzi" onclick="selectPJ(this)">
+                  <div class="pj-chip-avatar">AF</div>
+                  <span>Ust. Ahmad Fauzi</span>
+                </div>
+                <div class="pj-chip" data-name="Ust. Muhammad Ridwan" onclick="selectPJ(this)">
+                  <div class="pj-chip-avatar">MR</div>
+                  <span>Ust. Ridwan</span>
+                </div>
+                <div class="pj-chip" data-name="Ust. Abdullah" onclick="selectPJ(this)">
+                  <div class="pj-chip-avatar">AB</div>
+                  <span>Ust. Abdullah</span>
+                </div>
+                <div class="pj-chip" data-name="Santri Ahmad" onclick="selectPJ(this)">
+                  <div class="pj-chip-avatar">SA</div>
+                  <span>Ahmad</span>
+                </div>
+                <div class="pj-chip" data-name="Santri Bilal" onclick="selectPJ(this)">
+                  <div class="pj-chip-avatar">SB</div>
+                  <span>Bilal</span>
+                </div>
+              </div>
+              <input type="text" class="form-input" id="inputPenanggung" list="pjList" placeholder="Atau ketik nama baru..." value="Ust. Ahmad Fauzi">
+              <datalist id="pjList"><option value="Ust. Ahmad Fauzi"><option value="Ust. Muhammad Ridwan"><option value="Ust. Abdullah"><option value="Santri Ahmad"><option value="Santri Bilal"><option value="Santri Zaki"><option value="Santri Ilyas"></datalist>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Catatan (Opsional)</label>
+              <div class="textarea-wrap">
+                <textarea class="form-textarea" id="inputCatatan" placeholder="Catatan tambahan..." maxlength="300" style="min-height:70px;"></textarea>
+                <div class="char-counter" id="catatanCounter">0 / 300</div>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(2)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+              </button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(4)">
+                Review
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Review & Submit -->
+        <div class="form-section" id="step4">
+          <div class="form-section-header">
+            <div class="form-section-icon orange">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="form-section-title">Review & Kirim</div>
+              <div class="form-section-sub">Periksa kembali sebelum menyimpan</div>
+            </div>
+          </div>
+          <div class="form-section-body">
+            <div id="reviewContent" style="background:var(--bg-alt);border-radius:12px;padding:16px;margin-bottom:16px;"></div>
+            
+            <div class="form-nav">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(3)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+              </button>
+              <button type="submit" class="btn btn-primary" id="btnSubmit">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Simpan Laporan
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Preview Table -->
+      <div class="card" style="margin-top:20px;">
         <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Preview</div>
         <div class="card-title" style="margin-bottom:12px;">Data Terakhir Dimasukkan</div>
         <div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kegiatan</th><th>Judul</th><th>Platform</th><th>Status</th></tr></thead><tbody id="recentDataBody"></tbody></table></div>
       </div>
     </div>
 
-    <!-- DAFTAR LAPORAN (ADMIN) -->
+    <!-- DAFTAR LAPORAN -->
     <div class="content" id="page-laporan">
       <div class="card">
         <div class="card-header">
@@ -657,7 +1347,7 @@
       </div>
     </div>
 
-    <!-- CHECKLIST (ADMIN) -->
+    <!-- CHECKLIST -->
     <div class="content" id="page-checklist">
       <div style="margin-bottom:18px;">
         <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">SOP Media</div>
@@ -679,7 +1369,7 @@
       </div>
     </div>
 
-    <!-- KALENDER (ADMIN) -->
+    <!-- KALENDER -->
     <div class="content" id="page-kalender">
       <div style="margin-bottom:18px;">
         <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div>
@@ -695,7 +1385,7 @@
       <div class="card"><div id="calendarGrid"></div></div>
     </div>
 
-    <!-- TARGET (ADMIN) -->
+    <!-- TARGET -->
     <div class="content" id="page-target">
       <div style="margin-bottom:18px;">
         <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div>
@@ -711,7 +1401,7 @@
       <div class="chart-card"><div class="chart-body"><canvas id="chartTarget2"></canvas></div></div>
     </div>
 
-    <!-- EVALUASI (ADMIN) -->
+    <!-- EVALUASI -->
     <div class="content" id="page-evaluasi">
       <div style="margin-bottom:18px;">
         <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div>
@@ -743,7 +1433,7 @@
       <div class="footer-card"><h3>Daarul Qur'an Wal Hadits 'Amma</h3><p>"Mencetak Generasi Qurrota A'yun Imamul Muttaqin"</p></div>
     </div>
 
-    <!-- PROFIL (ADMIN) -->
+    <!-- PROFIL -->
     <div class="content" id="page-profil">
       <div style="margin-bottom:18px;">
         <div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Akun</div>
@@ -787,7 +1477,7 @@
       </div>
     </div>
 
-    <!-- ===== HALAMAN MUDIR: LAPORAN KINERJA BULANAN ===== -->
+    <!-- MUDIR PAGE -->
     <div class="content" id="page-mudir">
       <div class="laporan-header">
         <div class="laporan-header-inner">
@@ -810,16 +1500,18 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               Cetak Laporan
             </button>
-            </div>
+            <button class="btn-hero btn-hero-ghost" onclick="exitMudirView()">
+              <svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Kembali ke Dashboard
+            </button>
+          </div>
         </div>
       </div>
-
       <div class="mudir-info-bar">
-        <div> Periode      : <strong id="mudirInfoPeriode">-</strong></div>
-        <div> Disusun oleh : <strong id="mudirInfoPJ">Ust. Ahmad Fauzi</strong></div>
-        <div> Dicetak      : <strong id="mudirInfoTanggal">-</strong></div>
+        <div>📅 Periode: <strong id="mudirInfoPeriode">-</strong></div>
+        <div>👤 Disusun oleh: <strong id="mudirInfoPJ">Ust. Ahmad Fauzi</strong></div>
+        <div>🕐 Dicetak: <strong id="mudirInfoTanggal">-</strong></div>
       </div>
-
       <div class="unified-card">
         <div class="unified-header">
           <div class="unified-header-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
@@ -827,7 +1519,6 @@
         </div>
         <div class="unified-body"><div class="stats-grid" id="mudirStatsGrid"></div></div>
       </div>
-
       <div class="unified-card">
         <div class="unified-header">
           <div class="unified-header-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
@@ -837,7 +1528,6 @@
           <div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Judul</th><th>Platform</th><th>Status</th><th>PJ</th></tr></thead><tbody id="mudirTableBody"></tbody></table></div>
         </div>
       </div>
-
       <div class="unified-card">
         <div class="unified-header">
           <div class="unified-header-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
@@ -845,7 +1535,6 @@
         </div>
         <div class="unified-body"><div class="eval-grid" id="mudirEvalGrid"></div></div>
       </div>
-
       <div class="footer-card">
         <h3>Daarul Qur'an Wal Hadits 'Amma Sukoharjo</h3>
         <p>"Mencetak Generasi Qurrota A'yun Imamul Muttaqin"<br>Desa Jati, Langenharjo, Grogol, Sukoharjo</p>
@@ -854,7 +1543,7 @@
   </div>
 </div>
 
-<!-- BOTTOM NAVIGATION (ADMIN ONLY) -->
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav" id="bottomNav">
   <div class="bottom-nav-inner">
     <a class="bottom-nav-item active" data-page="dashboard" onclick="showPage('dashboard', this)">
@@ -896,7 +1585,6 @@
       <input type="hidden" id="kalTanggal">
       <div class="form-group">
         <label class="form-label">Jenis Konten <span class="req">*</span></label>
-        <div class="form-hint">Centang satu atau lebih jenis konten.</div>
         <div class="pill-row" id="kalJenisRow">
           <label class="pill-item"><input type="checkbox" value="Reels"><span>Reels</span></label>
           <label class="pill-item"><input type="checkbox" value="Feed"><span>Feed</span></label>
@@ -930,6 +1618,21 @@
   </div>
 </div>
 
+<!-- MODAL SUCCESS -->
+<div class="modal-overlay" id="modalSuccess">
+  <div class="modal">
+    <div class="success-modal">
+      <div class="success-icon">✓</div>
+      <div class="success-title" id="successTitle">Laporan Tersimpan!</div>
+      <div class="success-sub" id="successSub">Data berhasil disimpan ke perangkat Anda.</div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn btn-secondary" onclick="closeModal('modalSuccess');resetForm();goToStep(1);">Input Lagi</button>
+        <button class="btn btn-primary" onclick="closeModal('modalSuccess');showPage('laporan', document.querySelectorAll('.nav-item')[2]);">Lihat Laporan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -940,77 +1643,207 @@ const MONTH_IDX = {'Januari':0,'Februari':1,'Maret':2,'April':3,'Mei':4,'Juni':5
 let laporanData = [], checklistData = {}, targetData = { reels:8, feed:8, story:30, laporan:30 };
 let profilData = { nama:'Ust. Ahmad Fauzi', inisial:'AF', email:'', wa:'', role:'Koordinator Media', divisi:'Media & Publikasi', lembaga:"DQH 'Amma Sukoharjo", bio:'' };
 let editingTargetKey = null;
+let currentStep = 1;
 
-const KEY_LAPORAN='dqh_amma_laporan_v14', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
+const KEY_LAPORAN='dqh_amma_laporan_v15', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1', KEY_DRAFT='dqh_amma_draft_v1';
 
-// ===== DETEKSI MUDIR VIEW =====
-function checkMudirView() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('view') === 'mudir') {
-    document.body.classList.add('mudir-mode');
-    const month = params.get('month') || 'November';
-    const year = params.get('year') || '2026';
-    document.getElementById('mudirMonth').value = month;
-    document.getElementById('mudirYear').value = year;
-    document.getElementById('page-mudir').classList.add('active');
-    renderMudirPage();
-    return true;
+// ===== STEP NAVIGATION =====
+function goToStep(step) {
+  // Validasi sebelum lanjut
+  if (step > currentStep) {
+    if (currentStep === 1 && !validateStep1()) return;
+    if (currentStep === 2 && !validateStep2()) return;
+    if (currentStep === 3 && !validateStep3()) return;
   }
-  return false;
-}
-
-function exitMudirView() {
-  // Hapus parameter URL dan reload
-  const url = window.location.pathname;
-  window.history.replaceState({}, document.title, url);
-  document.body.classList.remove('mudir-mode');
-  document.getElementById('page-mudir').classList.remove('active');
-  document.getElementById('page-dashboard').classList.add('active');
-  updateDashboard();
-  showToast('Kembali ke Dashboard Admin');
-}
-
-// ===== SHARE LINK UNTUK MUDIR =====
-function shareMudirLink() {
-  const month = document.getElementById('selectMonth').value;
-  const year = document.getElementById('selectYear').value;
-  const baseUrl = window.location.origin + window.location.pathname;
-  const shareUrl = `${baseUrl}?view=mudir&month=${encodeURIComponent(month)}&year=${encodeURIComponent(year)}`;
   
-  if (navigator.share) {
-    navigator.share({
-      title: 'Laporan Kinerja Bulanan - Media DQH \'Amma',
-      text: `Laporan kinerja media bulan ${month} ${year}`,
-      url: shareUrl
-    }).catch(() => copyLinkToClipboard(shareUrl));
-  } else {
-    copyLinkToClipboard(shareUrl);
-  }
+  currentStep = step;
+  
+  // Update step indicator
+  document.querySelectorAll('.step-item').forEach((el, idx) => {
+    const s = idx + 1;
+    el.classList.remove('active', 'done');
+    if (s === step) el.classList.add('active');
+    else if (s < step) el.classList.add('done');
+  });
+  
+  const progressMap = { 1: 25, 2: 50, 3: 75, 4: 100 };
+  document.getElementById('stepIndicator').setAttribute('data-progress', progressMap[step]);
+  
+  // Show active section
+  document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+  document.getElementById('step' + step).classList.add('active');
+  
+  // Generate review on step 4
+  if (step === 4) generateReview();
+  
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  // Auto-save draft
+  saveDraft();
 }
 
-function copyLinkToClipboard(url) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(url).then(() => {
-      showToast('✅ Link berhasil disalin! Kirim ke Mudir.');
-    }).catch(() => fallbackCopy(url));
-  } else {
-    fallbackCopy(url);
-  }
+function validateStep1() {
+  const tanggal = document.getElementById('inputTanggal').value;
+  const jenis = getSelectedJenis();
+  if (!tanggal) { showToast('Pilih tanggal terlebih dahulu!', 'warning'); return false; }
+  if (jenis.length === 0) { showToast('Pilih minimal 1 jenis konten!', 'warning'); return false; }
+  return true;
 }
 
-function fallbackCopy(url) {
-  const ta = document.createElement('textarea');
-  ta.value = url;
-  ta.style.position = 'fixed';
-  ta.style.left = '-9999px';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast('✅ Link berhasil disalin!'); }
-  catch(e) { showToast('Gagal menyalin link','warning'); }
-  document.body.removeChild(ta);
+function validateStep2() {
+  const kegiatan = document.getElementById('inputKegiatan').value.trim();
+  const judul = document.getElementById('inputJudul').value.trim();
+  if (!kegiatan) { showToast('Isi kegiatan hari ini!', 'warning'); return false; }
+  if (!judul) { showToast('Isi judul/deskripsi konten!', 'warning'); return false; }
+  return true;
 }
 
-// ===== LOAD & SAVE DATA =====
+function validateStep3() {
+  const plats = getSelectedPlats();
+  if (plats.length === 0) { showToast('Pilih minimal 1 platform!', 'warning'); return false; }
+  return true;
+}
+
+function generateReview() {
+  const tanggal = document.getElementById('inputTanggal').value;
+  const status = document.querySelector('input[name="inputStatusRadio"]:checked').value;
+  const jenis = getSelectedJenis();
+  const kegiatan = document.getElementById('inputKegiatan').value;
+  const judul = document.getElementById('inputJudul').value;
+  const plats = getSelectedPlats();
+  const pj = document.getElementById('inputPenanggung').value;
+  const catatan = document.getElementById('inputCatatan').value;
+  
+  const statusColors = { 'Sudah Dipublikasikan': 'green', 'Dalam Proses': 'orange', 'Draft': 'gray' };
+  
+  document.getElementById('reviewContent').innerHTML = `
+    <div style="display:grid;gap:12px;">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:18px;">📅</div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;">Tanggal</div>
+          <div style="font-size:13px;font-weight:600;">${formatDate(tanggal)}</div>
+        </div>
+        <span class="badge badge-${statusColors[status]}">${status}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:18px;">🎨</div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;">Jenis Konten</div>
+          <div style="margin-top:4px;">${jenis.map(j => `<span class="badge badge-${j.toLowerCase()}" style="margin-right:4px;">${j}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div style="padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;margin-bottom:4px;">✍️ Kegiatan</div>
+        <div style="font-size:13px;color:var(--text);">${kegiatan || '-'}</div>
+      </div>
+      <div style="padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;margin-bottom:4px;">📝 Judul</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);">${judul || '-'}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:18px;">📲</div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;">Platform</div>
+          <div style="margin-top:4px;">${plats.map(p => `<span class="badge badge-plat ${p}" style="margin-right:4px;">${p}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:18px;">👤</div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;">Penanggung Jawab</div>
+          <div style="font-size:13px;font-weight:600;">${pj || '-'}</div>
+        </div>
+      </div>
+      ${catatan ? `<div style="padding:10px;background:var(--card);border-radius:10px;">
+        <div style="font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;margin-bottom:4px;">📌 Catatan</div>
+        <div style="font-size:13px;color:var(--text-sec);">${catatan}</div>
+      </div>` : ''}
+    </div>
+  `;
+}
+
+// ===== PJ QUICK SELECT =====
+function selectPJ(el) {
+  document.querySelectorAll('.pj-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('inputPenanggung').value = el.dataset.name;
+  saveDraft();
+}
+
+// ===== CHARACTER COUNTER =====
+function setupCharCounter(inputId, counterId, max) {
+  const input = document.getElementById(inputId);
+  const counter = document.getElementById(counterId);
+  if (!input || !counter) return;
+  input.addEventListener('input', () => {
+    const len = input.value.length;
+    counter.textContent = `${len} / ${max}`;
+    counter.classList.remove('warn', 'over');
+    if (len > max * 0.9) counter.classList.add('warn');
+    if (len >= max) counter.classList.add('over');
+    saveDraft();
+  });
+}
+
+// ===== AUTO-SAVE DRAFT =====
+let draftTimer;
+function saveDraft() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    const draft = {
+      tanggal: document.getElementById('inputTanggal').value,
+      status: document.querySelector('input[name="inputStatusRadio"]:checked')?.value,
+      jenis: getSelectedJenis(),
+      kegiatan: document.getElementById('inputKegiatan').value,
+      judul: document.getElementById('inputJudul').value,
+      platforms: getSelectedPlats(),
+      penanggung: document.getElementById('inputPenanggung').value,
+      catatan: document.getElementById('inputCatatan').value,
+      step: currentStep
+    };
+    localStorage.setItem(KEY_DRAFT, JSON.stringify(draft));
+    document.getElementById('autosaveIndicator').style.display = 'flex';
+    setTimeout(() => {
+      document.getElementById('autosaveIndicator').style.display = 'none';
+    }, 2000);
+  }, 1000);
+}
+
+function loadDraft() {
+  const draft = localStorage.getItem(KEY_DRAFT);
+  if (!draft) return;
+  try {
+    const d = JSON.parse(draft);
+    if (d.tanggal) document.getElementById('inputTanggal').value = d.tanggal;
+    if (d.status) {
+      const radio = document.querySelector(`input[name="inputStatusRadio"][value="${d.status}"]`);
+      if (radio) radio.checked = true;
+    }
+    if (d.kegiatan) document.getElementById('inputKegiatan').value = d.kegiatan;
+    if (d.judul) document.getElementById('inputJudul').value = d.judul;
+    if (d.penanggung) document.getElementById('inputPenanggung').value = d.penanggung;
+    if (d.catatan) document.getElementById('inputCatatan').value = d.catatan;
+    if (d.jenis) setJenisCheckboxes(d.jenis);
+    if (d.platforms) setPlatCheckboxes(d.platforms);
+    if (d.step) {
+      currentStep = 0;
+      goToStep(d.step);
+    }
+    // Update counters
+    ['inputKegiatan', 'inputJudul', 'inputCatatan'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.dispatchEvent(new Event('input'));
+    });
+  } catch(e) {}
+}
+
+function clearDraft() {
+  localStorage.removeItem(KEY_DRAFT);
+}
+
+// ===== DATA FUNCTIONS =====
 function loadData() {
   laporanData = JSON.parse(localStorage.getItem(KEY_LAPORAN) || '[]');
   checklistData = JSON.parse(localStorage.getItem(KEY_CHECKLIST) || '{}');
@@ -1042,11 +1875,8 @@ function applyProfil() {
   document.getElementById('kalPJ').value = profilData.nama;
 }
 
-// ===== NAVIGATION (ADMIN) =====
 function showPage(page, el) {
-  // Jika mudir mode, tidak boleh pindah halaman
   if (document.body.classList.contains('mudir-mode')) return;
-  
   document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(a=>a.classList.remove('active'));
   document.querySelectorAll('.bottom-nav-item').forEach(a=>a.classList.remove('active'));
@@ -1071,7 +1901,7 @@ function showPage(page, el) {
   if (page==='laporan') renderLaporan();
   if (page==='checklist') { buildSop(); loadSop(); renderSopHistory(); }
   if (page==='kalender') generateCalendar();
-  if (page==='input') { renderRecentData(); setDefaultDate(); }
+  if (page==='input') { renderRecentData(); setDefaultDate(); currentStep = 0; goToStep(1); loadDraft(); }
   if (page==='target') renderTarget();
   if (page==='evaluasi') generateEvaluasi();
   if (page==='profil') applyProfil();
@@ -1097,86 +1927,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ===== MUDIR PAGE RENDER =====
-function renderMudirPage() {
-  const month = document.getElementById('mudirMonth').value;
-  const year = document.getElementById('mudirYear').value;
-  const mIdx = MONTH_IDX[month];
-  const y = parseInt(year);
-  
-  document.getElementById('mudirPeriode').textContent = `${month} ${year}`;
-  document.getElementById('mudirInfoPeriode').textContent = `${month} ${year}`;
-  document.getElementById('mudirInfoPJ').textContent = profilData.nama;
-  document.getElementById('mudirInfoTanggal').textContent = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
-  
-  const f = laporanData.filter(d => { const dt = new Date(d.tanggal); return dt.getMonth() === mIdx && dt.getFullYear() === y; });
-  const pub = f.filter(d => d.status === 'Sudah Dipublikasikan');
-  const countJenis = (jenis) => pub.filter(d => { const j = Array.isArray(d.jenis)?d.jenis:[d.jenis]; return j.includes(jenis); }).length;
-  const reels = countJenis('Reels'), feed = countJenis('Feed'), story = countJenis('Story'), lap = countJenis('Laporan');
-  const draft = f.filter(d=>d.status==='Draft').length;
-  const sopPct = calcSopPercent(mIdx, y);
-  
-  // Stats grid - TANPA tombol edit
-  document.getElementById('mudirStatsGrid').innerHTML = `
-    <div class="stat-item"><div class="stat-item-icon green"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Total Konten</div><div class="stat-item-value">${f.length}</div><div class="stat-item-desc">Konten bulan ${month}</div></div></div>
-    <div class="stat-item"><div class="stat-item-icon red"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Reels</div><div class="stat-item-value">${reels} <span class="stat-target">/ ${targetData.reels}</span></div><div class="stat-item-desc">Video pendek terbit</div></div></div>
-    <div class="stat-item"><div class="stat-item-icon blue"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Feed</div><div class="stat-item-value">${feed} <span class="stat-target">/ ${targetData.feed}</span></div><div class="stat-item-desc">Desain/foto terbit</div></div></div>
-    <div class="stat-item"><div class="stat-item-icon teal"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Story</div><div class="stat-item-value">${story} <span class="stat-target">/ ${targetData.story}</span></div><div class="stat-item-desc">Update harian terbit</div></div></div>
-    <div class="stat-item"><div class="stat-item-icon yellow"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Laporan</div><div class="stat-item-value">${lap} <span class="stat-target">/ ${targetData.laporan}</span></div><div class="stat-item-desc">Laporan tersimpan</div></div></div>
-    <div class="stat-item"><div class="stat-item-icon purple"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Kepatuhan SOP</div><div class="stat-item-value">${sopPct}%</div><div class="stat-item-desc">Rata-rata poin harian</div></div></div>
-  `;
-  
-  // Tabel - TANPA kolom aksi, TANPA tombol edit/delete
-  const sorted = [...f].sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
-  const tbody = document.getElementById('mudirTableBody');
-  if (sorted.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty"><div class="empty-icon">📭</div><p>Tidak ada laporan untuk periode ini.</p></td></tr>';
-  } else {
-    tbody.innerHTML = sorted.map((d,i) => `<tr>
-      <td>${i+1}</td>
-      <td>${formatDate(d.tanggal)}</td>
-      <td>${formatJenis(d.jenis)}</td>
-      <td><strong>${d.judul}</strong>${d.kegiatan?`<br><small style="color:var(--text-sec);">${d.kegiatan}</small>`:''}</td>
-      <td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td>
-      <td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td>
-      <td>${d.penanggung}</td>
-    </tr>`).join('');
-  }
-  
-  // Eval grid - TANPA tombol edit
-  const kpis = [
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', iconBg:'green', value:f.length, label:'Total Konten', pct:100 },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', iconBg:'purple', value:pub.length, label:'Dipublikasikan', pct: f.length?Math.round(pub.length/f.length*100):0 },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>', iconBg:'red', value:`${reels}/${targetData.reels}`, label:'Reels', pct: targetData.reels?Math.round(reels/targetData.reels*100):0 },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>', iconBg:'blue', value:`${feed}/${targetData.feed}`, label:'Feed', pct: targetData.feed?Math.round(feed/targetData.feed*100):0 },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>', iconBg:'teal', value:`${story}/${targetData.story}`, label:'Story', pct: targetData.story?Math.round(story/targetData.story*100):0 },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', iconBg:'orange', value:`${lap}/${targetData.laporan}`, label:'Laporan', pct: targetData.laporan?Math.round(lap/targetData.laporan*100):0 },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', iconBg:'purple', value:sopPct+'%', label:'Kepatuhan SOP', pct: sopPct },
-    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', iconBg:'yellow', value:draft, label:'Draft', pct: f.length?Math.round(draft/f.length*100):0 }
-  ];
-  document.getElementById('mudirEvalGrid').innerHTML = kpis.map(k=>`
-    <div class="eval-item">
-      <div class="eval-item-icon ${k.iconBg}">${k.icon}</div>
-      <div class="eval-item-content">
-        <div class="eval-item-label">${k.label}</div>
-        <div class="eval-item-value">${k.value}</div>
-        <div class="eval-item-bar"><div class="eval-item-bar-fill" style="width:${Math.min(k.pct,100)}%"></div></div>
-      </div>
-    </div>`).join('');
-}
-
-function printMudirPage() {
-  window.print();
-}
-
-function printLaporanBulan() {
-  const bulan = document.getElementById('filterBulan').value;
-  if (!bulan) { showToast('Pilih bulan terlebih dahulu!','warning'); return; }
-  renderLaporan();
-  setTimeout(() => window.print(), 300);
-}
-
-// ===== DATA FUNCTIONS =====
 function getSelectedPlats() { return [...document.querySelectorAll('#platRow input:checked')].map(c=>c.value); }
 function setPlatCheckboxes(arr) { document.querySelectorAll('#platRow input').forEach(c=>c.checked=arr.includes(c.value)); }
 function getSelectedJenis() { return [...document.querySelectorAll('#jenisRow input:checked')].map(c=>c.value); }
@@ -1186,26 +1936,66 @@ function saveData(e) {
   e.preventDefault();
   const plats = getSelectedPlats();
   const jenis = getSelectedJenis();
+  const status = document.querySelector('input[name="inputStatusRadio"]:checked').value;
   if (plats.length===0) { showToast('Centang minimal 1 platform!','warning'); return false; }
   if (jenis.length===0) { showToast('Centang minimal 1 jenis konten!','warning'); return false; }
   const editId = document.getElementById('editId').value;
-  const data = { id: editId ? parseInt(editId) : Date.now(), tanggal: document.getElementById('inputTanggal').value, jenis: jenis, status: document.getElementById('inputStatus').value, kegiatan: document.getElementById('inputKegiatan').value, judul: document.getElementById('inputJudul').value, platforms: plats, penanggung: document.getElementById('inputPenanggung').value || profilData.nama, catatan: document.getElementById('inputCatatan').value };
-  if (editId) { const i = laporanData.findIndex(d=>d.id===parseInt(editId)); if(i!==-1) laporanData[i]=data; showToast('Data diperbarui!'); }
-  else { laporanData.push(data); showToast('Laporan disimpan!'); }
-  saveLaporan(); resetForm(); renderRecentData(); updateDeadlineCount();
+  const data = { id: editId ? parseInt(editId) : Date.now(), tanggal: document.getElementById('inputTanggal').value, jenis: jenis, status: status, kegiatan: document.getElementById('inputKegiatan').value, judul: document.getElementById('inputJudul').value, platforms: plats, penanggung: document.getElementById('inputPenanggung').value || profilData.nama, catatan: document.getElementById('inputCatatan').value };
+  if (editId) { const i = laporanData.findIndex(d=>d.id===parseInt(editId)); if(i!==-1) laporanData[i]=data; }
+  else { laporanData.push(data); }
+  saveLaporan(); 
+  clearDraft();
+  
+  // Show success modal
+  document.getElementById('successTitle').textContent = editId ? 'Laporan Diperbarui!' : 'Laporan Tersimpan!';
+  document.getElementById('successSub').textContent = editId ? 'Data berhasil diperbarui.' : 'Data berhasil disimpan ke perangkat Anda.';
+  document.getElementById('modalSuccess').classList.add('show');
+  
+  resetForm();
+  renderRecentData();
+  updateDeadlineCount();
   return false;
 }
-function resetForm() { document.getElementById('formInput').reset(); document.getElementById('editId').value=''; document.getElementById('btnSubmit').textContent='Simpan Laporan'; setDefaultDate(); document.getElementById('inputPenanggung').value=profilData.nama; setPlatCheckboxes([]); setJenisCheckboxes([]); }
+
+function resetForm() { 
+  document.getElementById('formInput').reset(); 
+  document.getElementById('editId').value=''; 
+  document.getElementById('btnSubmit').textContent='Simpan Laporan'; 
+  setDefaultDate(); 
+  document.getElementById('inputPenanggung').value=profilData.nama; 
+  setPlatCheckboxes([]); 
+  setJenisCheckboxes([]);
+  // Reset status radio
+  document.querySelector('input[name="inputStatusRadio"][value="Sudah Dipublikasikan"]').checked = true;
+  // Reset PJ chips
+  document.querySelectorAll('.pj-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.pj-chip[data-name="Ust. Ahmad Fauzi"]')?.classList.add('active');
+  // Reset counters
+  ['kegiatanCounter','judulCounter','catatanCounter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '0 / ' + (id === 'kegiatanCounter' ? 500 : id === 'judulCounter' ? 200 : 300);
+  });
+  clearDraft();
+  currentStep = 0;
+  goToStep(1);
+}
+
 function setDefaultDate() { document.getElementById('inputTanggal').value = new Date().toISOString().split('T')[0]; }
 function editData(id) {
   const d = laporanData.find(x=>x.id===id); if(!d) return;
-  document.getElementById('editId').value=d.id; document.getElementById('inputTanggal').value=d.tanggal;
-  document.getElementById('inputStatus').value=d.status; document.getElementById('inputKegiatan').value=d.kegiatan||'';
-  document.getElementById('inputJudul').value=d.judul; document.getElementById('inputPenanggung').value=d.penanggung;
+  document.getElementById('editId').value=d.id; 
+  document.getElementById('inputTanggal').value=d.tanggal;
+  const statusRadio = document.querySelector(`input[name="inputStatusRadio"][value="${d.status}"]`);
+  if (statusRadio) statusRadio.checked = true;
+  document.getElementById('inputKegiatan').value=d.kegiatan||'';
+  document.getElementById('inputJudul').value=d.judul; 
+  document.getElementById('inputPenanggung').value=d.penanggung;
   document.getElementById('inputCatatan').value=d.catatan||'';
-  setPlatCheckboxes(d.platforms||[]); setJenisCheckboxes(Array.isArray(d.jenis)?d.jenis:[d.jenis]);
+  setPlatCheckboxes(d.platforms||[]); 
+  setJenisCheckboxes(Array.isArray(d.jenis)?d.jenis:[d.jenis]);
   document.getElementById('btnSubmit').textContent='Update Laporan';
-  showPage('input', document.querySelectorAll('.nav-item')[1]); showToast('Mode edit aktif');
+  showPage('input', document.querySelectorAll('.nav-item')[1]); 
+  showToast('Mode edit aktif');
 }
 function deleteData(id) { if(!confirm('Hapus data ini?')) return; laporanData=laporanData.filter(d=>d.id!==id); saveLaporan(); renderLaporan(); renderRecentData(); updateDeadlineCount(); showToast('Data dihapus','warning'); }
 
@@ -1377,6 +2167,102 @@ function generateEvaluasi() {
   evalCharts.c6 = new Chart(document.getElementById('evalChart6'),{type:'pie',data:{labels:Object.keys(statusCount),datasets:[{data:Object.values(statusCount),backgroundColor:['#1B7A4E','#F59E0B','#9CA3AF'],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Inter',size:11},usePointStyle:true,padding:12}}}}});
 }
 
+// ===== MUDIR =====
+function checkMudirView() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'mudir') {
+    document.body.classList.add('mudir-mode');
+    const month = params.get('month') || 'November';
+    const year = params.get('year') || '2026';
+    document.getElementById('mudirMonth').value = month;
+    document.getElementById('mudirYear').value = year;
+    document.getElementById('page-mudir').classList.add('active');
+    renderMudirPage();
+    return true;
+  }
+  return false;
+}
+function exitMudirView() {
+  const url = window.location.pathname;
+  window.history.replaceState({}, document.title, url);
+  document.body.classList.remove('mudir-mode');
+  document.getElementById('page-mudir').classList.remove('active');
+  document.getElementById('page-dashboard').classList.add('active');
+  updateDashboard();
+  showToast('Kembali ke Dashboard Admin');
+}
+function shareMudirLink() {
+  const month = document.getElementById('selectMonth').value;
+  const year = document.getElementById('selectYear').value;
+  const baseUrl = window.location.origin + window.location.pathname;
+  const shareUrl = `${baseUrl}?view=mudir&month=${encodeURIComponent(month)}&year=${encodeURIComponent(year)}`;
+  if (navigator.share) {
+    navigator.share({ title: 'Laporan Kinerja Bulanan - Media DQH \'Amma', text: `Laporan kinerja media bulan ${month} ${year}`, url: shareUrl }).catch(() => copyLinkToClipboard(shareUrl));
+  } else { copyLinkToClipboard(shareUrl); }
+}
+function copyLinkToClipboard(url) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast('✅ Link berhasil disalin! Kirim ke Mudir.')).catch(() => fallbackCopy(url));
+  } else { fallbackCopy(url); }
+}
+function fallbackCopy(url) {
+  const ta = document.createElement('textarea');
+  ta.value = url; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('✅ Link berhasil disalin!'); }
+  catch(e) { showToast('Gagal menyalin link','warning'); }
+  document.body.removeChild(ta);
+}
+function renderMudirPage() {
+  const month = document.getElementById('mudirMonth').value;
+  const year = document.getElementById('mudirYear').value;
+  const mIdx = MONTH_IDX[month];
+  const y = parseInt(year);
+  document.getElementById('mudirPeriode').textContent = `${month} ${year}`;
+  document.getElementById('mudirInfoPeriode').textContent = `${month} ${year}`;
+  document.getElementById('mudirInfoPJ').textContent = profilData.nama;
+  document.getElementById('mudirInfoTanggal').textContent = new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  const f = laporanData.filter(d => { const dt = new Date(d.tanggal); return dt.getMonth() === mIdx && dt.getFullYear() === y; });
+  const pub = f.filter(d => d.status === 'Sudah Dipublikasikan');
+  const countJenis = (jenis) => pub.filter(d => { const j = Array.isArray(d.jenis)?d.jenis:[d.jenis]; return j.includes(jenis); }).length;
+  const reels = countJenis('Reels'), feed = countJenis('Feed'), story = countJenis('Story'), lap = countJenis('Laporan');
+  const draft = f.filter(d=>d.status==='Draft').length;
+  const sopPct = calcSopPercent(mIdx, y);
+  document.getElementById('mudirStatsGrid').innerHTML = `
+    <div class="stat-item"><div class="stat-item-icon green"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Total Konten</div><div class="stat-item-value">${f.length}</div><div class="stat-item-desc">Konten bulan ${month}</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon red"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Reels</div><div class="stat-item-value">${reels} <span class="stat-target">/ ${targetData.reels}</span></div><div class="stat-item-desc">Video pendek terbit</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon blue"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Feed</div><div class="stat-item-value">${feed} <span class="stat-target">/ ${targetData.feed}</span></div><div class="stat-item-desc">Desain/foto terbit</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon teal"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Story</div><div class="stat-item-value">${story} <span class="stat-target">/ ${targetData.story}</span></div><div class="stat-item-desc">Update harian terbit</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon yellow"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Laporan</div><div class="stat-item-value">${lap} <span class="stat-target">/ ${targetData.laporan}</span></div><div class="stat-item-desc">Laporan tersimpan</div></div></div>
+    <div class="stat-item"><div class="stat-item-icon purple"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Kepatuhan SOP</div><div class="stat-item-value">${sopPct}%</div><div class="stat-item-desc">Rata-rata poin harian</div></div></div>
+  `;
+  const sorted = [...f].sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+  const tbody = document.getElementById('mudirTableBody');
+  if (sorted.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty"><div class="empty-icon">📭</div><p>Tidak ada laporan untuk periode ini.</p></td></tr>';
+  } else {
+    tbody.innerHTML = sorted.map((d,i) => `<tr><td>${i+1}</td><td>${formatDate(d.tanggal)}</td><td>${formatJenis(d.jenis)}</td><td><strong>${d.judul}</strong>${d.kegiatan?`<br><small style="color:var(--text-sec);">${d.kegiatan}</small>`:''}</td><td>${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}">${p}</span>`).join('')}</td><td><span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></td><td>${d.penanggung}</td></tr>`).join('');
+  }
+  const kpis = [
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', iconBg:'green', value:f.length, label:'Total Konten', pct:100 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', iconBg:'purple', value:pub.length, label:'Dipublikasikan', pct: f.length?Math.round(pub.length/f.length*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>', iconBg:'red', value:`${reels}/${targetData.reels}`, label:'Reels', pct: targetData.reels?Math.round(reels/targetData.reels*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>', iconBg:'blue', value:`${feed}/${targetData.feed}`, label:'Feed', pct: targetData.feed?Math.round(feed/targetData.feed*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>', iconBg:'teal', value:`${story}/${targetData.story}`, label:'Story', pct: targetData.story?Math.round(story/targetData.story*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', iconBg:'orange', value:`${lap}/${targetData.laporan}`, label:'Laporan', pct: targetData.laporan?Math.round(lap/targetData.laporan*100):0 },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', iconBg:'purple', value:sopPct+'%', label:'Kepatuhan SOP', pct: sopPct },
+    { icon:'<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>', iconBg:'yellow', value:draft, label:'Draft', pct: f.length?Math.round(draft/f.length*100):0 }
+  ];
+  document.getElementById('mudirEvalGrid').innerHTML = kpis.map(k=>`<div class="eval-item"><div class="eval-item-icon ${k.iconBg}">${k.icon}</div><div class="eval-item-content"><div class="eval-item-label">${k.label}</div><div class="eval-item-value">${k.value}</div><div class="eval-item-bar"><div class="eval-item-bar-fill" style="width:${Math.min(k.pct,100)}%"></div></div></div></div>`).join('');
+}
+function printMudirPage() { window.print(); }
+function printLaporanBulan() {
+  const bulan = document.getElementById('filterBulan').value;
+  if (!bulan) { showToast('Pilih bulan terlebih dahulu!','warning'); return; }
+  renderLaporan();
+  setTimeout(() => window.print(), 300);
+}
+
 function saveProfil() {
   profilData = { nama: document.getElementById('profilNama').value || 'Ust. Ahmad Fauzi', inisial: (document.getElementById('profilInisial').value || 'AF').toUpperCase(), email: document.getElementById('profilEmail').value, wa: document.getElementById('profilWA').value, role: document.getElementById('profilRole').value || 'Koordinator Media', divisi: document.getElementById('profilDivisi').value, lembaga: document.getElementById('profilLembaga').value, bio: document.getElementById('profilBio').value };
   saveProfilData(); applyProfil(); showToast('Profil disimpan!');
@@ -1394,7 +2280,25 @@ document.addEventListener('DOMContentLoaded',()=>{
   setDefaultDate(); 
   document.getElementById('sopTanggal').value=new Date().toISOString().split('T')[0];
   
-  // Cek apakah ini view mudir
+  // Setup character counters
+  setupCharCounter('inputKegiatan', 'kegiatanCounter', 500);
+  setupCharCounter('inputJudul', 'judulCounter', 200);
+  setupCharCounter('inputCatatan', 'catatanCounter', 300);
+  
+  // Sync PJ input with chips
+  document.getElementById('inputPenanggung').addEventListener('input', function() {
+    document.querySelectorAll('.pj-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.name === this.value);
+    });
+    saveDraft();
+  });
+  
+  // Auto-save on any input change
+  document.querySelectorAll('#formInput input, #formInput textarea, #formInput select').forEach(el => {
+    el.addEventListener('change', saveDraft);
+    el.addEventListener('input', saveDraft);
+  });
+  
   if (!checkMudirView()) {
     updateDashboard(); 
     updateDeadlineCount(); 
