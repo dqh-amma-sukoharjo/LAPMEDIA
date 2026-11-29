@@ -420,7 +420,7 @@ body.mudir-mode .action-cell, body.mudir-mode .btn-icon.edit, body.mudir-mode .b
 
 <!-- CHECKLIST -->
 <div class="content" id="page-checklist">
-<div style="margin-bottom:18px;"><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">SOP Media</div><div class="page-title" style="font-size:20px;">Checklist Harian</div><div style="font-size:12px;color:var(--text-sec);margin-top:4px;">Centang setiap langkah SOP. Saat disimpan, <strong>Laporan Harian otomatis dibuat</strong> di section "Laporan dari Checklist SOP" pada Dashboard. 🔄</div></div>
+<div style="margin-bottom:18px;"><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">SOP Media</div><div class="page-title" style="font-size:20px;">Checklist Harian</div><div style="font-size:12px;color:var(--text-sec);margin-top:4px;">Centang setiap langkah SOP. Saat disimpan, <strong>Laporan Harian otomatis dibuat</strong> dengan status <strong>Sudah Dipublikasikan</strong>. 🔄</div></div>
 <div class="card"><div class="form-row" style="margin-bottom:14px;"><div class="form-group" style="margin:0;"><label class="form-label">Pilih Tanggal</label><input type="date" class="form-input" id="sopTanggal" onchange="loadSop()"></div></div><div id="sopList"></div><div class="progress-wrap"><div class="progress-label"><span>Poin Tercapai</span><span id="sopPointText">0 / 11 poin</span></div><div class="progress-bar"><div class="progress-fill" id="sopProgress"></div></div></div><div class="form-group" style="margin-top:14px;"><label class="form-label">Catatan Checklist (Opsional)</label><textarea class="form-textarea" id="sopCatatan" placeholder="Contoh: Arsip video mentah menyusul besok pagi..."></textarea></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><button class="btn btn-secondary btn-sm" onclick="resetSop()">Reset Hari Ini</button></div><button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveSop()">💾 Simpan Checklist Harian</button></div>
 <div class="card"><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Riwayat</div><div class="card-title" style="margin-bottom:12px;">Riwayat Checklist Bulan Ini</div><div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Poin</th><th>Progress</th><th>Catatan</th><th>Status</th><th class="col-aksi">Aksi</th></tr></thead><tbody id="sopHistoryBody"></tbody></table></div></div>
 </div>
@@ -489,7 +489,7 @@ let profilData = { nama:'Ust. Ahmad Fauzi', inisial:'AF', email:'', wa:'', role:
 let editingTargetKey = null, currentStatus = 'Sudah Dipublikasikan';
 let currentPage = 1;
 const ITEMS_PER_PAGE = 20;
-const KEY_LAPORAN='dqh_amma_laporan_v24', KEY_CHECKLIST_LAPORAN='dqh_amma_checklist_laporan_v1', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
+const KEY_LAPORAN='dqh_amma_laporan_v25', KEY_CHECKLIST_LAPORAN='dqh_amma_checklist_laporan_v1', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
 let mudirCharts = { c1: null, c2: null, c3: null, c4: null, c5: null };
 
 function getVal(id){ const el=document.getElementById(id); return el ? el.value : ''; }
@@ -557,6 +557,115 @@ const canSave = desc.trim().length>0 && jenis.length>0 && plat.length>0;
 const btn=document.getElementById('btnSubmit'), info=document.getElementById('saveInfo'), infoText=document.getElementById('saveInfoText');
 if (canSave){ btn.disabled=false; info.classList.add('ready'); infoText.textContent='Siap disimpan!'; }
 else { btn.disabled=true; info.classList.remove('ready'); const miss=[]; if(!desc.trim())miss.push('deskripsi'); if(jenis.length===0)miss.push('jenis'); if(plat.length===0)miss.push('platform'); infoText.textContent='Lengkapi: '+miss.join(', '); }
+}
+
+// ===== PERUBAHAN UTAMA: saveSop() → SELALU Publikasi =====
+function saveSop(){
+  const t=getVal('sopTanggal');
+  if(!t){showToast('Pilih tanggal dulu!','warning');return;}
+  const items=[...document.querySelectorAll('#sopList input[type=checkbox]')].map(c=>c.checked);
+  const catatan=getVal('sopCatatan');
+  const pts=items.filter(Boolean).length;
+  
+  // 1. Simpan checklist mentah
+  checklistData[t]={items, catatan};
+  saveChecklist();
+  
+  // 2. Auto-create/update laporan SOP → SELALU "Sudah Dipublikasikan"
+  const existing = checklistLaporanData.find(d => d.tanggal === t);
+  const reportData = {
+    id: existing ? existing.id : Date.now(),
+    tanggal: t,
+    jenis: ['Laporan'],
+    status: 'Sudah Dipublikasikan', // ← SELALU PUBLIKASI, berapapun poinnya
+    kegiatan: `Checklist SOP: ${pts}/${SOP_ITEMS.length} poin terselesaikan.${catatan ? ' Catatan: ' + catatan : ''}`,
+    judul: `Laporan Harian ${formatDate(t)}`,
+    platforms: ['WA'],
+    penanggung: profilData.nama,
+    catatan: catatan,
+    _fromChecklist: true,
+    sopPoints: pts,
+    sopTotal: SOP_ITEMS.length
+  };
+  
+  if (existing) {
+    const idx = checklistLaporanData.findIndex(d => d.id === existing.id);
+    checklistLaporanData[idx] = reportData;
+  } else {
+    checklistLaporanData.push(reportData);
+  }
+  saveChecklistLaporan();
+  
+  // 3. Refresh semua tampilan
+  renderSopHistory();
+  renderLaporan();
+  renderRecentData();
+  updateDashboard();
+  generateCalendar();
+  
+  showToast('✅ Checklist tersimpan! Laporan SOP otomatis dibuat (Sudah Dipublikasikan).');
+}
+
+function editChecklist(date) {
+  const c = checklistData[date];
+  if (!c) { showToast('Data checklist tidak ditemukan','warning'); return; }
+  document.getElementById('sopTanggal').value = date;
+  loadSop();
+  document.querySelector('#page-checklist').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('Mode edit checklist - ubah centang lalu klik Simpan');
+}
+
+function deleteChecklist(date) {
+  if (!confirm(`Hapus checklist ${formatDate(date)}?\nLaporan SOP terkait juga akan dihapus.`)) return;
+  delete checklistData[date];
+  checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== date);
+  saveChecklist();
+  saveChecklistLaporan();
+  loadSop();
+  renderSopHistory();
+  renderLaporan();
+  renderRecentData();
+  updateDashboard();
+  generateCalendar();
+  showToast('Checklist dan laporan SOP dihapus', 'warning');
+}
+
+function resetSop(){
+  if(!confirm('Kosongkan checklist tanggal ini?')) return;
+  const t=getVal('sopTanggal');
+  delete checklistData[t];
+  checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== t);
+  saveChecklist();
+  saveChecklistLaporan();
+  loadSop();
+  renderSopHistory();
+  updateDashboard();
+  generateCalendar();
+  showToast('Checklist & laporan SOP direset','warning');
+}
+
+function renderSopHistory(){
+  const tb=document.getElementById('sopHistoryBody');
+  const rows=Object.entries(checklistData).sort((a,b)=>b[0].localeCompare(a[0]));
+  if(rows.length===0){
+    tb.innerHTML='<tr><td colspan="6" class="empty"><div class="empty-icon">📭</div><p>Belum ada checklist tersimpan.</p></td></tr>';
+    return;
+  }
+  tb.innerHTML=rows.map(([d,c])=>{
+    const pts=(c.items||[]).filter(Boolean).length;
+    const pct=Math.round(pts/SOP_ITEMS.length*100);
+    return `<tr>
+      <td><strong>${formatDate(d)}</strong></td>
+      <td>${pts} / ${SOP_ITEMS.length}</td>
+      <td><div class="progress-bar" style="height:6px;min-width:100px;"><div class="progress-fill" style="width:${pct}%"></div></div></td>
+      <td style="color:var(--text-light);font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(c.catatan||'').replace(/"/g,'&quot;')}">${c.catatan||'—'}</td>
+      <td><span class="badge badge-published">Sudah Dipublikasikan</span></td>
+      <td class="td-aksi"><div class="action-cell">
+        <button class="btn-icon edit" onclick="editChecklist('${d}')" title="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="btn-icon delete" onclick="deleteChecklist('${d}')" title="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+      </div></td>
+    </tr>`;
+  }).join('');
 }
 
 function renderMudirPage() {
@@ -731,114 +840,6 @@ function buildSop(){ const box=document.getElementById('sopList'); if(box.datase
 function loadSop(){ const t=getVal('sopTanggal')||new Date().toISOString().split('T')[0]; document.getElementById('sopTanggal').value=t; const c=checklistData[t]; document.querySelectorAll('#sopList input[type=checkbox]').forEach((cb,i)=>{ cb.checked=c?(c.items&&c.items[i]):false; }); document.getElementById('sopCatatan').value=c?(c.catatan||''):''; updateSopProgress(); }
 function updateSopProgress(){ const cbs=[...document.querySelectorAll('#sopList input[type=checkbox]')]; const done=cbs.filter(c=>c.checked).length; document.getElementById('sopPointText').textContent=`${done} / ${SOP_ITEMS.length} poin`; document.getElementById('sopProgress').style.width=(done/SOP_ITEMS.length*100)+'%'; }
 
-function saveSop(){
-const t=getVal('sopTanggal');
-if(!t){showToast('Pilih tanggal dulu!','warning');return;}
-const items=[...document.querySelectorAll('#sopList input[type=checkbox]')].map(c=>c.checked);
-const catatan=getVal('sopCatatan');
-const pts=items.filter(Boolean).length;
-const allDone = pts===SOP_ITEMS.length;
-
-checklistData[t]={items, catatan};
-saveChecklist();
-
-const existing = checklistLaporanData.find(d => d.tanggal === t);
-const reportData = {
-id: existing ? existing.id : Date.now(),
-tanggal: t,
-jenis: ['Laporan'],
-status: allDone ? 'Sudah Dipublikasikan' : 'Dalam Proses',
-kegiatan: `Checklist SOP: ${pts}/${SOP_ITEMS.length} poin terselesaikan.${catatan ? ' Catatan: ' + catatan : ''}`,
-judul: `Laporan Harian ${formatDate(t)}`,
-platforms: ['WA'],
-penanggung: profilData.nama,
-catatan: catatan,
-_fromChecklist: true,
-sopPoints: pts,
-sopTotal: SOP_ITEMS.length
-};
-
-if (existing) {
-const idx = checklistLaporanData.findIndex(d => d.id === existing.id);
-checklistLaporanData[idx] = reportData;
-} else {
-checklistLaporanData.push(reportData);
-}
-saveChecklistLaporan();
-
-renderSopHistory();
-renderLaporan();
-renderRecentData();
-updateDashboard();
-generateCalendar();
-
-showToast(allDone
-? '✅ Checklist sempurna! Laporan SOP dibuat di Dashboard.'
-: 'Checklist tersimpan! Laporan SOP dibuat (status: Dalam Proses).');
-}
-
-function editChecklist(date) {
-const c = checklistData[date];
-if (!c) { showToast('Data checklist tidak ditemukan','warning'); return; }
-document.getElementById('sopTanggal').value = date;
-loadSop();
-document.querySelector('#page-checklist').scrollIntoView({ behavior: 'smooth', block: 'start' });
-showToast('Mode edit checklist - ubah centang lalu klik Simpan');
-}
-
-function deleteChecklist(date) {
-if (!confirm(`Hapus checklist ${formatDate(date)}?\nLaporan SOP terkait juga akan dihapus.`)) return;
-delete checklistData[date];
-checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== date);
-saveChecklist();
-saveChecklistLaporan();
-loadSop();
-renderSopHistory();
-renderLaporan();
-renderRecentData();
-updateDashboard();
-generateCalendar();
-showToast('Checklist dan laporan SOP dihapus', 'warning');
-}
-
-function resetSop(){
-if(!confirm('Kosongkan checklist tanggal ini?')) return;
-const t=getVal('sopTanggal');
-delete checklistData[t];
-checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== t);
-saveChecklist();
-saveChecklistLaporan();
-loadSop();
-renderSopHistory();
-updateDashboard();
-generateCalendar();
-showToast('Checklist & laporan SOP direset','warning');
-}
-
-function renderSopHistory(){
-const tb=document.getElementById('sopHistoryBody');
-const rows=Object.entries(checklistData).sort((a,b)=>b[0].localeCompare(a[0]));
-if(rows.length===0){
-tb.innerHTML='<tr><td colspan="6" class="empty"><div class="empty-icon">📭</div><p>Belum ada checklist tersimpan.</p></td></tr>';
-return;
-}
-tb.innerHTML=rows.map(([d,c])=>{
-const pts=(c.items||[]).filter(Boolean).length;
-const pct=Math.round(pts/SOP_ITEMS.length*100);
-return `<tr>
-<td><strong>${formatDate(d)}</strong></td>
-<td>${pts} / ${SOP_ITEMS.length}</td>
-<td><div class="progress-bar" style="height:6px;min-width:100px;"><div class="progress-fill" style="width:${pct}%"></div></div></td>
-<td style="color:var(--text-light);font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(c.catatan||'').replace(/"/g,'&quot;')}">${c.catatan||'—'}</td>
-<td style="font-weight:600;color:${pct===100?'var(--success)':pct>=70?'var(--warning)':'var(--danger)'};">${pct===100?'Sempurna':pct>=70?'Baik':'Kurang'}</td>
-<td class="td-aksi"><div class="action-cell">
-<button class="btn-icon edit" onclick="editChecklist('${d}')" title="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-<button class="btn-icon delete" onclick="deleteChecklist('${d}')" title="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
-</div></td>
-</tr>`;
-}).join('');
-}
-
 function updateDashboard(){
 const month=getVal('selectMonth'), year=getVal('selectYear');
 document.getElementById('heroMonth').textContent=month;
@@ -856,9 +857,7 @@ document.getElementById('statLaporan').textContent=lapPublished; document.getEle
 document.getElementById('statChecklist').textContent=calcSopPercent(MONTH_IDX[month],parseInt(year))+'%';
 updateCharts(f,MONTH_IDX[month],parseInt(year), fChecklist);
 }
-
 function calcSopPercent(mIdx,year){ const entries=Object.entries(checklistData).filter(([d])=>{const dt=new Date(d);return dt.getMonth()===mIdx&&dt.getFullYear()===year;}); if(!entries.length) return 0; const total=entries.reduce((s,[,c])=>s+(c.items?c.items.filter(Boolean).length:0),0); return Math.round(total/(entries.length*SOP_ITEMS.length)*100); }
-
 let chartTarget, chartPlatform;
 function updateCharts(data,month,year, checklistDataArr = []) {
 if(chartTarget) chartTarget.destroy();
@@ -870,37 +869,8 @@ data.filter(d=>d.status==='Sudah Dipublikasikan').forEach(d=>(d.platforms||[]).f
 if(chartPlatform) chartPlatform.destroy();
 chartPlatform=new Chart(document.getElementById('chartPlatform'),{type:'doughnut',data:{labels:Object.keys(pc),datasets:[{data:Object.values(pc),backgroundColor:['#10B981','#3B82F6','#EC4899','#EF4444','#374151','#9CA3AF'],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Inter',size:11},usePointStyle:true,padding:12}}},cutout:'65%'}});
 }
-
-function generateCalendar(){
-const month=getVal('calMonth'), year=parseInt(getVal('calYear'));
-if(!month||isNaN(year)) return;
-const firstDay=new Date(year,MONTH_IDX[month],1).getDay(), dim=new Date(year,MONTH_IDX[month]+1,0).getDate(), today=new Date();
-const g=document.getElementById('calendarGrid'); g.innerHTML='';
-['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(d=>{const e=document.createElement('div');e.className='cal-head';e.textContent=d;g.appendChild(e);});
-for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-day empty';g.appendChild(e);}
-for(let i=1;i<=dim;i++){
-const ds=`${year}-${String(MONTH_IDX[month]+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
-const cLaporan = laporanData.filter(d=>d.tanggal===ds).length;
-const cChecklist = checklistLaporanData.filter(d=>d.tanggal===ds).length;
-const c = cLaporan + cChecklist;
-const e=document.createElement('div');
-e.className='cal-day '+(c>0?'has':'empty')+((i===today.getDate()&&today.getMonth()===MONTH_IDX[month]&&today.getFullYear()===year)?' today':'');
-e.innerHTML=`<strong>${i}</strong>${c>0?`<small>${c} konten</small>`:''}`;
-e.onclick=()=>openKalenderModal(ds,i,month,year);
-g.appendChild(e);
-}
-}
-
-function openKalenderModal(ds,day,month,year){
-document.getElementById('kalTanggal').value=ds;
-document.getElementById('modalKalenderTitle').textContent=`Konten ${day} ${month} ${year}`;
-document.getElementById('modalKalenderSubtitle').textContent=`Tanggal: ${ds}`;
-setJenisCheckboxes([],'#kalJenisRow');
-document.getElementById('kalJudul').value='';
-document.getElementById('kalPJ').value=profilData.nama;
-renderKalenderItems(ds);
-document.getElementById('modalKalender').classList.add('show');
-}
+function generateCalendar(){ const month=getVal('calMonth'), year=parseInt(getVal('calYear')); if(!month||isNaN(year)) return; const firstDay=new Date(year,MONTH_IDX[month],1).getDay(), dim=new Date(year,MONTH_IDX[month]+1,0).getDate(), today=new Date(); const g=document.getElementById('calendarGrid'); g.innerHTML=''; ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(d=>{const e=document.createElement('div');e.className='cal-head';e.textContent=d;g.appendChild(e);}); for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-day empty';g.appendChild(e);} for(let i=1;i<=dim;i++){ const ds=`${year}-${String(MONTH_IDX[month]+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`; const cLaporan = laporanData.filter(d=>d.tanggal===ds).length; const cChecklist = checklistLaporanData.filter(d=>d.tanggal===ds).length; const c = cLaporan + cChecklist; const e=document.createElement('div'); e.className='cal-day '+(c>0?'has':'empty')+((i===today.getDate()&&today.getMonth()===MONTH_IDX[month]&&today.getFullYear()===year)?' today':''); e.innerHTML=`<strong>${i}</strong>${c>0?`<small>${c} konten</small>`:''}`; e.onclick=()=>openKalenderModal(ds,i,month,year); g.appendChild(e); } }
+function openKalenderModal(ds,day,month,year){ document.getElementById('kalTanggal').value=ds; document.getElementById('modalKalenderTitle').textContent=`Konten ${day} ${month} ${year}`; document.getElementById('modalKalenderSubtitle').textContent=`Tanggal: ${ds}`; setJenisCheckboxes([],'#kalJenisRow'); document.getElementById('kalJudul').value=''; document.getElementById('kalPJ').value=profilData.nama; renderKalenderItems(ds); document.getElementById('modalKalender').classList.add('show'); }
 function getKalJenis(){ return [...document.querySelectorAll('#kalJenisRow input:checked')].map(c=>c.value); }
 function renderKalenderItems(ds){
 const itemsLaporan = laporanData.filter(d=>d.tanggal===ds);
@@ -914,49 +884,13 @@ const badge = isChecklist ? '<span class="badge badge-laporan">SOP</span>' : '';
 return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg);border-radius:12px;margin-bottom:6px;border-left:3px solid ${isChecklist?'var(--warning)':'var(--primary)'};"><div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${d.judul} ${badge}</div><div style="font-size:11px;color:var(--text-sec);margin-top:2px;">${formatJenis(d.jenis)} ${(d.platforms||[]).map(p=>`<span class="badge badge-plat ${p}" style="margin-right:3px;">${p}</span>`).join('')} · <span class="badge badge-${getStatusClass(d.status)}">${d.status}</span></div></div><button class="btn-icon delete" onclick="deleteFromKalender(${d.id},'${ds}',${isChecklist})"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>`;
 }).join('');
 }
-function saveKalenderItem(e){
-e.preventDefault();
-const jenis=getKalJenis();
-if(jenis.length===0){showToast('Centang minimal 1 jenis konten!','warning');return false;}
-const data={id:Date.now(),tanggal:getVal('kalTanggal'),jenis:jenis,kegiatan:'',judul:getVal('kalJudul'),status:getVal('kalStatus'),platforms:[],penanggung:getVal('kalPJ')||profilData.nama,catatan:''};
-laporanData.push(data);
-saveLaporan();
-renderKalenderItems(data.tanggal);
-generateCalendar();
-renderLaporan();
-updateDashboard();
-showToast('Konten ditambahkan!');
-setJenisCheckboxes([],'#kalJenisRow');
-document.getElementById('kalJudul').value='';
-return false;
-}
-function deleteFromKalender(id, ds, isChecklist = false){
-if(!confirm('Hapus konten ini?')) return;
-if (isChecklist) {
-checklistLaporanData = checklistLaporanData.filter(d=>d.id!==id);
-saveChecklistLaporan();
-} else {
-laporanData = laporanData.filter(d=>d.id!==id);
-saveLaporan();
-}
-renderKalenderItems(ds);
-generateCalendar();
-renderLaporan();
-updateDashboard();
-showToast('Dihapus','warning');
-}
-
+function saveKalenderItem(e){ e.preventDefault(); const jenis=getKalJenis(); if(jenis.length===0){showToast('Centang minimal 1 jenis konten!','warning');return false;} const data={id:Date.now(),tanggal:getVal('kalTanggal'),jenis:jenis,kegiatan:'',judul:getVal('kalJudul'),status:getVal('kalStatus'),platforms:[],penanggung:getVal('kalPJ')||profilData.nama,catatan:''}; laporanData.push(data); saveLaporan(); renderKalenderItems(data.tanggal); generateCalendar(); renderLaporan(); updateDashboard(); showToast('Konten ditambahkan!'); setJenisCheckboxes([],'#kalJenisRow'); document.getElementById('kalJudul').value=''; return false; }
+function deleteFromKalender(id, ds, isChecklist = false){ if(!confirm('Hapus konten ini?')) return; if (isChecklist) { checklistLaporanData = checklistLaporanData.filter(d=>d.id!==id); saveChecklistLaporan(); } else { laporanData = laporanData.filter(d=>d.id!==id); saveLaporan(); } renderKalenderItems(ds); generateCalendar(); renderLaporan(); updateDashboard(); showToast('Dihapus','warning'); }
 function renderTarget(){ document.getElementById('targetReels').textContent=targetData.reels; document.getElementById('targetFeed').textContent=targetData.feed; document.getElementById('targetStory').textContent=targetData.story; document.getElementById('targetLaporan').textContent=targetData.laporan; initChartTarget2(); }
 let chartTarget2;
-function initChartTarget2(){
-if(chartTarget2) chartTarget2.destroy();
-const cj=(j)=>laporanData.filter(d=>{const a=Array.isArray(d.jenis)?d.jenis:[d.jenis]; return a.includes(j)&&d.status==='Sudah Dipublikasikan';}).length;
-const lapCount = checklistLaporanData.filter(d=>d.status==='Sudah Dipublikasikan').length;
-chartTarget2=new Chart(document.getElementById('chartTarget2'),{type:'bar',data:{labels:['Reels','Feed','Story','Laporan SOP'],datasets:[{label:'Target',data:[targetData.reels,targetData.feed,targetData.story,targetData.laporan],backgroundColor:'rgba(27,122,78,0.15)',borderColor:'#1B7A4E',borderWidth:2,borderRadius:10},{label:'Realisasi',data:[cj('Reels'),cj('Feed'),cj('Story'),lapCount],backgroundColor:'#1B7A4E',borderRadius:10}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Inter',size:11}}}},scales:{y:{beginAtZero:true,grid:{color:'#F3F4F6'}},x:{grid:{display:false}}}}});
-}
+function initChartTarget2(){ if(chartTarget2) chartTarget2.destroy(); const cj=(j)=>laporanData.filter(d=>{const a=Array.isArray(d.jenis)?d.jenis:[d.jenis]; return a.includes(j)&&d.status==='Sudah Dipublikasikan';}).length; const lapCount = checklistLaporanData.filter(d=>d.status==='Sudah Dipublikasikan').length; chartTarget2=new Chart(document.getElementById('chartTarget2'),{type:'bar',data:{labels:['Reels','Feed','Story','Laporan SOP'],datasets:[{label:'Target',data:[targetData.reels,targetData.feed,targetData.story,targetData.laporan],backgroundColor:'rgba(27,122,78,0.15)',borderColor:'#1B7A4E',borderWidth:2,borderRadius:10},{label:'Realisasi',data:[cj('Reels'),cj('Feed'),cj('Story'),lapCount],backgroundColor:'#1B7A4E',borderRadius:10}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Inter',size:11}}}},scales:{y:{beginAtZero:true,grid:{color:'#F3F4F6'}},x:{grid:{display:false}}}}}); }
 function editTarget(key){ editingTargetKey=key; const labels={reels:'Target Reels',feed:'Target Feed',story:'Target Story',laporan:'Target Laporan SOP'}; document.getElementById('modalTargetTitle').textContent='Edit '+labels[key]; document.getElementById('modalTargetInput').value=targetData[key]; document.getElementById('modalTarget').classList.add('show'); setTimeout(()=>document.getElementById('modalTargetInput').focus(),100); }
 function saveTarget(){ const v=parseInt(document.getElementById('modalTargetInput').value); if(isNaN(v)||v<0){showToast('Angka valid!','warning');return;} targetData[editingTargetKey]=v; saveTargetData(); closeModal('modalTarget'); renderTarget(); showToast('Target diperbarui!'); }
-
 let evalCharts={};
 function generateEvaluasi(){
 const month=getVal('evalMonth'), year=parseInt(getVal('evalYear')), mIdx=MONTH_IDX[month];
@@ -1003,7 +937,6 @@ evalCharts.c6=new Chart(document.getElementById('evalChart6'),{type:'pie',data:{
 
 function saveProfil(){ profilData={nama:getVal('profilNama')||'Ust. Ahmad Fauzi',inisial:(getVal('profilInisial')||'AF').toUpperCase(),email:getVal('profilEmail'),wa:getVal('profilWA'),role:getVal('profilRole')||'Koordinator Media',divisi:getVal('profilDivisi'),lembaga:getVal('profilLembaga'),bio:getVal('profilBio')}; saveProfilData(); applyProfil(); showToast('Profil disimpan!'); }
 function resetProfil(){ if(!confirm('Reset profil ke data awal?')) return; profilData={nama:'Ust. Ahmad Fauzi',inisial:'AF',email:'',wa:'',role:'Koordinator Media',divisi:'Media & Publikasi',lembaga:"DQH 'Amma Sukoharjo",bio:''}; saveProfilData(); applyProfil(); showToast('Profil direset','warning'); }
-
 function exportCSV(){
 if(!laporanData.length && !checklistLaporanData.length){showToast('Tidak ada data!','warning');return;}
 const h=['No','Tanggal','Jenis','Kegiatan','Judul','Platform','Status','Penanggung','Catatan','Sumber'];
@@ -1015,13 +948,10 @@ const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),a=document.cr
 a.href=u;a.download=`laporan_media_dqh_amma_${new Date().toISOString().split('T')[0]}.csv`;a.click();URL.revokeObjectURL(u);
 showToast('CSV terunduh!');
 }
-
 function refreshData(){ updateDashboard(); renderLaporan(); showToast('Data disegarkan!'); }
 function closeModal(id){ document.getElementById(id).classList.remove('show'); }
 function showToast(m,t='success'){ const x=document.getElementById('toast'); x.textContent=m; x.className='toast show '+(t==='warning'?'warning':''); setTimeout(()=>x.classList.remove('show'),3000); }
-
 document.addEventListener('keydown',(e)=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ const ip=document.getElementById('page-input'); if(ip&&ip.classList.contains('active')){ e.preventDefault(); const b=document.getElementById('btnSubmit'); if(b&&!b.disabled) saveData(); } } });
-
 document.addEventListener('DOMContentLoaded',()=>{
 loadData();
 setDefaultDate();
