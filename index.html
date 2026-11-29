@@ -144,9 +144,6 @@ body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color
 .badge-plat.YT { background:#FEE2E2; color:#DC2626; }
 .badge-plat.TikTok { background:#F3F4F6; color:#374151; }
 .badge-plat.Lainnya { background:#F3F4F6; color:#6B7280; }
-.badge-sop-perfect { background:#E8F5E9; color:#059669; }
-.badge-sop-good { background:#FEF3C7; color:#D97706; }
-.badge-sop-poor { background:#FEE2E2; color:#DC2626; }
 .action-cell { display:flex; gap:6px; }
 .btn-icon { width:30px; height:30px; border-radius:10px; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-sec); transition:all .2s; background:var(--bg); flex-shrink:0; }
 .btn-icon:hover { transform:scale(1.1); }
@@ -378,19 +375,19 @@ body.mudir-mode .action-cell, body.mudir-mode .btn-icon.edit, body.mudir-mode .b
 
 <!-- DASHBOARD -->
 <div class="content active" id="page-dashboard">
-<div class="hero-card"><div class="hero-top"><div><div class="hero-label"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Ringkasan Pekerjaan Media Ma'had</div><div class="hero-title">Dashboard : <span id="heroMonth">November</span> <span id="heroYear">2026</span></div><div class="hero-sub">Seluruh statistik publikasi, target bulanan, laporan harian, dan kepatuhan SOP diambil langsung dari basis data aktual.</div></div><div class="hero-actions"><select class="hero-select" id="selectMonth" onchange="updateDashboard()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select><select class="hero-select" id="selectYear" onchange="updateDashboard()"><option>2024</option><option>2025</option><option selected>2026</option></select><button class="btn-hero btn-hero-white" onclick="showPage('input', document.querySelectorAll('.nav-item')[1])"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Isi Pekerjaan</button><button class="btn-hero btn-hero-ghost" onclick="shareMudirLink()"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Share Link</button><button class="btn-hero btn-hero-ghost" onclick="refreshData()"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Segarkan</button></div></div></div>
+<div class="hero-card"><div class="hero-top"><div><div class="hero-label"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Ringkasan Pekerjaan Media Ma'had</div><div class="hero-title">Dashboard : <span id="heroMonth">November</span> <span id="heroYear">2026</span></div><div class="hero-sub">Seluruh statistik publikasi, target bulanan, laporan harian, dan kepatuhan SOP diambil langsung dari basis data aktual.</div></div><div class="hero-actions"><select class="hero-select" id="selectMonth" onchange="updateDashboard()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select><select class="hero-select" id="selectYear" onchange="updateDashboard()"></select><button class="btn-hero btn-hero-white" onclick="showPage('input', document.querySelectorAll('.nav-item')[1])"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Isi Pekerjaan</button><button class="btn-hero btn-hero-ghost" onclick="shareMudirLink()"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Share Link</button><button class="btn-hero btn-hero-ghost" onclick="refreshData()"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Segarkan</button></div></div></div>
 <div class="unified-card"><div class="unified-header"><div class="unified-header-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><div class="unified-header-title">Statistik Publikasi</div><div class="unified-header-sub">Performa konten bulan ini</div></div></div><div class="unified-body"><div class="stats-grid"><div class="stat-item"><div class="stat-item-icon green"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Total Publikasi</div><div class="stat-item-value" id="statTotal">0</div><div class="stat-item-desc">Konten bulan ini</div></div></div><div class="stat-item"><div class="stat-item-icon red"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Reels</div><div class="stat-item-value"><span id="statReels">0</span> <span class="stat-target" id="statReelsTarget">/ 8</span></div><div class="stat-item-desc">Video pendek terbit</div></div></div><div class="stat-item"><div class="stat-item-icon blue"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Feed</div><div class="stat-item-value"><span id="statFeed">0</span> <span class="stat-target" id="statFeedTarget">/ 8</span></div><div class="stat-item-desc">Desain / foto terbit</div></div></div><div class="stat-item"><div class="stat-item-icon teal"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Story</div><div class="stat-item-value"><span id="statStory">0</span> <span class="stat-target" id="statStoryTarget">/ 30</span></div><div class="stat-item-desc">Update harian terbit</div></div></div><div class="stat-item"><div class="stat-item-icon yellow"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Laporan</div><div class="stat-item-value"><span id="statLaporan">0</span> <span class="stat-target" id="statLaporanTarget">/ 30</span></div><div class="stat-item-desc">Dari Checklist SOP</div></div></div><div class="stat-item"><div class="stat-item-icon purple"><svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-item-content"><div class="stat-item-label">Checklist SOP</div><div class="stat-item-value" id="statChecklist">0%</div><div class="stat-item-desc">Rata-rata poin harian</div></div></div></div></div></div>
 <div class="charts-grid"><div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="chart-title">Target & Realisasi</div><div class="chart-subtitle">Konten berstatus Sudah Dipublikasikan</div></div></div></div><div class="chart-body"><canvas id="chartTarget"></canvas></div></div><div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><div class="chart-title">Distribusi Platform</div><div class="chart-subtitle">Sebaran konten per platform</div></div></div></div><div class="chart-body"><canvas id="chartPlatform"></canvas></div></div></div>
 </div>
 
-<!-- INPUT PEKERJAAN (TANPA DRAFT) -->
+<!-- INPUT PEKERJAAN -->
 <div class="content" id="page-input">
 <div class="qi-hero"><div class="qi-hero-inner"><div class="qi-hero-label"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Input Pekerjaan</div><div class="qi-hero-title">Buat Laporan Konten Baru</div><div class="qi-hero-sub">Isi <strong>deskripsi</strong>, pilih <strong>jenis konten</strong> dan <strong>platform</strong>, lalu klik <strong>Simpan</strong>. Data langsung muncul di Daftar Laporan. ⚡</div></div></div>
 <div class="qi-card"><div class="qi-card-body"><form id="formInput" onsubmit="return saveData(event)"><input type="hidden" id="editId" value=""><div class="qi-top-row"><div><div class="qi-mini-label">📅 Tanggal</div><input type="date" class="qi-date-input" id="inputTanggal" onchange="updatePreview()"></div><div><div class="qi-mini-label">🎯 Status</div><div class="qi-segment" id="statusSegment"><button type="button" class="qi-seg-btn active" data-status="Sudah Dipublikasikan" onclick="setStatus('Sudah Dipublikasikan', this)">Publikasi</button><button type="button" class="qi-seg-btn" data-status="Dalam Proses" onclick="setStatus('Dalam Proses', this)">Proses</button></div></div></div><div style="margin-bottom:14px;"><div class="qi-mini-label">🎨 Jenis Konten</div><div class="qi-jenis-grid" id="jenisRow"><div class="qi-jenis-item"><input type="checkbox" id="j_reels" value="Reels" onchange="updatePreview()"><label for="j_reels"><span class="qi-jenis-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></span> Reels</label></div><div class="qi-jenis-item"><input type="checkbox" id="j_feed" value="Feed" onchange="updatePreview()"><label for="j_feed"><span class="qi-jenis-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span> Feed</label></div><div class="qi-jenis-item"><input type="checkbox" id="j_story" value="Story" onchange="updatePreview()"><label for="j_story"><span class="qi-jenis-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span> Story</label></div></div><div style="font-size:10px;color:var(--text-light);margin-top:8px;font-style:italic;">💡 Laporan Harian otomatis dibuat dari halaman Checklist SOP</div></div><div style="margin-bottom:14px;"><div class="qi-mini-label">✍️ Deskripsi Kegiatan & Judul Konten</div><textarea class="qi-desc" id="inputDeskripsi" placeholder="Contoh: Reels kegiatan santri menghafal Al-Quran di masjid setelah subuh..." oninput="updatePreview()"></textarea><div class="qi-char-count"><span id="charCount">0</span> karakter</div></div><div style="margin-bottom:14px;"><div class="qi-plat-head"><div class="qi-mini-label" style="margin:0;">📲 Platform Tayang</div><button type="button" class="qi-plat-all-btn" onclick="toggleAllPlatforms()">Pilih Semua</button></div><div class="qi-plat-grid" id="platRow"><div class="qi-plat-item"><input type="checkbox" id="p_wa" value="WA" onchange="updatePreview()"><label for="p_wa">WhatsApp</label></div><div class="qi-plat-item"><input type="checkbox" id="p_fb" value="FB" onchange="updatePreview()"><label for="p_fb">Facebook</label></div><div class="qi-plat-item"><input type="checkbox" id="p_ig" value="IG" onchange="updatePreview()"><label for="p_ig">Instagram</label></div><div class="qi-plat-item"><input type="checkbox" id="p_yt" value="YT" onchange="updatePreview()"><label for="p_yt">YouTube</label></div><div class="qi-plat-item"><input type="checkbox" id="p_tt" value="TikTok" onchange="updatePreview()"><label for="p_tt">TikTok</label></div><div class="qi-plat-item"><input type="checkbox" id="p_lain" value="Lainnya" onchange="updatePreview()"><label for="p_lain">Lainnya</label></div></div></div><div style="margin-bottom:14px;"><div class="qi-mini-label">👤 Penanggung Jawab</div><div class="qi-pj-row"><div class="qi-pj-avatar" id="qiPjAvatar">AF</div><input type="text" class="qi-pj-input" id="inputPenanggung" list="pjList" value="Ust. Ahmad Fauzi" onchange="updatePreview()"><datalist id="pjList"><option value="Ust. Ahmad Fauzi"><option value="Ust. Muhammad Ridwan"><option value="Ust. Abdullah"><option value="Santri Ahmad"><option value="Santri Bilal"><option value="Santri Zaki"><option value="Santri Ilyas"></datalist></div></div><div class="qi-collapse" id="catatanCollapse"><div class="qi-collapse-head" onclick="toggleCatatan()"><div class="qi-collapse-title"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Catatan Tambahan <span class="qi-collapse-badge">Opsional</span></div><svg class="icon icon-sm qi-collapse-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div><div class="qi-collapse-body"><textarea class="form-textarea" id="inputCatatan" placeholder="Catatan tambahan (opsional)..." oninput="updatePreview()"></textarea></div></div><div class="qi-preview"><div class="qi-preview-title"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview Data yang Akan Disimpan</div><div id="previewContent"></div></div></form></div><div class="qi-save-bar"><div class="qi-save-info" id="saveInfo"><span class="qi-save-dot"></span><span id="saveInfoText">Lengkapi form untuk menyimpan</span></div><div class="qi-save-actions"><button type="button" class="qi-btn-reset" onclick="resetForm()">Reset</button><button type="button" class="qi-btn-save" id="btnSubmit" onclick="saveData(event)"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="btnSubmitText">Simpan Laporan</span></button></div></div></div>
 <div class="card"><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Preview</div><div class="card-title" style="margin-bottom:12px;">5 Laporan Terakhir</div><div class="table-wrap"><table class="data-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Deskripsi</th><th>Platform</th><th>Status</th></tr></thead><tbody id="recentDataBody"></tbody></table></div></div>
 </div>
 
-<!-- DAFTAR LAPORAN (TANPA DRAFT) -->
+<!-- DAFTAR LAPORAN -->
 <div class="content" id="page-laporan">
 <div class="card">
 <div class="card-header"><div><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:2px;">Rekap</div><div class="card-title">Daftar Laporan & Konten <span style="font-size:11px;color:var(--text-sec);font-weight:500;">(dari Input Pekerjaan)</span></div></div></div>
@@ -398,7 +395,7 @@ body.mudir-mode .action-cell, body.mudir-mode .btn-icon.edit, body.mudir-mode .b
 <div style="font-size:11px; font-weight:700; color:var(--text-sec); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:12px;">📅 Filter Periode</div>
 <div class="filter-bar">
 <select class="filter-select" id="filterBulan" onchange="onFilterChange()"><option value="">📅 Semua Bulan</option><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select>
-<select class="filter-select" id="filterTahun" onchange="onFilterChange()"><option value="">📆 Semua Tahun</option><option>2024</option><option>2025</option><option>2026</option></select>
+<select class="filter-select" id="filterTahun" onchange="onFilterChange()"></select>
 </div>
 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
 <button class="btn btn-primary btn-sm" onclick="printLaporanBulan()"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print Bulan Ini</button>
@@ -428,7 +425,7 @@ body.mudir-mode .action-cell, body.mudir-mode .btn-icon.edit, body.mudir-mode .b
 <!-- KALENDER -->
 <div class="content" id="page-kalender">
 <div style="margin-bottom:18px;"><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div><div class="page-title" style="font-size:20px;">Kalender Konten</div></div>
-<div class="card"><div class="form-row" style="margin-bottom:0;"><div class="form-group" style="margin:0;"><label class="form-label">Bulan</label><select class="form-select" id="calMonth" style="width:100%;" onchange="generateCalendar()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div><div class="form-group" style="margin:0;"><label class="form-label">Tahun</label><select class="form-select" id="calYear" style="width:100%;" onchange="generateCalendar()"><option>2024</option><option>2025</option><option selected>2026</option></select></div></div><div class="form-hint" style="margin-top:10px;">Klik tanggal untuk menambah/edit konten.</div></div>
+<div class="card"><div class="form-row" style="margin-bottom:0;"><div class="form-group" style="margin:0;"><label class="form-label">Bulan</label><select class="form-select" id="calMonth" style="width:100%;" onchange="generateCalendar()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div><div class="form-group" style="margin:0;"><label class="form-label">Tahun</label><select class="form-select" id="calYear" style="width:100%;" onchange="generateCalendar()"></select></div></div><div class="form-hint" style="margin-top:10px;">Klik tanggal untuk menambah/edit konten.</div></div>
 <div class="card"><div id="calendarGrid"></div></div>
 </div>
 
@@ -439,10 +436,10 @@ body.mudir-mode .action-cell, body.mudir-mode .btn-icon.edit, body.mudir-mode .b
 <div class="chart-card"><div class="chart-body"><canvas id="chartTarget2"></canvas></div></div>
 </div>
 
-<!-- EVALUASI (TANPA DRAFT) -->
+<!-- EVALUASI -->
 <div class="content" id="page-evaluasi">
 <div style="margin-bottom:18px;"><div style="font-size:10px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px;">Monitoring</div><div class="page-title" style="font-size:20px;">Evaluasi Bulanan</div><div style="font-size:12px;color:var(--text-sec);margin-top:4px;">Analisis visual kinerja tim media bulan ini.</div></div>
-<div class="card"><div class="form-row" style="margin-bottom:0;"><div class="form-group" style="margin:0;"><label class="form-label">Bulan</label><select class="form-select" id="evalMonth" style="width:100%;" onchange="generateEvaluasi()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div><div class="form-group" style="margin:0;"><label class="form-label">Tahun</label><select class="form-select" id="evalYear" style="width:100%;" onchange="generateEvaluasi()"><option>2024</option><option>2025</option><option selected>2026</option></select></div></div></div>
+<div class="card"><div class="form-row" style="margin-bottom:0;"><div class="form-group" style="margin:0;"><label class="form-label">Bulan</label><select class="form-select" id="evalMonth" style="width:100%;" onchange="generateEvaluasi()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option selected>November</option><option>Desember</option></select></div><div class="form-group" style="margin:0;"><label class="form-label">Tahun</label><select class="form-select" id="evalYear" style="width:100%;" onchange="generateEvaluasi()"></select></div></div></div>
 <div class="unified-card"><div class="unified-header"><div class="unified-header-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="unified-header-title">Ringkasan Kinerja</div><div class="unified-header-sub">Indikator utama performa bulan ini</div></div></div><div class="unified-body"><div class="eval-grid" id="evalKpiGrid"></div></div></div>
 <div class="charts-grid"><div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="chart-title">Pencapaian Target</div><div class="chart-subtitle">Realisasi vs Target (%)</div></div></div></div><div class="chart-body"><canvas id="evalChart1"></canvas></div></div><div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><div class="chart-title">Distribusi Platform</div><div class="chart-subtitle">Sebaran konten per platform</div></div></div></div><div class="chart-body"><canvas id="evalChart2"></canvas></div></div></div>
 <div class="charts-grid"><div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="chart-title">Tren Publikasi Harian</div><div class="chart-subtitle">Jumlah konten per tanggal</div></div></div></div><div class="chart-body"><canvas id="evalChart3"></canvas></div></div><div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><div><div class="chart-title">Komposisi Jenis Konten</div><div class="chart-subtitle">Proporsi Reels / Feed / Story</div></div></div></div><div class="chart-body"><canvas id="evalChart4"></canvas></div></div></div>
@@ -457,9 +454,9 @@ body.mudir-mode .action-cell, body.mudir-mode .btn-icon.edit, body.mudir-mode .b
 <div class="card"><div class="profil-section"><h3>Informasi Pribadi</h3><div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-input" id="profilNama" value="Ust. Ahmad Fauzi"></div><div class="form-group"><label class="form-label">Inisial (untuk avatar)</label><input type="text" class="form-input" id="profilInisial" value="AF" maxlength="3" style="text-transform:uppercase;"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="profilEmail" placeholder="email@contoh.com"></div><div class="form-group"><label class="form-label">No. WhatsApp</label><input type="text" class="form-input" id="profilWA" placeholder="08xxxxxxxxxx"></div></div></div><div class="profil-section"><h3>Informasi Jabatan</h3><div class="form-row"><div class="form-group"><label class="form-label">Jabatan / Role</label><input type="text" class="form-input" id="profilRole" value="Koordinator Media"></div><div class="form-group"><label class="form-label">Divisi</label><input type="text" class="form-input" id="profilDivisi" value="Media & Publikasi"></div></div><div class="form-group"><label class="form-label">Lembaga</label><input type="text" class="form-input" id="profilLembaga" value="DQH 'Amma Sukoharjo"></div></div><div class="profil-section"><h3>Tentang Saya</h3><div class="form-group"><label class="form-label">Bio / Deskripsi Singkat</label><textarea class="form-textarea" id="profilBio" placeholder="Ceritakan sedikit tentang diri Anda..."></textarea></div></div><div style="display:flex;gap:8px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;"><button class="btn btn-secondary" onclick="resetProfil()">Reset</button><button class="btn btn-primary" onclick="saveProfil()">Simpan Profil</button></div></div>
 </div>
 
-<!-- MUDIR (TANPA DRAFT) -->
+<!-- MUDIR -->
 <div class="content" id="page-mudir">
-<div class="laporan-header"><div class="laporan-header-inner"><div class="laporan-header-label"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Media DQH 'Amma Sukoharjo</div><div class="laporan-header-title">Laporan Kinerja Bulanan</div><div class="laporan-header-sub">Rekap publikasi, target, dan kepatuhan SOP Media Ma'had DQH 'Amma Sukoharjo untuk periode <strong id="mudirPeriode">-</strong>.</div><div class="laporan-header-actions"><select class="hero-select" id="mudirMonth" onchange="renderMudirPage()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select><select class="hero-select" id="mudirYear" onchange="renderMudirPage()"><option>2024</option><option>2025</option><option>2026</option></select><button class="btn-hero btn-hero-white" onclick="printMudirPage()"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Cetak Laporan</button></div></div></div>
+<div class="laporan-header"><div class="laporan-header-inner"><div class="laporan-header-label"><svg class="icon icon-sm" style="color:#fff" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Media DQH 'Amma Sukoharjo</div><div class="laporan-header-title">Laporan Kinerja Bulanan</div><div class="laporan-header-sub">Rekap publikasi, target, dan kepatuhan SOP Media Ma'had DQH 'Amma Sukoharjo untuk periode <strong id="mudirPeriode">-</strong>.</div><div class="laporan-header-actions"><select class="hero-select" id="mudirMonth" onchange="renderMudirPage()"><option>Januari</option><option>Februari</option><option>Maret</option><option>April</option><option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option><option>September</option><option>Oktober</option><option>November</option><option>Desember</option></select><select class="hero-select" id="mudirYear" onchange="renderMudirPage()"></select><button class="btn-hero btn-hero-white" onclick="printMudirPage()"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Cetak Laporan</button></div></div></div>
 <div class="mudir-info-bar"><div>📅 Periode: <strong id="mudirInfoPeriode">-</strong></div><div>👤 Disusun: <strong id="mudirInfoPJ">Ust. Ahmad Fauzi</strong></div><div>🕐 Dicetak: <strong id="mudirInfoTanggal">-</strong></div></div>
 <div class="unified-card"><div class="unified-header"><div class="unified-header-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="unified-header-title">Ringkasan Kinerja</div><div class="unified-header-sub">Indikator utama performa bulan ini</div></div></div><div class="unified-body"><div class="eval-grid" id="mudirKpiGrid"></div></div></div>
 <div class="chart-card"><div class="chart-head"><div class="chart-head-left"><div class="chart-icon-circle"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="chart-title">Pencapaian Target</div><div class="chart-subtitle">Realisasi vs Target (%)</div></div></div></div><div class="chart-body"><canvas id="mudirChart1"></canvas></div></div>
@@ -492,8 +489,47 @@ const ITEMS_PER_PAGE = 20;
 const KEY_LAPORAN='dqh_amma_laporan_v25', KEY_CHECKLIST_LAPORAN='dqh_amma_checklist_laporan_v1', KEY_CHECKLIST='dqh_amma_sop_v5', KEY_TARGET='dqh_amma_target_v1', KEY_PROFIL='dqh_amma_profil_v1';
 let mudirCharts = { c1: null, c2: null, c3: null, c4: null, c5: null };
 
+// ===== GENERATE TAHUN 2024 - 2099 =====
+function populateYearSelects() {
+  const currentYear = new Date().getFullYear();
+  const startYear = 2024;
+  const endYear = 2099;
+  
+  const yearSelects = [
+    { id: 'selectYear', defaultVal: currentYear.toString(), hasAll: false },
+    { id: 'filterTahun', defaultVal: currentYear.toString(), hasAll: true },
+    { id: 'calYear', defaultVal: currentYear.toString(), hasAll: false },
+    { id: 'evalYear', defaultVal: currentYear.toString(), hasAll: false },
+    { id: 'mudirYear', defaultVal: currentYear.toString(), hasAll: false }
+  ];
+  
+  yearSelects.forEach(cfg => {
+    const el = document.getElementById(cfg.id);
+    if (!el) return;
+    
+    el.innerHTML = '';
+    
+    if (cfg.hasAll) {
+      const optAll = document.createElement('option');
+      optAll.value = '';
+      optAll.textContent = '📆 Semua Tahun';
+      el.appendChild(optAll);
+    }
+    
+    for (let y = startYear; y <= endYear; y++) {
+      const opt = document.createElement('option');
+      opt.value = y.toString();
+      opt.textContent = y.toString();
+      if (y.toString() === cfg.defaultVal) {
+        opt.selected = true;
+      }
+      el.appendChild(opt);
+    }
+  });
+}
+
 function getVal(id){ const el=document.getElementById(id); return el ? el.value : ''; }
-function checkMudirView() { const params = new URLSearchParams(window.location.search); if (params.get('view') === 'mudir') { document.body.classList.add('mudir-mode'); document.getElementById('mudirMonth').value = params.get('month') || 'November'; document.getElementById('mudirYear').value = params.get('year') || '2026'; document.getElementById('page-mudir').classList.add('active'); requestAnimationFrame(() => { setTimeout(() => { renderMudirPage(); }, 300); }); return true; } return false; }
+function checkMudirView() { const params = new URLSearchParams(window.location.search); if (params.get('view') === 'mudir') { document.body.classList.add('mudir-mode'); document.getElementById('mudirMonth').value = params.get('month') || 'November'; document.getElementById('mudirYear').value = params.get('year') || new Date().getFullYear().toString(); document.getElementById('page-mudir').classList.add('active'); requestAnimationFrame(() => { setTimeout(() => { renderMudirPage(); }, 300); }); return true; } return false; }
 function exitMudirView() { window.history.replaceState({}, document.title, window.location.pathname); document.body.classList.remove('mudir-mode'); document.getElementById('page-mudir').classList.remove('active'); document.getElementById('page-dashboard').classList.add('active'); updateDashboard(); showToast('Kembali ke Dashboard Admin'); }
 function shareMudirLink() { const month = getVal('selectMonth'), year = getVal('selectYear'); const shareUrl = `${window.location.origin}${window.location.pathname}?view=mudir&month=${encodeURIComponent(month)}&year=${encodeURIComponent(year)}`; if (navigator.share) { navigator.share({ title:'Laporan Kinerja Bulanan - Media DQH \'Amma', text:`Laporan ${month} ${year}`, url:shareUrl }).catch(()=>copyLinkToClipboard(shareUrl)); } else copyLinkToClipboard(shareUrl); }
 function copyLinkToClipboard(url){ if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>showToast('✅ Link disalin! Kirim ke Mudir.')).catch(()=>fallbackCopy(url)); } else fallbackCopy(url); }
@@ -557,115 +593,6 @@ const canSave = desc.trim().length>0 && jenis.length>0 && plat.length>0;
 const btn=document.getElementById('btnSubmit'), info=document.getElementById('saveInfo'), infoText=document.getElementById('saveInfoText');
 if (canSave){ btn.disabled=false; info.classList.add('ready'); infoText.textContent='Siap disimpan!'; }
 else { btn.disabled=true; info.classList.remove('ready'); const miss=[]; if(!desc.trim())miss.push('deskripsi'); if(jenis.length===0)miss.push('jenis'); if(plat.length===0)miss.push('platform'); infoText.textContent='Lengkapi: '+miss.join(', '); }
-}
-
-// ===== PERUBAHAN UTAMA: saveSop() → SELALU Publikasi =====
-function saveSop(){
-  const t=getVal('sopTanggal');
-  if(!t){showToast('Pilih tanggal dulu!','warning');return;}
-  const items=[...document.querySelectorAll('#sopList input[type=checkbox]')].map(c=>c.checked);
-  const catatan=getVal('sopCatatan');
-  const pts=items.filter(Boolean).length;
-  
-  // 1. Simpan checklist mentah
-  checklistData[t]={items, catatan};
-  saveChecklist();
-  
-  // 2. Auto-create/update laporan SOP → SELALU "Sudah Dipublikasikan"
-  const existing = checklistLaporanData.find(d => d.tanggal === t);
-  const reportData = {
-    id: existing ? existing.id : Date.now(),
-    tanggal: t,
-    jenis: ['Laporan'],
-    status: 'Sudah Dipublikasikan', // ← SELALU PUBLIKASI, berapapun poinnya
-    kegiatan: `Checklist SOP: ${pts}/${SOP_ITEMS.length} poin terselesaikan.${catatan ? ' Catatan: ' + catatan : ''}`,
-    judul: `Laporan Harian ${formatDate(t)}`,
-    platforms: ['WA'],
-    penanggung: profilData.nama,
-    catatan: catatan,
-    _fromChecklist: true,
-    sopPoints: pts,
-    sopTotal: SOP_ITEMS.length
-  };
-  
-  if (existing) {
-    const idx = checklistLaporanData.findIndex(d => d.id === existing.id);
-    checklistLaporanData[idx] = reportData;
-  } else {
-    checklistLaporanData.push(reportData);
-  }
-  saveChecklistLaporan();
-  
-  // 3. Refresh semua tampilan
-  renderSopHistory();
-  renderLaporan();
-  renderRecentData();
-  updateDashboard();
-  generateCalendar();
-  
-  showToast('✅ Checklist tersimpan! Laporan SOP otomatis dibuat (Sudah Dipublikasikan).');
-}
-
-function editChecklist(date) {
-  const c = checklistData[date];
-  if (!c) { showToast('Data checklist tidak ditemukan','warning'); return; }
-  document.getElementById('sopTanggal').value = date;
-  loadSop();
-  document.querySelector('#page-checklist').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  showToast('Mode edit checklist - ubah centang lalu klik Simpan');
-}
-
-function deleteChecklist(date) {
-  if (!confirm(`Hapus checklist ${formatDate(date)}?\nLaporan SOP terkait juga akan dihapus.`)) return;
-  delete checklistData[date];
-  checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== date);
-  saveChecklist();
-  saveChecklistLaporan();
-  loadSop();
-  renderSopHistory();
-  renderLaporan();
-  renderRecentData();
-  updateDashboard();
-  generateCalendar();
-  showToast('Checklist dan laporan SOP dihapus', 'warning');
-}
-
-function resetSop(){
-  if(!confirm('Kosongkan checklist tanggal ini?')) return;
-  const t=getVal('sopTanggal');
-  delete checklistData[t];
-  checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== t);
-  saveChecklist();
-  saveChecklistLaporan();
-  loadSop();
-  renderSopHistory();
-  updateDashboard();
-  generateCalendar();
-  showToast('Checklist & laporan SOP direset','warning');
-}
-
-function renderSopHistory(){
-  const tb=document.getElementById('sopHistoryBody');
-  const rows=Object.entries(checklistData).sort((a,b)=>b[0].localeCompare(a[0]));
-  if(rows.length===0){
-    tb.innerHTML='<tr><td colspan="6" class="empty"><div class="empty-icon">📭</div><p>Belum ada checklist tersimpan.</p></td></tr>';
-    return;
-  }
-  tb.innerHTML=rows.map(([d,c])=>{
-    const pts=(c.items||[]).filter(Boolean).length;
-    const pct=Math.round(pts/SOP_ITEMS.length*100);
-    return `<tr>
-      <td><strong>${formatDate(d)}</strong></td>
-      <td>${pts} / ${SOP_ITEMS.length}</td>
-      <td><div class="progress-bar" style="height:6px;min-width:100px;"><div class="progress-fill" style="width:${pct}%"></div></div></td>
-      <td style="color:var(--text-light);font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(c.catatan||'').replace(/"/g,'&quot;')}">${c.catatan||'—'}</td>
-      <td><span class="badge badge-published">Sudah Dipublikasikan</span></td>
-      <td class="td-aksi"><div class="action-cell">
-        <button class="btn-icon edit" onclick="editChecklist('${d}')" title="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-        <button class="btn-icon delete" onclick="deleteChecklist('${d}')" title="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
-      </div></td>
-    </tr>`;
-  }).join('');
 }
 
 function renderMudirPage() {
@@ -840,6 +767,111 @@ function buildSop(){ const box=document.getElementById('sopList'); if(box.datase
 function loadSop(){ const t=getVal('sopTanggal')||new Date().toISOString().split('T')[0]; document.getElementById('sopTanggal').value=t; const c=checklistData[t]; document.querySelectorAll('#sopList input[type=checkbox]').forEach((cb,i)=>{ cb.checked=c?(c.items&&c.items[i]):false; }); document.getElementById('sopCatatan').value=c?(c.catatan||''):''; updateSopProgress(); }
 function updateSopProgress(){ const cbs=[...document.querySelectorAll('#sopList input[type=checkbox]')]; const done=cbs.filter(c=>c.checked).length; document.getElementById('sopPointText').textContent=`${done} / ${SOP_ITEMS.length} poin`; document.getElementById('sopProgress').style.width=(done/SOP_ITEMS.length*100)+'%'; }
 
+function saveSop(){
+const t=getVal('sopTanggal');
+if(!t){showToast('Pilih tanggal dulu!','warning');return;}
+const items=[...document.querySelectorAll('#sopList input[type=checkbox]')].map(c=>c.checked);
+const catatan=getVal('sopCatatan');
+const pts=items.filter(Boolean).length;
+
+checklistData[t]={items, catatan};
+saveChecklist();
+
+const existing = checklistLaporanData.find(d => d.tanggal === t);
+const reportData = {
+id: existing ? existing.id : Date.now(),
+tanggal: t,
+jenis: ['Laporan'],
+status: 'Sudah Dipublikasikan',
+kegiatan: `Checklist SOP: ${pts}/${SOP_ITEMS.length} poin terselesaikan.${catatan ? ' Catatan: ' + catatan : ''}`,
+judul: `Laporan Harian ${formatDate(t)}`,
+platforms: ['WA'],
+penanggung: profilData.nama,
+catatan: catatan,
+_fromChecklist: true,
+sopPoints: pts,
+sopTotal: SOP_ITEMS.length
+};
+
+if (existing) {
+const idx = checklistLaporanData.findIndex(d => d.id === existing.id);
+checklistLaporanData[idx] = reportData;
+} else {
+checklistLaporanData.push(reportData);
+}
+saveChecklistLaporan();
+
+renderSopHistory();
+renderLaporan();
+renderRecentData();
+updateDashboard();
+generateCalendar();
+
+showToast('✅ Checklist tersimpan! Laporan SOP otomatis dibuat (Sudah Dipublikasikan).');
+}
+
+function editChecklist(date) {
+const c = checklistData[date];
+if (!c) { showToast('Data checklist tidak ditemukan','warning'); return; }
+document.getElementById('sopTanggal').value = date;
+loadSop();
+document.querySelector('#page-checklist').scrollIntoView({ behavior: 'smooth', block: 'start' });
+showToast('Mode edit checklist - ubah centang lalu klik Simpan');
+}
+
+function deleteChecklist(date) {
+if (!confirm(`Hapus checklist ${formatDate(date)}?\nLaporan SOP terkait juga akan dihapus.`)) return;
+delete checklistData[date];
+checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== date);
+saveChecklist();
+saveChecklistLaporan();
+loadSop();
+renderSopHistory();
+renderLaporan();
+renderRecentData();
+updateDashboard();
+generateCalendar();
+showToast('Checklist dan laporan SOP dihapus', 'warning');
+}
+
+function resetSop(){
+if(!confirm('Kosongkan checklist tanggal ini?')) return;
+const t=getVal('sopTanggal');
+delete checklistData[t];
+checklistLaporanData = checklistLaporanData.filter(d => d.tanggal !== t);
+saveChecklist();
+saveChecklistLaporan();
+loadSop();
+renderSopHistory();
+updateDashboard();
+generateCalendar();
+showToast('Checklist & laporan SOP direset','warning');
+}
+
+function renderSopHistory(){
+const tb=document.getElementById('sopHistoryBody');
+const rows=Object.entries(checklistData).sort((a,b)=>b[0].localeCompare(a[0]));
+if(rows.length===0){
+tb.innerHTML='<tr><td colspan="6" class="empty"><div class="empty-icon">📭</div><p>Belum ada checklist tersimpan.</p></td></tr>';
+return;
+}
+tb.innerHTML=rows.map(([d,c])=>{
+const pts=(c.items||[]).filter(Boolean).length;
+const pct=Math.round(pts/SOP_ITEMS.length*100);
+return `<tr>
+<td><strong>${formatDate(d)}</strong></td>
+<td>${pts} / ${SOP_ITEMS.length}</td>
+<td><div class="progress-bar" style="height:6px;min-width:100px;"><div class="progress-fill" style="width:${pct}%"></div></div></td>
+<td style="color:var(--text-light);font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${(c.catatan||'').replace(/"/g,'&quot;')}">${c.catatan||'—'}</td>
+<td><span class="badge badge-published">Sudah Dipublikasikan</span></td>
+<td class="td-aksi"><div class="action-cell">
+<button class="btn-icon edit" onclick="editChecklist('${d}')" title="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+<button class="btn-icon delete" onclick="deleteChecklist('${d}')" title="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+</div></td>
+</tr>`;
+}).join('');
+}
+
 function updateDashboard(){
 const month=getVal('selectMonth'), year=getVal('selectYear');
 document.getElementById('heroMonth').textContent=month;
@@ -934,7 +966,6 @@ const sc={'Dipublikasikan':pub.length,'Dalam Proses':inProgress};
 if(evalCharts.c6) evalCharts.c6.destroy();
 evalCharts.c6=new Chart(document.getElementById('evalChart6'),{type:'pie',data:{labels:Object.keys(sc),datasets:[{data:Object.values(sc),backgroundColor:['#1B7A4E','#F59E0B'],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Inter',size:11},usePointStyle:true,padding:12}}}}});
 }
-
 function saveProfil(){ profilData={nama:getVal('profilNama')||'Ust. Ahmad Fauzi',inisial:(getVal('profilInisial')||'AF').toUpperCase(),email:getVal('profilEmail'),wa:getVal('profilWA'),role:getVal('profilRole')||'Koordinator Media',divisi:getVal('profilDivisi'),lembaga:getVal('profilLembaga'),bio:getVal('profilBio')}; saveProfilData(); applyProfil(); showToast('Profil disimpan!'); }
 function resetProfil(){ if(!confirm('Reset profil ke data awal?')) return; profilData={nama:'Ust. Ahmad Fauzi',inisial:'AF',email:'',wa:'',role:'Koordinator Media',divisi:'Media & Publikasi',lembaga:"DQH 'Amma Sukoharjo",bio:''}; saveProfilData(); applyProfil(); showToast('Profil direset','warning'); }
 function exportCSV(){
@@ -953,6 +984,7 @@ function closeModal(id){ document.getElementById(id).classList.remove('show'); }
 function showToast(m,t='success'){ const x=document.getElementById('toast'); x.textContent=m; x.className='toast show '+(t==='warning'?'warning':''); setTimeout(()=>x.classList.remove('show'),3000); }
 document.addEventListener('keydown',(e)=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ const ip=document.getElementById('page-input'); if(ip&&ip.classList.contains('active')){ e.preventDefault(); const b=document.getElementById('btnSubmit'); if(b&&!b.disabled) saveData(); } } });
 document.addEventListener('DOMContentLoaded',()=>{
+populateYearSelects(); // ← Generate tahun 2024-2099
 loadData();
 setDefaultDate();
 const st=document.getElementById('sopTanggal'); if(st) st.value=new Date().toISOString().split('T')[0];
